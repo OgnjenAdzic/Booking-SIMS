@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,8 +21,20 @@ namespace BookingApp.Model
             this.city = city;
             this.country = country;
         }
+        public Location(string locationString)
+        {
+            var parts = locationString.Split(',');
+            if (parts.Length == 2)
+            {
+                city = parts[0].Trim();
+                country = parts[1].Trim();
+            }
+            else
+            {
+                throw new ArgumentException("Invalid location format. Use format: City, Country");
+            }
+        }
 
-        
         public int GetId()
         {
             return id;
