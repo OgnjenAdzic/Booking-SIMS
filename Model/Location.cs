@@ -64,6 +64,11 @@ namespace BookingApp.Model
         {
             this.country = country;
         }
+
+        public override string ToString()
+        {
+            return city + " " + country;
+        }
     }
 }
 
