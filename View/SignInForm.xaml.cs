@@ -49,8 +49,11 @@ namespace BookingApp.View
             {
                 if(user.Password == txtPassword.Password)
                 {
-                    CommentsOverview commentsOverview = new CommentsOverview(user);
-                    commentsOverview.Show();
+                    //CommentsOverview commentsOverview = new CommentsOverview(user);
+                    //commentsOverview.Show();
+
+                    AccommodationOverview accommodationOverview = new AccommodationOverview();
+                    accommodationOverview.Show();
                     Close();
                 } 
                 else
