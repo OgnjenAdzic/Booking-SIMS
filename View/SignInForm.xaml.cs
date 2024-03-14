@@ -1,4 +1,5 @@
 ﻿using BookingApp.Model;
+using BookingApp.Model.Enums;
 using BookingApp.Repository;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -13,6 +14,8 @@ namespace BookingApp.View
     {
 
         private readonly UserRepository _repository;
+
+        public static User LoggedUser { get; set; } 
 
         private string _username;
         public string Username
@@ -49,8 +52,25 @@ namespace BookingApp.View
             {
                 if(user.Password == txtPassword.Password)
                 {
-                    CommentsOverview commentsOverview = new CommentsOverview(user);
-                    commentsOverview.Show();
+                    //CommentsOverview commentsOverview = new CommentsOverview(user);
+                    //commentsOverview.Show();
+                    LoggedUser = user;
+                    if(user.Type == UserType.OWNER)
+                    {
+                        OwnerHomePage ownerHomePage = new OwnerHomePage();
+                        ownerHomePage.Show();
+                    }else if(user.Type == UserType.GUEST)
+                    {
+
+                    }else if (user.Type == UserType.GUIDE)
+                    {
+
+                    }
+                    else
+                    {
+
+                    }
+                    
                     Close();
                 } 
                 else

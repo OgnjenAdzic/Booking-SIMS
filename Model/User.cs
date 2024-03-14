@@ -1,4 +1,5 @@
-﻿using BookingApp.Serializer;
+﻿using BookingApp.Model.Enums;
+using BookingApp.Serializer;
 using System;
 
 namespace BookingApp.Model
@@ -8,6 +9,7 @@ namespace BookingApp.Model
         public int Id { get; set; }
         public string Username { get; set; }
         public string Password { get; set; }
+        public UserType Type { get; set; }
 
         public User() { }
 
@@ -19,7 +21,7 @@ namespace BookingApp.Model
 
         public string[] ToCSV()
         {
-            string[] csvValues = { Id.ToString(), Username, Password };
+            string[] csvValues = { Id.ToString(), Username, Password, Type.ToString()};
             return csvValues;
         }
 
@@ -28,6 +30,7 @@ namespace BookingApp.Model
             Id = Convert.ToInt32(values[0]);
             Username = values[1];
             Password = values[2];
+            Enum.TryParse(values[3], out UserType Type);
         }
     }
 }
