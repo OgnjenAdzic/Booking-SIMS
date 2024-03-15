@@ -78,11 +78,14 @@ namespace BookingApp.Repository
         public List<AccommodationReservation> GetByOwner(int ownerId)
         {
             _accommodationReservation = _serializer.FromCSV(FilePath);
+            BindUser();
+            BindAccommodation();
             return _accommodationReservation.FindAll(ar => ar.Accommodation.Owner.Id == ownerId);
         }
         public AccommodationReservation GetById(int id)
         {
             _accommodationReservation = _serializer.FromCSV(FilePath);
+            
             return _accommodationReservation.FirstOrDefault(a => a.Id == id);
         }
 

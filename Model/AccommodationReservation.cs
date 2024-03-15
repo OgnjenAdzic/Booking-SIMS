@@ -23,15 +23,15 @@ namespace BookingApp.Model
         public string[] ToCSV()
         {
 
-            string[] csvValues = { User.Id.ToString(), Id.ToString(), Accommodation.Id.ToString(), CheckIn.ToString(), CheckOut.ToString(), NumGuests.ToString() };
+            string[] csvValues = { Id.ToString(), User.Id.ToString(), Accommodation.Id.ToString(), CheckIn.ToString(), CheckOut.ToString(), NumGuests.ToString() };
             return csvValues;
         }
 
         public void FromCSV(string[] values)
         {
 
-            User = new User() { Id = Convert.ToInt32(values[0]) };
-            Id = Convert.ToInt32(values[1]);
+            Id = Convert.ToInt32(values[0]);
+            User = new User() { Id = Convert.ToInt32(values[1]) };
             Accommodation = new Accommodation() { Id = Convert.ToInt32(values[2]) };
 
             CheckIn = Convert.ToDateTime(values[3]);

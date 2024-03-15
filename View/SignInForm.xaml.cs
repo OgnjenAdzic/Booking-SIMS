@@ -1,6 +1,8 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.Enums;
 using BookingApp.Repository;
+using BookingApp.Service;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -14,6 +16,7 @@ namespace BookingApp.View
     {
 
         private readonly UserRepository _repository;
+        private AccommodationReservationService _accommodationReservationService;
 
         public static User LoggedUser { get; set; } 
 
@@ -43,6 +46,7 @@ namespace BookingApp.View
             InitializeComponent();
             DataContext = this;
             _repository = new UserRepository();
+            _accommodationReservationService = new AccommodationReservationService();
         }
 
         private void SignIn(object sender, RoutedEventArgs e)
@@ -59,7 +63,13 @@ namespace BookingApp.View
                     {
                         OwnerHomePage ownerHomePage = new OwnerHomePage();
                         ownerHomePage.Show();
-                    }else if(user.Type == UserType.GUEST)
+                        List<AccommodationReservation> reservationsForRating = _accommodationReservationService.GetAllOwnerReservationsForRating(LoggedUser.Id);
+                        if(reservationsForRating.Count > 0)
+                        {
+                            MessageBoxResult result = MessageBox.Show("You have " + reservationsForRating.Count + " reservations for rating");
+                        }
+                    }
+                    else if(user.Type == UserType.GUEST)
                     {
 
                     }else if (user.Type == UserType.GUIDE)

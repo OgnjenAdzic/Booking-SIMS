@@ -30,5 +30,18 @@ namespace BookingApp.View
             AccommodationForm accommodationForm = new AccommodationForm();
             accommodationForm.ShowDialog();
         }
+
+        private void Reservations_For_Rating(object sender, RoutedEventArgs e)
+        {
+            ReservationsForRatingOverview reservationsForRatingOverview = new ReservationsForRatingOverview();
+            reservationsForRatingOverview.Show();
+            // Close();
+        }
+        private void My_Accommodations_Click(object sender, RoutedEventArgs e)
+        {
+            ReservationsForRatingOverview reservationsForRatingOverview = new ReservationsForRatingOverview();
+            reservationsForRatingOverview.Show();
+            // Close();
+        }
     }
 }

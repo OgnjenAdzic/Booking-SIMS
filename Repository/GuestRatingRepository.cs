@@ -58,5 +58,11 @@ namespace BookingApp.Repository
             _guestRating= _serializer.FromCSV(FilePath);
             return _guestRating.FirstOrDefault(g => g.Id == id);
         }
+
+        public GuestRating GetByReservationId(int reservationId)
+        {
+            _guestRating = _serializer.FromCSV(FilePath);
+            return _guestRating.FirstOrDefault(gr => gr.Reservation.Id == reservationId);
+        }
     }
 }
