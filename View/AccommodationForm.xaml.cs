@@ -23,9 +23,9 @@ namespace BookingApp.View
     /// <summary>
     /// Interaction logic for AccommodationForm.xaml
     /// </summary>
-    public partial class AccommodationForm : Window , INotifyPropertyChanged
+    public partial class AccommodationForm : Window, INotifyPropertyChanged
     {
-        
+
         private string _name;
         private string _city;
         private string _country;
@@ -85,7 +85,7 @@ namespace BookingApp.View
                 OnPropertyChanged(nameof(Country));
             }
         }
-        public AccommodationType SelectedType 
+        public AccommodationType SelectedType
         {
             get => _selectedType;
             set
@@ -121,8 +121,8 @@ namespace BookingApp.View
                 OnPropertyChanged(nameof(DaysUntilCancelation));
             }
         }
-        
-       
+
+
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
         {
@@ -153,7 +153,7 @@ namespace BookingApp.View
 
         private void Odustani(object sender, RoutedEventArgs e)
         {
-          
+
             this.Close();
         }
 
@@ -167,9 +167,9 @@ namespace BookingApp.View
             if (op.ShowDialog() == true)
             {
                 string selectedPicturePath = op.FileName;
-//TODO: ne sme da bude apsolutna putanja
+                //TODO: ne sme da bude apsolutna putanja
                 Pictures.Add(selectedPicturePath);
-               
+
             }
         }
 
