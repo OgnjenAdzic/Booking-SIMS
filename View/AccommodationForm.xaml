@@ -25,14 +25,14 @@
             <ColumnDefinition></ColumnDefinition>
         </Grid.ColumnDefinitions>
 
-        <Label Grid.Row="0" Grid.Column="0">Ime</Label>
-        <Label Grid.Row="1" Grid.Column="0">Grad</Label>
-        <Label Grid.Row="2" Grid.Column="0">Drzava</Label>
-        <Label Grid.Row="3" Grid.Column="0">Tip</Label>
-        <Label Grid.Row="4" Grid.Column="0">Maksimalan broj gostiju </Label>
-        <Label Grid.Row="5" Grid.Column="0">Minimalan broj dana</Label>
-        <Label Grid.Row="6" Grid.Column="0">Broj dana pred rezervaciju </Label>
-        <Label Grid.Row="7" Grid.Column="0">Slike</Label>
+        <Label Grid.Row="0" Grid.Column="0">Name</Label>
+        <Label Grid.Row="1" Grid.Column="0">City</Label>
+        <Label Grid.Row="2" Grid.Column="0">Country</Label>
+        <Label Grid.Row="3" Grid.Column="0">Accommodatio Type</Label>
+        <Label Grid.Row="4" Grid.Column="0">Max Number Of Guests </Label>
+        <Label Grid.Row="5" Grid.Column="0">Min Number Of Days</Label>
+        <Label Grid.Row="6" Grid.Column="0">Number Of Days Before Reservation </Label>
+        <Label Grid.Row="7" Grid.Column="0">Pictures</Label>
 
 
 
