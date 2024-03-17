@@ -1,10 +1,12 @@
 ﻿using BookingApp.Model;
 using BookingApp.Repository;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using Microsoft.VisualBasic;
 
 namespace BookingApp.View
 {
@@ -26,12 +28,13 @@ namespace BookingApp.View
 
         public Accommodation SelectedAccommodation
         {
-            get { return _selectedAccommodation; }
+            
             set
             {
                 _selectedAccommodation = value;
                 OnPropertyChanged();
             }
+            get { return _selectedAccommodation; }
         }
 
         public AccommodationOverview()
@@ -40,7 +43,10 @@ namespace BookingApp.View
             _repository = new AccommodationRepository();
             LoadAccommodations();
             DataContext = this;
+            //FillAccommodationTypes();
         }
+
+      
 
         private void LoadAccommodations()
         {
@@ -76,6 +82,22 @@ namespace BookingApp.View
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        
+        private void MakeReservation(object sender, RoutedEventArgs e)
+        {
+            if (SelectedAccommodation == null)
+            {
+                MessageBox.Show("Please select an accommodation before making a reservation.");
+            }
+            else
+            {
+                ReservationOverview reservationOverview = new ReservationOverview(SelectedAccommodation);
+                reservationOverview.Show();
+            }
+            
+            
         }
     }
 }
