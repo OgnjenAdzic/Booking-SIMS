@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View"
         mc:Ignorable="d"
-        Title="RatingGuestForm" Height="230" Width="700">
+        Title="Rating Guest" Height="230" Width="700">
     <Grid>
         <Grid>
             <Grid.RowDefinitions>
