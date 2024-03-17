@@ -71,53 +71,5 @@ namespace BookingApp.Repository
             return _accommodations.Max(a => a.id) + 1;
         }
 
-        /* public List<DateTime> SearchAvailableAccommodations(DateTime startDate, DateTime endDate, int numGuests, int numDays, Accommodation selectedAccommodation)
-         {
-             List<Accommodation> availableAccommodations = new List<Accommodation>();
-
-             try
-             {
-                 foreach (Accommodation accommodation in _accommodations)
-                 {
-                     // Proveri da li smeštaj odgovara tipu smeštaja
-                     if (accommodation.type == selectedAccommodation.type && accommodation.maxGuests >= numGuests && accommodation.minReservationDays <= numDays && accommodation.name == selectedAccommodation.name)
-                     {
-                         // Učitaj rezervacije za smeštaj
-                         List<AccommodationReservation> reservations = GetReservationsForAccommodation(accommodation.id);
-
-                         // Proveri da li smeštaj nije rezervisan za navedeni vremenski period
-                         bool isAvailable = true;
-                         foreach (AccommodationReservation reservation in reservations)
-                         {
-                             // Proveri da li postoji preklapanje sa postojećim rezervacijama
-                             if (((startDate >= reservation.checkIn && startDate < reservation.checkOut) ||
-                                   (endDate > reservation.checkIn && endDate <= reservation.checkOut) ||
-                                   (startDate <= reservation.checkIn && endDate >= reservation.checkOut)))
-                             {
-                                 isAvailable = false;
-                                 break;
-                             }
-                         }
-
-                         if (isAvailable)
-                         {
-                             availableAccommodations.Add(accommodation);
-                         }
-                     }
-                 }
-             }
-             catch (Exception ex)
-             {
-                 Console.WriteLine(ex.Message);
-             }
-
-
-             return availableAccommodations;
-         }*/
-
-       
-
-
-
     }
 }
