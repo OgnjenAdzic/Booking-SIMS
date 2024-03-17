@@ -5,13 +5,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Xml.Linq;
 
 namespace BookingApp.Repository
 {
     public class LocationRepository
     {
-        private const string FilePath = "../../../Resources/Data/locations.csv";
+        private const string FilePath = "../../../Resources/Data/location.csv";
 
         private readonly Serializer<Location> _serializer;
 
@@ -30,7 +29,7 @@ namespace BookingApp.Repository
 
         public Location Save(Location location)
         {
-            location.Id = NextId();
+            location.id = NextId();
             _locations = _serializer.FromCSV(FilePath);
             _locations.Add(location);
             _serializer.ToCSV(FilePath, _locations);
@@ -44,13 +43,13 @@ namespace BookingApp.Repository
             {
                 return 1;
             }
-            return _locations.Max(c => c.Id) + 1;
+            return _locations.Max(c => c.id) + 1;
         }
 
         public Location GetById(int id)
         {
             _locations = _serializer.FromCSV(FilePath);
-            return _locations.FirstOrDefault(l => l.Id == id);
+            return _locations.FirstOrDefault(l => l.id == id);
         }
     }
 }

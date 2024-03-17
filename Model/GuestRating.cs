@@ -10,11 +10,11 @@ namespace BookingApp.Model
 {
     public class GuestRating: ISerializable
     {   
-        public int Id { get; set; } 
-        public AccommodationReservation Reservation { get; set; }
-        public int Cleanliness { get; set; }
-        public int FollowingRules { get; set; }
-        public string Comment { get; set; }
+        public int id { get; set; } 
+        public AccommodationReservation reservation { get; set; }
+        public int cleanliness { get; set; }
+        public int followingRules { get; set; }
+        public string comment { get; set; }
 
         public GuestRating() { 
         
@@ -22,17 +22,17 @@ namespace BookingApp.Model
 
         public string[] ToCSV()
         {
-            string[] csvValues = { Id.ToString(),Reservation.Id.ToString(), Cleanliness.ToString(), FollowingRules.ToString(),Comment };
+            string[] csvValues = { id.ToString(),reservation.id.ToString(), cleanliness.ToString(), followingRules.ToString(),comment };
             return csvValues;
         }
 
         public void FromCSV(string[] values)
         {
-            Id = Convert.ToInt32(values[0]);    
-            Reservation = new AccommodationReservation() { Id = Convert.ToInt32(values[1]) };
-            Cleanliness = Convert.ToInt32(values[2]);
-            FollowingRules = Convert.ToInt32(values[3]);
-            Comment =values[4];
+            id = Convert.ToInt32(values[0]);    
+            reservation = new AccommodationReservation() { id = Convert.ToInt32(values[1]) };
+            cleanliness = Convert.ToInt32(values[2]);
+            followingRules = Convert.ToInt32(values[3]);
+            comment =values[4];
         }
 
 

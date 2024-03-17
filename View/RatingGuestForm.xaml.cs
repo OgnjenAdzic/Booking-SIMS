@@ -88,10 +88,10 @@ namespace BookingApp.View
         {
 
             GuestRating guestRating = new GuestRating();
-            guestRating.Reservation = _selectedReservation;
-            guestRating.Cleanliness = _cleanliness;
-            guestRating.FollowingRules= _followingRules;
-            guestRating.Comment = _comment; 
+            guestRating.reservation = _selectedReservation;
+            guestRating.cleanliness = _cleanliness;
+            guestRating.followingRules= _followingRules;
+            guestRating.comment = _comment; 
             _guestRatingService.Create(guestRating);
             this.Close();
         }

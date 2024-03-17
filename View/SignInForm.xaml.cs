@@ -58,21 +58,27 @@ namespace BookingApp.View
                 {
                     //CommentsOverview commentsOverview = new CommentsOverview(user);
                     //commentsOverview.Show();
+
                     LoggedUser = user;
-                    if(user.Type == UserType.OWNER)
+                   
+                    if(user.Type == UserType.GUEST)
+                    {
+                        AccommodationOverview accommodationOverview = new AccommodationOverview();
+                        accommodationOverview.Show();
+                        Close();
+
+                    }
+                     else if (user.Type == UserType.OWNER)
                     {
                         OwnerHomePage ownerHomePage = new OwnerHomePage();
                         ownerHomePage.Show();
                         List<AccommodationReservation> reservationsForRating = _accommodationReservationService.GetAllOwnerReservationsForRating(LoggedUser.Id);
-                        if(reservationsForRating.Count > 0)
+                        if (reservationsForRating.Count > 0)
                         {
                             MessageBoxResult result = MessageBox.Show("You have " + reservationsForRating.Count + " reservations for rating");
                         }
                     }
-                    else if(user.Type == UserType.GUEST)
-                    {
-
-                    }else if (user.Type == UserType.GUIDE)
+                    else if (user.Type == UserType.GUIDE)
                     {
 
                     }
@@ -81,7 +87,8 @@ namespace BookingApp.View
 
                     }
                     
-                    Close();
+
+                    
                 } 
                 else
                 {

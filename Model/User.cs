@@ -1,9 +1,10 @@
-﻿using BookingApp.Model.Enums;
+﻿
 using BookingApp.Serializer;
 using System;
 
 namespace BookingApp.Model
 {
+    public enum UserType {GUEST, OWNER, GUIDE, TOURIST}
     public class User : ISerializable
     {
         public int Id { get; set; }

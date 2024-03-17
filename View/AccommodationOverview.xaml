@@ -5,8 +5,50 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View"
         mc:Ignorable="d"
-        Title="AccommodationOverview" Height="450" Width="800">
+        Title="AccommodationOverview" Height="500" Width="800">
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="760"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="15"/>
+        </Grid.RowDefinitions>
+        <ToolBar Grid.Row="0" Grid.ColumnSpan="3">
+            <Button Click="search" HorizontalAlignment="Right">
+                <StackPanel>
+                    <TextBlock Text="Search"></TextBlock>
+                </StackPanel>
+            </Button>
+            <TextBox x:Name="txtSearch" Width="200" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <!--<ComboBox x:Name="cmbAccommodationType" />
+            <DatePicker x:Name="dpStartDate" />
+            <DatePicker x:Name="dpEndDate" />
+            <TextBox x:Name="txtNumberOfPeople" Width="30" />
+            <TextBox x:Name="minReservationDays" Width="30"/>
+            <Button Content="Search" Click="FindAvalible"  /> -->
+            <Button Content="Reserve" Click="MakeReservation" />
+
+        </ToolBar>
+        <StackPanel Grid.Row="2" Grid.Column="1">
+            <DataGrid  ItemsSource="{Binding Accommodations}"
+                      SelectedItem="{Binding Path=SelectedAccommodation, Mode=TwoWay}"
+                      IsReadOnly="True" SelectionMode="Single" 
+                      AutoGenerateColumns="False" Height="325" HeadersVisibility="Column" FontSize="13">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Name" Binding="{Binding name}" Width="150"/>
+                    <DataGridTextColumn Header="Location" Binding="{Binding  LocationInfo}"  Width="150"/>
+                    <DataGridTextColumn Header="Type" Binding="{Binding type}" Width="150"/>
+                    <DataGridTextColumn Header="Max guests" Binding="{Binding maxGuests}" Width="150"/>
+                    <DataGridTextColumn Header="Min reservation days" Binding="{Binding minReservationDays}" Width="*"/>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+
     </Grid>
 </Window>

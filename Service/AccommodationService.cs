@@ -23,15 +23,15 @@ namespace BookingApp.Service
 
         public Accommodation Create(Accommodation accommodation)
         {
-            Location location = accommodation.Location;
+            Location location = accommodation.location;
             location = _locationRepository.Save(location);
 
-            if(accommodation.CancelationDays < 0)
+            if(accommodation.cancelationDays < 0)
             {
-                accommodation.CancelationDays = 1;
+                accommodation.cancelationDays = 1;
             }
 
-            accommodation.Location = location;
+            accommodation.location = location;
             accommodation = _accommodationRepository.Save(accommodation);
 
             return accommodation;

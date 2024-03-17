@@ -18,7 +18,7 @@ namespace BookingApp.Service
 
         public GuestRating Create(GuestRating guestRating)
         {
-            DateTime checkOut = guestRating.Reservation.CheckOut;
+            DateTime checkOut = guestRating.reservation.checkOut;
             if(DateTime.Now < checkOut)
             {
                 return null;

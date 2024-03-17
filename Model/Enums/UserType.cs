@@ -6,11 +6,5 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Model.Enums
 {
-    public enum UserType
-    {
-        OWNER,
-        GUEST, 
-        GUIDE,
-        TOURIST
-    }
+    
 }

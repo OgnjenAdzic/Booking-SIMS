@@ -30,13 +30,13 @@ namespace BookingApp.Repository
         public List<GuestRating> BindReservation()
         {
             AccommodationReservationRepository accommodationReservationRepository = new AccommodationReservationRepository();
-            _guestRating.ForEach(acc => { acc.Reservation = accommodationReservationRepository.GetById(acc.Reservation.Id); });
+            _guestRating.ForEach(acc => { acc.reservation = accommodationReservationRepository.GetById(acc.reservation.id); });
             return _guestRating;
         }
 
         public GuestRating Save(GuestRating location)
         {
-            location.Id = NextId();
+            location.id = NextId();
             _guestRating = _serializer.FromCSV(FilePath);
             _guestRating.Add(location);
             _serializer.ToCSV(FilePath, _guestRating);
@@ -50,19 +50,19 @@ namespace BookingApp.Repository
             {
                 return 1;
             }
-            return _guestRating.Max(c => c.Id) + 1;
+            return _guestRating.Max(c => c.id) + 1;
         }
 
         public GuestRating GetById(int id)
         {
             _guestRating= _serializer.FromCSV(FilePath);
-            return _guestRating.FirstOrDefault(g => g.Id == id);
+            return _guestRating.FirstOrDefault(g => g.id == id);
         }
 
         public GuestRating GetByReservationId(int reservationId)
         {
             _guestRating = _serializer.FromCSV(FilePath);
-            return _guestRating.FirstOrDefault(gr => gr.Reservation.Id == reservationId);
+            return _guestRating.FirstOrDefault(gr => gr.reservation.id == reservationId);
         }
     }
 }

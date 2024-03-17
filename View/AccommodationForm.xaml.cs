@@ -132,19 +132,19 @@ namespace BookingApp.View
         private void Potvrdi(object sender, RoutedEventArgs e)
         {
             Accommodation accommodation = new Accommodation();
-            accommodation.Name = ApartmentName;
+            accommodation.name = ApartmentName;
 
             Location location = new Location();
-            location.City = City;
-            location.Country = Country;
-            accommodation.Location = location;
+            location.city = City;
+            location.country = Country;
+            accommodation.location = location;
 
-            accommodation.Type = SelectedType;
-            accommodation.MaxGuests = MaxNumOfGuests;
-            accommodation.MinReservationDays = MinDaysUntilReservation;
-            accommodation.CancelationDays = DaysUntilCancelation;
-            accommodation.Owner = SignInForm.LoggedUser;
-            accommodation.Pictures = Pictures;
+            accommodation.type = SelectedType;
+            accommodation.maxGuests = MaxNumOfGuests;
+            accommodation.minReservationDays = MinDaysUntilReservation;
+            accommodation.cancelationDays = DaysUntilCancelation;
+            accommodation.owner = SignInForm.LoggedUser;
+            accommodation.pictures = Pictures;
 
             _accommodationService.Create(accommodation);
 

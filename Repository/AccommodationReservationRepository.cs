@@ -7,58 +7,60 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using System.IO;
+
 
 namespace BookingApp.Repository
 {
     public class AccommodationReservationRepository
     {
 
-        private const string FilePath = "../../../Resources/Data/reservations.csv";
-
+        private const string reservationFilePath = "../../../Resources/Data/accommodationReservation.csv";
         private readonly Serializer<AccommodationReservation> _serializer;
+        private List<AccommodationReservation> _accommodationReservations;
 
-        private List<AccommodationReservation> _accommodationReservation;
 
         public AccommodationReservationRepository()
         {
             _serializer = new Serializer<AccommodationReservation>();
-            _accommodationReservation = _serializer.FromCSV(FilePath);
+
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
         }
         public List<AccommodationReservation> BindUser()
         {
             UserRepository userRepository = new UserRepository();
-            _accommodationReservation.ForEach(acc => { acc.User = userRepository.GetById(acc.User.Id); });
-            return _accommodationReservation;
+            _accommodationReservations.ForEach(acc => { acc.user = userRepository.GetById(acc.user.Id); });
+            return _accommodationReservations;
         }
 
         public List<AccommodationReservation> BindAccommodation()
         {
             AccommodationRepository accommodationRepository = new AccommodationRepository();
-            _accommodationReservation.ForEach(acc => { acc.Accommodation = accommodationRepository.GetById(acc.Accommodation.Id); });
-            return _accommodationReservation;
+            _accommodationReservations.ForEach(acc => { acc.accommodation = accommodationRepository.GetById(acc.accommodation.id); });
+            return _accommodationReservations;
         }
 
         public List<AccommodationReservation> GetAll()
         {
-            _accommodationReservation = _serializer.FromCSV(FilePath);
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
             BindUser();
-            return _accommodationReservation;
+            return _accommodationReservations;
         }
 
         public List<AccommodationReservation> GetAllWithAccommodations()
         {
-            _accommodationReservation = _serializer.FromCSV(FilePath);
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
             BindUser();
             BindAccommodation();
-            return _accommodationReservation;
+            return _accommodationReservations;
         }
 
         public AccommodationReservation Save(AccommodationReservation accommodationReservation)
         {
-            accommodationReservation.Id = NextId();
-            _accommodationReservation = _serializer.FromCSV(FilePath);
-            _accommodationReservation.Add(accommodationReservation);
-            _serializer.ToCSV(FilePath, _accommodationReservation);
+            accommodationReservation.id = NextId();
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
+            _accommodationReservations.Add(accommodationReservation);
+            _serializer.ToCSV(reservationFilePath, _accommodationReservations);
             return accommodationReservation;
 
 
@@ -66,29 +68,74 @@ namespace BookingApp.Repository
 
         public int NextId()
         {
-            _accommodationReservation = _serializer.FromCSV(FilePath);
-            if (_accommodationReservation.Count < 1)
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
+            if (_accommodationReservations.Count < 1)
             {
                 return 1;
             }
             
-            return _accommodationReservation.Max(c => c.Id) + 1;
+            return _accommodationReservations.Max(c => c.id) + 1;
         }
 
         public List<AccommodationReservation> GetByOwner(int ownerId)
         {
-            _accommodationReservation = _serializer.FromCSV(FilePath);
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
             BindUser();
             BindAccommodation();
-            return _accommodationReservation.FindAll(ar => ar.Accommodation.Owner.Id == ownerId);
+            return _accommodationReservations.FindAll(ar => ar.accommodation.owner.Id == ownerId);
         }
         public AccommodationReservation GetById(int id)
         {
-            _accommodationReservation = _serializer.FromCSV(FilePath);
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
             
-            return _accommodationReservation.FirstOrDefault(a => a.Id == id);
+            return _accommodationReservations.FirstOrDefault(a => a.id == id);
         }
 
+    
+
+
+
+        // Metoda za dohvaćanje rezervacija za određeni smještaj
+        public List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId)
+        {
+            List<AccommodationReservation> reservations = new List<AccommodationReservation>();
+
+            try
+            {
+                using (StreamReader sr = new StreamReader(reservationFilePath))
+                {
+                    string line;
+                    while ((line = sr.ReadLine()) != null)
+                    {
+                        string[] parts = line.Split('|');
+
+                        if (parts.Length >= 7)
+                        {
+                            AccommodationReservation reservation = new AccommodationReservation();
+                            reservation.id = int.Parse(parts[1]);
+                            reservation.accommodation.id = int.Parse(parts[2]);
+                            reservation.user.Id = int.Parse(parts[0]);
+                            reservation.checkIn = DateTime.Parse(parts[3]);
+                            reservation.checkOut = DateTime.Parse(parts[4]);
+                            reservation.numGuests = int.Parse(parts[5]);
+                            reservation.reservationDays = int.Parse(parts[6]);
+                            // Učitaj ostale podatke o rezervaciji...
+
+                            if (reservation.accommodation.id == accommodationId)
+                            {
+                                reservations.Add(reservation);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
+            return reservations;
+        }
     }
 }
 

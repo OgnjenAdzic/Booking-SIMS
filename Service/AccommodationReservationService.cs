@@ -25,13 +25,13 @@ namespace BookingApp.Service
 
             foreach (AccommodationReservation accommodationReservation in ownerReservations)
             {
-                if(_guestRatingRepository.GetByReservationId(accommodationReservation.Id) != null)
+                if(_guestRatingRepository.GetByReservationId(accommodationReservation.id) != null)
                 {
                     continue;
                 }
-                if (DateTime.Now.AddDays(-5) <= accommodationReservation.CheckOut)
+                if (DateTime.Now.AddDays(-5) <= accommodationReservation.checkOut)
                 {
-                    if (DateTime.Now >= accommodationReservation.CheckOut)
+                    if (DateTime.Now >= accommodationReservation.checkOut)
                     {
                         reservationsForRating.Add(accommodationReservation);
                     }
