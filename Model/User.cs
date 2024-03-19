@@ -31,7 +31,7 @@ namespace BookingApp.Model
             Id = Convert.ToInt32(values[0]);
             Username = values[1];
             Password = values[2];
-            Enum.TryParse(values[3], out UserType Type);
+            Type = (UserType)Enum.Parse(typeof(UserType), values[3]);
         }
     }
 }

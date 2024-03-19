@@ -93,6 +93,7 @@ namespace BookingApp.View
             guestRating.followingRules= _followingRules;
             guestRating.comment = _comment; 
             _guestRatingService.Create(guestRating);
+            MessageBox.Show("Rating successful!");
             this.Close();
         }
 

@@ -23,8 +23,8 @@ namespace BookingApp.View
     public partial class ReservationsForRatingOverview : Window
     {
         private AccommodationReservationService _accommodationReservationService;
-        public ObservableCollection<AccommodationReservation> Reservations { get; set; }
-        public AccommodationReservation SelectedReservation { get; set; }
+        public ObservableCollection<AccommodationReservation> reservations { get; set; }
+        public AccommodationReservation selectedReservation { get; set; }
 
         public ReservationsForRatingOverview()
         {
@@ -33,30 +33,30 @@ namespace BookingApp.View
 
             _accommodationReservationService = new AccommodationReservationService();
             int loggedId = SignInForm.LoggedUser.Id;
-            Reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationService.GetAllOwnerReservationsForRating(loggedId));
+            reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationService.GetAllOwnerReservationsForRating(loggedId));
         }
 
         private void UpdateWidnow()
         {
             int loggedId = SignInForm.LoggedUser.Id;
 
-            Reservations.Clear();
+            reservations.Clear();
 
             foreach (AccommodationReservation reservation in _accommodationReservationService.GetAllOwnerReservationsForRating(loggedId))
             {
-                Reservations.Add(reservation);
+                reservations.Add(reservation);
             }
         }
 
         private void Rate_Click(object sender, RoutedEventArgs e)
         {
-            if (SelectedReservation == null)
+            if (selectedReservation == null)
             {
                 MessageBoxResult result = MessageBox.Show("Must Select Reservation");
                 return;
             }
 
-            RatingGuestForm ratingGuestForm = new RatingGuestForm(SelectedReservation);
+            RatingGuestForm ratingGuestForm = new RatingGuestForm(selectedReservation);
             ratingGuestForm.ShowDialog();
             UpdateWidnow();
 

@@ -24,7 +24,11 @@ namespace BookingApp.Model
         public int reservationDays { get; set; }
 
         // Default constructor
-        public AccommodationReservation() { }
+        public AccommodationReservation()
+        {
+            accommodation = new Accommodation();
+            user = new User();
+        }
 
         // Constructor with parameters
 

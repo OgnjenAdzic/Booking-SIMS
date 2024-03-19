@@ -37,7 +37,8 @@
         <TextBox Grid.Row="3" Grid.Column="1" Name="NumberOfDaysTextBox"/>
 
         <!-- Search Button -->
-        <Button Content="Search" Click="ShowAvailable_Click" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"/>
+        <Button Content="Search" Click="ShowAvailable_Click" Grid.Row="4" Grid.Column="0" Width="250"/>
+        <Button Content="Make reservation" Grid.Row="4" Grid.Column="1" Click="MakeReservation"/>
 
         <!-- Available Dates List -->
         <ListView Name="AvailableDatesListView" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">

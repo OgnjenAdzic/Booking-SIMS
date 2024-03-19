@@ -20,14 +20,14 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="2" Grid.Column="1">
-            <DataGrid ItemsSource="{Binding Reservations}"
-                      SelectedItem="{Binding Path=SelectedReservation}"
+            <DataGrid ItemsSource="{Binding reservations}"
+                      SelectedItem="{Binding Path=selectedReservation}"
                       IsReadOnly="True" SelectionMode="Single" 
                   AutoGenerateColumns="False" Height="325" HeadersVisibility="Column" FontSize="13">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="User" Binding="{Binding User.Username}" Width="200"/>
-                    <DataGridTextColumn Header="Accommodation" Binding="{Binding Accommodation.Name}" Width="200"/>
-                    <DataGridTextColumn Header="CheckOut" Binding="{Binding CheckOut}" Width="*"/>
+                    <DataGridTextColumn Header="User" Binding="{Binding user.Username}" Width="200"/>
+                    <DataGridTextColumn Header="Accommodation" Binding="{Binding accommodation.name}" Width="200"/>
+                    <DataGridTextColumn Header="CheckOut" Binding="{Binding checkOut}" Width="*"/>
                 </DataGrid.Columns>
             </DataGrid>
         </StackPanel>

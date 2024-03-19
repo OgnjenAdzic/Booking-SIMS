@@ -11,6 +11,7 @@ namespace BookingApp.View
         private readonly AccommodationReservationRepository _reservationRepository;
         private Accommodation _selectedAccommodation;
 
+
         public ReservationOverview(Accommodation selectedAccommodation)
         {
             InitializeComponent();
@@ -111,6 +112,42 @@ namespace BookingApp.View
         }
 
 
+        private void MakeReservation(object sender, RoutedEventArgs e)
+        {
+            // Provera da li je odabrana neka stavka iz ListView-a
+            if (AvailableDatesListView.SelectedItem != null)
+            {
+                // Dobijanje selektovanog perioda rezervacije
+                var selectedPeriod = (dynamic)AvailableDatesListView.SelectedItem;
+                DateTime checkIn = DateTime.Parse(selectedPeriod.checkIn);
+                DateTime checkOut = DateTime.Parse(selectedPeriod.checkOut);
+
+                // Kreiranje nove rezervacije
+                AccommodationReservation newReservation = new AccommodationReservation()
+                {
+                    user = SignInForm.LoggedUser, // Postaviti trenutnog korisnika koji je ulogovan
+                    id = 0, // ID će se automatski generisati
+                    accommodation = _selectedAccommodation,
+                    checkIn = checkIn,
+                    checkOut = checkOut,
+                    numGuests = int.Parse(NumberOfGuestsTextBox.Text),
+                    reservationDays = int.Parse(NumberOfDaysTextBox.Text)
+                };
+
+                // Dodavanje rezervacije u listu rezervacija
+                _reservationRepository.Save(newReservation);
+
+                // Obavestiti korisnika da je rezervacija uspešno sačuvana
+                MessageBox.Show("Reservation successfully saved!");
+
+                // Osvježavanje prikaza dostupnih datuma
+                ShowAvailable(DateTime.Parse(dpStartDate.Text), DateTime.Parse(dpEndDate.Text), int.Parse(NumberOfGuestsTextBox.Text), int.Parse(NumberOfDaysTextBox.Text));
+            }
+            else
+            {
+                MessageBox.Show("Please select a period before making a reservation.");
+            }
+        }
 
     }
 }
