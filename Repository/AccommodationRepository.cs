@@ -111,12 +111,10 @@ namespace BookingApp.Repository
         public Accommodation Update(Accommodation accommodation)
         {
             var existingAccommodation = _accommodations.FirstOrDefault(a => a.id == accommodation.id);
-            if (existingAccommodation != null)
-            {
-                int index = _accommodations.IndexOf(existingAccommodation);
-                _accommodations[index] = accommodation;
-                _serializer.ToCSV(filePath, _accommodations);
-            }
+            if (existingAccommodation == null) return accommodation;
+            int index = _accommodations.IndexOf(existingAccommodation);
+            _accommodations[index] = accommodation;
+            _serializer.ToCSV(filePath, _accommodations);
 
             return accommodation;
         }

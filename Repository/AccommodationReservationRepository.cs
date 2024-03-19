@@ -95,37 +95,25 @@ namespace BookingApp.Repository
 
 
 
-        // Metoda za dohvaćanje rezervacija za određeni smještaj
+        
         public List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId)
         {
             List<AccommodationReservation> reservations = new List<AccommodationReservation>();
 
             try
             {
-                using (StreamReader sr = new StreamReader(reservationFilePath))
+                using StreamReader sr = new StreamReader(reservationFilePath);
+                while (sr.ReadLine() is { } line)
                 {
-                    string line;
-                    while ((line = sr.ReadLine()) != null)
+                    string[] parts = line.Split('|');
+
+                    if (parts.Length < 7) continue;
+                    AccommodationReservation reservation = new AccommodationReservation();
+                    PassingAgruments(reservation, parts);
+
+                    if (reservation.accommodation.id == accommodationId)
                     {
-                        string[] parts = line.Split('|');
-
-                        if (parts.Length >= 7)
-                        {
-                            AccommodationReservation reservation = new AccommodationReservation();
-                            reservation.id = int.Parse(parts[1]);
-                            reservation.accommodation.id = int.Parse(parts[2]);
-                            reservation.user.Id = int.Parse(parts[0]);
-                            reservation.checkIn = DateTime.Parse(parts[3]);
-                            reservation.checkOut = DateTime.Parse(parts[4]);
-                            reservation.numGuests = int.Parse(parts[5]);
-                            reservation.reservationDays = int.Parse(parts[6]);
-                            // Učitaj ostale podatke o rezervaciji...
-
-                            if (reservation.accommodation.id == accommodationId)
-                            {
-                                reservations.Add(reservation);
-                            }
-                        }
+                        reservations.Add(reservation);
                     }
                 }
             }
@@ -135,6 +123,17 @@ namespace BookingApp.Repository
             }
 
             return reservations;
+        }
+
+        private static void PassingAgruments(AccommodationReservation reservation, string[] parts)
+        {
+            reservation.id = int.Parse(parts[1]);
+            reservation.accommodation.id = int.Parse(parts[2]);
+            reservation.user.Id = int.Parse(parts[0]);
+            reservation.checkIn = DateTime.Parse(parts[3]);
+            reservation.checkOut = DateTime.Parse(parts[4]);
+            reservation.numGuests = int.Parse(parts[5]);
+            reservation.reservationDays = int.Parse(parts[6]);
         }
     }
 }

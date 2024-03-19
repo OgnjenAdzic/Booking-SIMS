@@ -29,12 +29,11 @@ namespace BookingApp.Service
                 {
                     continue;
                 }
-                if (DateTime.Now.AddDays(-5) <= accommodationReservation.checkOut)
+
+                if (DateTime.Now.AddDays(-5) > accommodationReservation.checkOut) continue;
+                if (DateTime.Now >= accommodationReservation.checkOut)
                 {
-                    if (DateTime.Now >= accommodationReservation.checkOut)
-                    {
-                        reservationsForRating.Add(accommodationReservation);
-                    }
+                    reservationsForRating.Add(accommodationReservation);
                 }
             }
             return reservationsForRating;
