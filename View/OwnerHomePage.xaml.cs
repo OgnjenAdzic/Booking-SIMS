@@ -37,11 +37,6 @@ namespace BookingApp.View
             reservationsForRatingOverview.Show();
             // Close();
         }
-        private void My_Accommodations_Click(object sender, RoutedEventArgs e)
-        {
-            ReservationsForRatingOverview reservationsForRatingOverview = new ReservationsForRatingOverview();
-            reservationsForRatingOverview.Show();
-            // Close();
-        }
+        
     }
 }

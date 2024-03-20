@@ -159,7 +159,7 @@ namespace BookingApp.View
 
         private void Picture_Add_Click(object sender, RoutedEventArgs e)
         {
-            OpenFileDialog op = new OpenFileDialog();
+            Microsoft.Win32.OpenFileDialog op = new Microsoft.Win32.OpenFileDialog(); 
             op.Title = "Select a picture";
             op.Filter = "All supported graphics|*.jpg;*.jpeg;*.png|" +
               "JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg|" +
@@ -167,11 +167,30 @@ namespace BookingApp.View
             if (op.ShowDialog() == true)
             {
                 string selectedPicturePath = op.FileName;
-                //TODO: ne sme da bude apsolutna putanja
-                Pictures.Add(selectedPicturePath);
 
+                // Pretvori apsolutnu putanju u relativnu putanju
+                string relativePath = MakeRelativePath(selectedPicturePath);
+
+                Pictures.Add(relativePath);
             }
         }
+
+        private string MakeRelativePath(string fullPath)
+        {
+            // Dobijemo apsolutnu putanju do trenutnog direktorija aplikacije
+            string currentDirectory = System.IO.Directory.GetCurrentDirectory(); 
+
+            // Kreiramo relativnu putanju koristeći relativizaciju između apsolutnih putanja
+            System.Uri fullUri = new System.Uri(fullPath);
+            System.Uri relativeUri = new System.Uri(currentDirectory + System.IO.Path.DirectorySeparatorChar); 
+            string relativePath = relativeUri.MakeRelativeUri(fullUri).ToString();
+
+            // Zamijenimo forward slash (/) s backslashom (\) u Windows putanji
+            relativePath = relativePath.Replace('/', System.IO.Path.DirectorySeparatorChar); 
+
+            return relativePath;
+        }
+
 
         private void Picture_Delete_Click(object sender, RoutedEventArgs e)
         {
