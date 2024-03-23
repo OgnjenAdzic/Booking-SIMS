@@ -22,7 +22,7 @@
 
         <!-- Start Date -->
         <Label Content="Start:" Grid.Row="0" Grid.Column="0"/>
-        <DatePicker Name="dpStartDate" Grid.Row="0" Grid.Column="1"/>
+        <DatePicker Name="dpStartDate" Grid.Row="0" Grid.Column="1" />
 
         <!-- End Date -->
         <Label Content="End:" Grid.Row="1" Grid.Column="0"/>
