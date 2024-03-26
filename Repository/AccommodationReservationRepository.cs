@@ -91,11 +91,19 @@ namespace BookingApp.Repository
             return _accommodationReservations.FirstOrDefault(a => a.id == id);
         }
 
-    
+        public List<AccommodationReservation> GetByGuest(int guestId)
+        {
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
+            BindUser();
+            BindAccommodation();
+            return _accommodationReservations.FindAll(ar => ar.user.Id == guestId);
+        }
 
 
 
-        
+
+
+
         public List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId)
         {
             List<AccommodationReservation> reservations = new List<AccommodationReservation>();
@@ -109,7 +117,7 @@ namespace BookingApp.Repository
 
                     if (parts.Length < 7) continue;
                     AccommodationReservation reservation = new AccommodationReservation();
-                    PassingAgruments(reservation, parts);
+                    CheckingAgruments(reservation, parts);
 
                     if (reservation.accommodation.id == accommodationId)
                     {
@@ -125,7 +133,7 @@ namespace BookingApp.Repository
             return reservations;
         }
 
-        private static void PassingAgruments(AccommodationReservation reservation, string[] parts)
+        private static void CheckingAgruments(AccommodationReservation reservation, string[] parts)
         {
             reservation.id = int.Parse(parts[1]);
             reservation.accommodation.id = int.Parse(parts[2]);
