@@ -16,7 +16,7 @@
             <RowDefinition Height="100"/>
             <RowDefinition Height="15"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="15"/>
+            <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
         <ToolBar Grid.Row="0" Grid.ColumnSpan="3">
             <Button Click="search" HorizontalAlignment="Right">
@@ -25,13 +25,9 @@
                 </StackPanel>
             </Button>
             <TextBox x:Name="txtSearch" Width="200" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-            <!--<ComboBox x:Name="cmbAccommodationType" />
-            <DatePicker x:Name="dpStartDate" />
-            <DatePicker x:Name="dpEndDate" />
-            <TextBox x:Name="txtNumberOfPeople" Width="30" />
-            <TextBox x:Name="minReservationDays" Width="30"/>
-            <Button Content="Search" Click="FindAvalible"  /> -->
-            <Button Content="Reserve" Click="MakeReservation" />
+            <Button Content="Evaluate" Click="Evaluate"/>
+            <Button Content="Reserve" Click="MakeReservation" Margin="450,0,0,0"  />
+            
 
         </ToolBar>
         <StackPanel Grid.Row="2" Grid.Column="1">
@@ -48,7 +44,10 @@
 
                 </DataGrid.Columns>
             </DataGrid>
+            
         </StackPanel>
+        <Button Grid.Row="3" Grid.Column="1" Content="Logout" Click="Logout"></Button>
+         
 
     </Grid>
 </Window>

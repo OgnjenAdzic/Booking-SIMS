@@ -114,5 +114,19 @@ namespace BookingApp.View
             
 
         }
+
+        private void Logout(object sender, RoutedEventArgs e)
+        {
+            
+            SignInForm signIn = new SignInForm();
+            signIn.Show();
+            this.Close();
+        }
+
+        private void Evaluate(object sender, RoutedEventArgs e)
+        {
+            EvaluateOwnerOverview evaluateOwner = new EvaluateOwnerOverview();
+            evaluateOwner.Show();
+        }
     }
 }
