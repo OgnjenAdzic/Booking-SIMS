@@ -128,5 +128,11 @@ namespace BookingApp.View
             EvaluateOwnerOverview evaluateOwner = new EvaluateOwnerOverview();
             evaluateOwner.Show();
         }
+
+        private void SeeReservations(object sender, RoutedEventArgs e)
+        {
+            SeeMyReservationsOverview seeReservations = new SeeMyReservationsOverview();
+            seeReservations.Show();
+        }
     }
 }

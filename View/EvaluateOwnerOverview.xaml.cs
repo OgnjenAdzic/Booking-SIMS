@@ -33,7 +33,7 @@ namespace BookingApp.View
 
             _ownerAccommodationRatingRepositroy = new OwnerAccommodationRatingRepositroy();
             int loginId = SignInForm.LoggedUser.Id;
-            reservations = new ObservableCollection<AccommodationReservation>(_ownerAccommodationRatingRepositroy.GetAllOwnerReservationsForRating(loginId));
+            reservations = new ObservableCollection<AccommodationReservation>(_ownerAccommodationRatingRepositroy.GetAllReservationsForRating(loginId));
         }
 
         private void RateOwner_Click(object sender, RoutedEventArgs e)
@@ -54,7 +54,7 @@ namespace BookingApp.View
             int loggedId = SignInForm.LoggedUser.Id;
             reservations.Clear();
 
-            foreach (AccommodationReservation reservation in _ownerAccommodationRatingRepositroy.GetAllOwnerReservationsForRating(loggedId))
+            foreach (AccommodationReservation reservation in _ownerAccommodationRatingRepositroy.GetAllReservationsForRating(loggedId))
             {
                 reservations.Add(reservation);
             }

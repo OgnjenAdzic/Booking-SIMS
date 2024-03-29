@@ -31,12 +31,12 @@ namespace BookingApp.View
                 startDate = today;
             }
 
-            AddAvailablePeriods(startDate, endDate, numDays, selectedAccommodation, reservations, availablePeriods);
+            FindAvailablePeriods(startDate, endDate, numDays, selectedAccommodation, reservations, availablePeriods);
 
             return availablePeriods;
         }
 
-        private static void AddAvailablePeriods(DateTime startDate, DateTime endDate, int numDays,
+        private static void FindAvailablePeriods(DateTime startDate, DateTime endDate, int numDays,
             Accommodation selectedAccommodation, List<AccommodationReservation> reservations, List<(DateTime, DateTime)> availablePeriods)
         {
             for (DateTime start = startDate; start <= endDate.AddDays(-numDays + 1); start = start.AddDays(1))
