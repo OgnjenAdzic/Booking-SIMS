@@ -16,15 +16,17 @@ namespace BookingApp.Repository
     {
 
         private const string reservationFilePath = "../../../Resources/Data/accommodationReservation.csv";
+        private const string canceldReservationFilePath = "../../../Resources/Data/canceledAccommodationReservation.csv";
         private readonly Serializer<AccommodationReservation> _serializer;
         private List<AccommodationReservation> _accommodationReservations;
-
+        private List<AccommodationReservation> _canceledAccommodationReservations;
 
         public AccommodationReservationRepository()
         {
             _serializer = new Serializer<AccommodationReservation>();
 
             _accommodationReservations = _serializer.FromCSV(reservationFilePath);
+            _canceledAccommodationReservations = new List<AccommodationReservation>();
         }
         public List<AccommodationReservation> BindUser()
         {
@@ -142,6 +144,37 @@ namespace BookingApp.Repository
             reservation.checkOut = DateTime.Parse(parts[4]);
             reservation.numGuests = int.Parse(parts[5]);
             reservation.reservationDays = int.Parse(parts[6]);
+        }
+
+        public List<AccommodationReservation> GetCancellationReservations(int guestId)
+        {
+            List<AccommodationReservation> allReservations = GetByGuest(guestId);
+            List<AccommodationReservation> availableForCancelation = new List<AccommodationReservation>();
+
+            foreach (var reservation in allReservations)
+            {
+                if (IsCancellationAllowed(reservation))
+                {
+                    availableForCancelation.Add(reservation);
+                }
+            }
+            return availableForCancelation;
+        }
+
+        private bool IsCancellationAllowed(AccommodationReservation reservation)
+        {
+            return (reservation.checkIn - DateTime.Now).TotalHours >= 24 && (reservation.checkIn - DateTime.Now).TotalDays >= reservation.accommodation.cancelationDays;
+
+        }
+        public void RemoveReservation(int reservationId)
+        {
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
+            _canceledAccommodationReservations = _serializer.FromCSV(canceldReservationFilePath);
+            AccommodationReservation founded = _accommodationReservations.Find(r => r.id == reservationId);
+            _accommodationReservations.Remove(founded);
+            _canceledAccommodationReservations.Add(founded);
+            _serializer.ToCSV(canceldReservationFilePath, _canceledAccommodationReservations);
+            _serializer.ToCSV(reservationFilePath, _accommodationReservations);
         }
     }
 }
