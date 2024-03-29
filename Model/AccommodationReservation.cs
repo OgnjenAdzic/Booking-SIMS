@@ -23,15 +23,13 @@ namespace BookingApp.Model
         public int numGuests { get; set; }
         public int reservationDays { get; set; }
 
-        // Default constructor
         public AccommodationReservation()
         {
             accommodation = new Accommodation();
             user = new User();
         }
 
-        // Constructor with parameters
-
+        
 
         public AccommodationReservation(User user, int id, Accommodation accommodation, DateTime checkIn, DateTime checkOut, int numGuests, int reservationDays)
         {
@@ -43,51 +41,7 @@ namespace BookingApp.Model
             this.numGuests = numGuests;
             this.reservationDays = reservationDays;
         }
-        /*
-        // Getters and setters
-        public int UserId
-        {
-            get { return userId; }
-            set { userId = value; }
-        }
-
-        public int Id
-        {
-            get { return id; }
-            set { id = value; }
-        }
-
-        public int Accommodation
-        {
-            get { return accommodationId; }
-            set { accommodationId = value; }
-        }
-
-        public DateTime CheckIn
-        {
-            get { return checkIn; }
-            set { checkIn = value; }
-        }
-
-        public DateTime CheckOut
-        {
-            get { return checkOut; }
-            set { checkOut = value; }
-        }
-
-        public int NumGuests
-        {
-            get { return numGuests; }
-            set { numGuests = value; }
-        }
-
-        public int ReservationDays
-        {
-            get { return reservationDays; }
-            set { reservationDays = value; }
-        }*/
-
-        // Serialization methods
+        
         public string[] ToCSV()
         {
             string[] csvValues = {
