@@ -27,7 +27,10 @@ namespace BookingApp.Model
 
         public List<string> pictures { get; set;}
 
-        public Accommodation() { }
+        public Accommodation()
+        {
+            location = new Location();
+        }
 
         public Accommodation(string name, string location, AccommodationType type, int maxGuests, int minReservationDays, int cancelationDays, List<string> images)
         {

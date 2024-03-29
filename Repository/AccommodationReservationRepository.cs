@@ -42,6 +42,15 @@ namespace BookingApp.Repository
             return _accommodationReservations;
         }
 
+        public List<AccommodationReservation> BindLocation()
+        {
+            LocationRepository locationRepository = new LocationRepository();
+            _accommodationReservations.ForEach(acc =>
+            {
+                acc.accommodation.location = locationRepository.GetById(acc.accommodation.location.id);});
+            return _accommodationReservations;
+        }
+
         public List<AccommodationReservation> GetAll()
         {
             _accommodationReservations = _serializer.FromCSV(reservationFilePath);
@@ -98,6 +107,7 @@ namespace BookingApp.Repository
             _accommodationReservations = _serializer.FromCSV(reservationFilePath);
             BindUser();
             BindAccommodation();
+            BindLocation();
             return _accommodationReservations.FindAll(ar => ar.user.Id == guestId);
         }
 
