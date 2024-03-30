@@ -129,10 +129,16 @@ namespace BookingApp.View
             evaluateOwner.Show();
         }
 
+        private void CancelReservations(object sender, RoutedEventArgs e)
+        {
+            CancelMyReservationsOverview seeReservations = new CancelMyReservationsOverview();
+            seeReservations.Show();
+        }
+
         private void SeeReservations(object sender, RoutedEventArgs e)
         {
-            SeeMyReservationsOverview seeReservations = new SeeMyReservationsOverview();
-            seeReservations.Show();
+            MyReservationsOverview myReservations = new MyReservationsOverview();
+            myReservations.Show();
         }
     }
 }

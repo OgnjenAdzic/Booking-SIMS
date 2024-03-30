@@ -20,12 +20,12 @@ namespace BookingApp.View
     /// <summary>
     /// Interaction logic for SeeMyReservationsOverview.xaml
     /// </summary>
-    public partial class SeeMyReservationsOverview : Window
+    public partial class CancelMyReservationsOverview : Window
     {
         public AccommodationReservationRepository _accommodationReservationRepository;
         public AccommodationReservation selectedReservation { set; get; }
         public ObservableCollection<AccommodationReservation> reservations { set; get; }
-        public SeeMyReservationsOverview()
+        public CancelMyReservationsOverview()
         {
             InitializeComponent();
             this.DataContext = this;
