@@ -113,9 +113,6 @@ namespace BookingApp.Repository
 
 
 
-
-
-
         public List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId)
         {
             List<AccommodationReservation> reservations = new List<AccommodationReservation>();
@@ -185,6 +182,21 @@ namespace BookingApp.Repository
             _canceledAccommodationReservations.Add(founded);
             _serializer.ToCSV(canceldReservationFilePath, _canceledAccommodationReservations);
             _serializer.ToCSV(reservationFilePath, _accommodationReservations);
+        }
+
+        public List<AccommodationReservation> GetReservations(int guestId)
+        {
+            List<AccommodationReservation> allReservations = GetByGuest(guestId);
+            List<AccommodationReservation> availableForCancelation = new List<AccommodationReservation>();
+
+            foreach (var reservation in allReservations)
+            {
+                if (reservation.checkIn > DateTime.Now)
+                {
+                    availableForCancelation.Add(reservation);
+                }
+            }
+            return availableForCancelation;
         }
     }
 }
