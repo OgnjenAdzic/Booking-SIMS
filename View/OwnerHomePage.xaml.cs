@@ -37,6 +37,13 @@ namespace BookingApp.View
             reservationsForRatingOverview.Show();
             // Close();
         }
-        
+
+        private void Reservations_For_Rescheduling(object sender, RoutedEventArgs e) {
+            ReschaduleReservationsForm reschaduleReservationsForm = new ReschaduleReservationsForm();
+            reschaduleReservationsForm.Show();
+
+        }
+
+
     }
 }
