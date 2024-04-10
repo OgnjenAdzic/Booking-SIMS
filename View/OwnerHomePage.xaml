@@ -10,7 +10,7 @@
         <StackPanel Orientation="Vertical">
             <Button Height="50" Width="200" Margin="0,20,0,0" Click="Create_Accommodation_Click">Create Accommodation</Button>
             <Button Height="50" Width="200" Margin="0,20,0,0" Click="Reservations_For_Rating">Reservations for rating</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0">...</Button>
+            <Button Height="50" Width="200" Margin="0,20,0,0" Click="Reservations_For_Rescheduling">Reservations for rescheduling</Button>
         </StackPanel>
     </Grid>
 </Window>

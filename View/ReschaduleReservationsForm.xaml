@@ -1,0 +1,23 @@
+﻿<Window x:Class="BookingApp.View.ReschaduleReservationsForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View"
+        mc:Ignorable="d"
+        Title="ReschaduleReservationsForm" Height="450" Width="700">
+    <Grid>
+        <StackPanel Orientation="Vertical">
+            <Button Content="Reschedule" Click="Reschedule_Click" HorizontalAlignment="Left" Width="100" Margin="5,10,0,5"/>
+            <DataGrid  ItemsSource="{Binding RescheduleReservations}" AutoGenerateColumns="False" SelectionMode="Single" SelectedItem="{Binding SelectedReservation}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="New CheckIn" Binding="{Binding NewCheckIn}" Width="*" />
+                    <DataGridTextColumn Header="New CheckOut" Binding="{Binding NewCheckOut}" Width="*" />
+                    <DataGridTextColumn Header="Name of accommodation" Binding="{Binding ApartmentName}" Width="*" />
+                    <DataGridTextColumn Header="Old CheckIn" Binding="{Binding OldCheckIn}" Width="*" />
+                    <DataGridTextColumn Header="Old CheckOut" Binding="{Binding OldCheckOut}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>
