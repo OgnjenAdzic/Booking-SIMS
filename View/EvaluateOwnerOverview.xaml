@@ -25,7 +25,7 @@
                       IsReadOnly="True" SelectionMode="Single" 
                       AutoGenerateColumns="False" Height="325" HeadersVisibility="Column" FontSize="13">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="User" Binding="{Binding user.Username}" Width="200"/>
+                    <DataGridTextColumn Header="User" Binding="{Binding accommodation.owner.Username}" Width="200"/>
                     <DataGridTextColumn Header="Accommodation" Binding="{Binding accommodation.name}" Width="200"/>
                     <DataGridTextColumn Header="CheckOut" Binding="{Binding checkOut}" Width="*"/>
                 </DataGrid.Columns>

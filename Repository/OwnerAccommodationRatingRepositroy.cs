@@ -58,9 +58,9 @@ namespace BookingApp.Repository
             return ownerRating;
         }
 
-        public List<AccommodationReservation> GetAllReservationsForRating(int ownerId)
+        public List<AccommodationReservation> GetAllReservationsForRating(int guestId)
         {
-            List<AccommodationReservation> ownerReservations = _accommodationReservationRepository.GetByGuest(ownerId);
+            List<AccommodationReservation> ownerReservations = _accommodationReservationRepository.GetByGuest(guestId);
             List<AccommodationReservation> reservationsForRating = new List<AccommodationReservation>();
 
             foreach (AccommodationReservation accommodationReservation in ownerReservations)

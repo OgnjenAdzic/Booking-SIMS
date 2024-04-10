@@ -35,6 +35,12 @@ namespace BookingApp.Repository
             return _accommodationReservations;
         }
 
+        public List<AccommodationReservation> BindOwner()
+        {
+            UserRepository userRepository = new UserRepository();
+            _accommodationReservations.ForEach(acc => { acc.accommodation.owner = userRepository.GetById(acc.accommodation.owner.Id); });
+            return _accommodationReservations;
+        }
         public List<AccommodationReservation> BindAccommodation()
         {
             AccommodationRepository accommodationRepository = new AccommodationRepository();
@@ -108,10 +114,11 @@ namespace BookingApp.Repository
             BindUser();
             BindAccommodation();
             BindLocation();
+            BindOwner();
             return _accommodationReservations.FindAll(ar => ar.user.Id == guestId);
         }
 
-
+        
 
         public List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId)
         {
