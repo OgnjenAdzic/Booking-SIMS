@@ -29,16 +29,37 @@ namespace BookingApp.Repository
             return _rescheduleReservations;
         }
 
+        public List<RescheduleReservations> BindAccommodation()
+        {
+            AccommodationRepository accommodationRepository = new AccommodationRepository();
+            _rescheduleReservations.ForEach(acc =>
+            {
+                acc.Reservation.accommodation = accommodationRepository.GetById(acc.Reservation.accommodation.id);});
+            return _rescheduleReservations;
+        }
+
         public List<RescheduleReservations> BindReservations()
         {
             AccommodationReservationRepository accommodationReservationRepository = new AccommodationReservationRepository();
             _rescheduleReservations.ForEach(acc => { acc.Reservation = accommodationReservationRepository.GetById(acc.Reservation.id); });
             return _rescheduleReservations;
         }
+
+        public List<RescheduleReservations> BindLocation()
+        {
+            LocationRepository locationRepository = new LocationRepository();
+            _rescheduleReservations.ForEach(acc =>
+            {
+                acc.Reservation.accommodation.location = locationRepository.GetById(acc.Reservation.accommodation.location.id);
+            });
+            return _rescheduleReservations;
+        }
         public List<RescheduleReservations> GetAll()
         {
             _rescheduleReservations = _serializer.FromCSV(filePath);
             BindReservations();
+            BindAccommodation();
+            BindLocation();
             return _rescheduleReservations;
         }
 
@@ -98,7 +119,25 @@ namespace BookingApp.Repository
 
 
 
+        public List<RescheduleReservations> GetAllReservationsForReschedule(int guestId)
+        {
+            List<RescheduleReservations> rescheduleReservations = GetAll();
+            List<RescheduleReservations> myReservationReschedule = new List<RescheduleReservations>();
 
+            foreach (RescheduleReservations reschedule in rescheduleReservations)
+            {
+                if (reschedule.Reservation.user.Id == guestId)
+                {
+                    myReservationReschedule.Add(reschedule);
+                }
+                else
+                {
+                    continue;
+                }
+            }
+            return myReservationReschedule;
+
+        }
 
 
 

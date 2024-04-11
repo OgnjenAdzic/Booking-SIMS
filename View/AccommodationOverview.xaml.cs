@@ -140,5 +140,11 @@ namespace BookingApp.View
             MyReservationsOverview myReservations = new MyReservationsOverview();
             myReservations.Show();
         }
+
+        private void RescheduleReservations(object sender, RoutedEventArgs e)
+        {
+            RescheduledOverview rescheduled = new RescheduledOverview();
+            rescheduled.Show();
+        }
     }
 }

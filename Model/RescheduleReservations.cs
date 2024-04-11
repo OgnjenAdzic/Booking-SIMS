@@ -39,7 +39,7 @@ namespace BookingApp.Model
 
         public string[] ToCSV()
         {
-            string[] csvValues = { Id.ToString(), Reservation.id.ToString(), Status.ToString(), NewCheckIn.ToString("yyyy-MM-dd"), NewCheckOut.ToString("yyyy-MM-dd"), Comment ,Owner.ToString()};
+            string[] csvValues = { Id.ToString(), Reservation.id.ToString(), Status.ToString(), NewCheckIn.ToString("yyyy-MM-dd"), NewCheckOut.ToString("yyyy-MM-dd"), Comment ,Owner.Id.ToString()};
             return csvValues;
         }
 
@@ -51,8 +51,8 @@ namespace BookingApp.Model
             Enum.TryParse(values[2], out StatusOfReschedule Status);
             NewCheckIn = DateTime.ParseExact(values[3], "yyyy-MM-dd", null);
             NewCheckOut = DateTime.ParseExact(values[4], "yyyy-MM-dd", null);
-            Comment = values[5];
-            Owner= new User() { Id = Convert.ToInt32(values[6]) };
+            Comment =  values[5];
+            Owner = new User() { Id = Convert.ToInt32(values[6]) };
         }
 
 

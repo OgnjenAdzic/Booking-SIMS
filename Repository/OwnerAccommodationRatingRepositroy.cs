@@ -60,10 +60,10 @@ namespace BookingApp.Repository
 
         public List<AccommodationReservation> GetAllReservationsForRating(int guestId)
         {
-            List<AccommodationReservation> ownerReservations = _accommodationReservationRepository.GetByGuest(guestId);
+            List<AccommodationReservation> guestReservations = _accommodationReservationRepository.GetByGuest(guestId);
             List<AccommodationReservation> reservationsForRating = new List<AccommodationReservation>();
 
-            foreach (AccommodationReservation accommodationReservation in ownerReservations)
+            foreach (AccommodationReservation accommodationReservation in guestReservations)
             {
                 if (GetByReservationId(accommodationReservation.id) != null)
                 {

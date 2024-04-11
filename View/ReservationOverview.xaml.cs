@@ -21,6 +21,37 @@ namespace BookingApp.View
         }
 
         
+        
+
+        private void ShowAvailable_Click(object sender, RoutedEventArgs e)
+        {
+            if (DateTime.TryParse(dpStartDate.Text, out DateTime startDate) &&
+                DateTime.TryParse(dpEndDate.Text, out DateTime endDate) &&
+                int.TryParse(NumberOfGuestsTextBox.Text, out int numGuests) &&
+                int.TryParse(NumberOfDaysTextBox.Text, out int numDays))
+            {
+                ShowAvailable(startDate, endDate, numGuests, numDays);
+            }
+            else
+            {
+                MessageBox.Show("Invalid input. Please enter valid dates, number of guests, and number of days.");
+            }
+        }
+
+        private void ShowAvailable(DateTime startDate, DateTime endDate, int numGuests, int numDays)
+        {
+            List<AccommodationReservation> reservations = _reservationRepository.GetReservationsForAccommodation(_selectedAccommodation.id);
+
+            List<(DateTime, DateTime)> availablePeriods = GetAvailablePeriods(startDate, endDate, numGuests, numDays, _selectedAccommodation, reservations);
+
+            AddAvailable(numGuests, numDays, availablePeriods);
+            
+            if (availablePeriods.Count == 0)
+            {
+                MessageBox.Show("No available dates for the selected criteria, here are other dates.");
+                ShowAvailable(startDate.AddDays(-5), endDate.AddDays(5), numGuests, numDays);
+            }
+        }
         private List<(DateTime, DateTime)> GetAvailablePeriods(DateTime startDate, DateTime endDate, int numGuests, int numDays, Accommodation selectedAccommodation, List<AccommodationReservation> reservations)
         {
             List<(DateTime, DateTime)> availablePeriods = new List<(DateTime, DateTime)>();
@@ -59,36 +90,6 @@ namespace BookingApp.View
                     (start <= reservation.checkIn && end >= reservation.checkOut));
         }
 
-
-        private void ShowAvailable_Click(object sender, RoutedEventArgs e)
-        {
-            if (DateTime.TryParse(dpStartDate.Text, out DateTime startDate) &&
-                DateTime.TryParse(dpEndDate.Text, out DateTime endDate) &&
-                int.TryParse(NumberOfGuestsTextBox.Text, out int numGuests) &&
-                int.TryParse(NumberOfDaysTextBox.Text, out int numDays))
-            {
-                ShowAvailable(startDate, endDate, numGuests, numDays);
-            }
-            else
-            {
-                MessageBox.Show("Invalid input. Please enter valid dates, number of guests, and number of days.");
-            }
-        }
-
-        private void ShowAvailable(DateTime startDate, DateTime endDate, int numGuests, int numDays)
-        {
-            List<AccommodationReservation> reservations = _reservationRepository.GetReservationsForAccommodation(_selectedAccommodation.id);
-
-            List<(DateTime, DateTime)> availablePeriods = GetAvailablePeriods(startDate, endDate, numGuests, numDays, _selectedAccommodation, reservations);
-
-            AddAvailable(numGuests, numDays, availablePeriods);
-            
-            if (availablePeriods.Count == 0)
-            {
-                MessageBox.Show("No available dates for the selected criteria, here are other dates.");
-                ShowAvailable(startDate.AddDays(-5), endDate.AddDays(5), numGuests, numDays);
-            }
-        }
 
         private void AddAvailable(int numGuests, int numDays, List<(DateTime, DateTime)> availablePeriods)
         {

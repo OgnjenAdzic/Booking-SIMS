@@ -28,7 +28,8 @@
             <Button Content="Evaluate" Click="Evaluate"/>
             <Button Content="Cancel reservations" Click="CancelReservations"/>
             <Button Content="My reservations" Click="SeeReservations"/>
-            <Button Content="Reserve" Click="MakeReservation" Margin="150,0,0,0"/>
+            <Button Content="Reserve" Click="MakeReservation" />
+            <Button Content="See reschedule reservations" Click="RescheduleReservations"></Button>
             
 
 
