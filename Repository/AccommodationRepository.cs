@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace BookingApp.Repository
 {
@@ -41,7 +42,13 @@ namespace BookingApp.Repository
         {
             _accommodations = _serializer.FromCSV(filePath);
             BindLocations();
-            return _accommodations;
+            BindOwners();
+
+
+
+            List<Accommodation> accommodations = _accommodations.OrderBy(acc => !acc.owner.IsSuperUser).ToList();
+
+            return accommodations;
         }
 
         public List<Accommodation> GetAllWithOwners()
@@ -76,6 +83,7 @@ namespace BookingApp.Repository
         public Accommodation GetById(int id)
         {
             _accommodations = _serializer.FromCSV(filePath);
+            BindLocations();
             return _accommodations.FirstOrDefault(a => a.id == id);
         }
        
@@ -90,6 +98,9 @@ namespace BookingApp.Repository
         public List<Accommodation> SearchAccommodation(string name, string location, string type, int numGuests,
             int minDays)
         {
+            _accommodations = _serializer.FromCSV(filePath);
+            BindOwners();
+            BindLocations();
             return _accommodations.Where(a =>
                 (string.IsNullOrEmpty(name) || a.name.ToLower().Contains(name.ToLower())) &&
                 (string.IsNullOrEmpty(location) || a.location.ToString().ToLower().Contains(location.ToLower())) &&
@@ -99,8 +110,16 @@ namespace BookingApp.Repository
             ).ToList();
         }
 
+        public List<Accommodation> SearchAccommodationWithSuperUsers(string name, string location, string type, int numGuests,
+            int minDays)
+        {
+            List<Accommodation> accommodations = SearchAccommodation(name, location, type, numGuests, minDays);
+            accommodations = accommodations.OrderBy(acc => !acc.owner.IsSuperUser).ToList();
 
-       
+            return accommodations;
+        }
+
+
 
         public void Delete(Accommodation accommodation)
         {

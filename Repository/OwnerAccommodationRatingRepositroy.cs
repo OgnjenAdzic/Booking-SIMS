@@ -16,14 +16,47 @@ namespace BookingApp.Repository
 
         private List<OwnerAccommodationRating> _ownerRating;
         private AccommodationReservationRepository _accommodationReservationRepository;
+        private GuestRatingRepository _guestRatingRepository;
 
         public OwnerAccommodationRatingRepositroy()
         {
             _serializer = new Serializer<OwnerAccommodationRating>();
             _ownerRating = _serializer.FromCSV(FilePath);
             _accommodationReservationRepository = new AccommodationReservationRepository();
+            _guestRatingRepository = new GuestRatingRepository();
+        }
+        public List<OwnerAccommodationRating> BindLocations()
+        {
+            LocationRepository locationRepository = new LocationRepository();
+            _ownerRating.ForEach(acc => { acc.accommodation.location = locationRepository.GetById(acc.accommodation.location.id); });
+            return _ownerRating;
         }
 
+        
+        public List<OwnerAccommodationRating> BindOwners()
+        {
+            UserRepository userRepository = new UserRepository();
+            _ownerRating.ForEach(acc => { acc.owner = userRepository.GetById(acc.owner.Id); });
+            return _ownerRating;
+        }
+        public List<OwnerAccommodationRating> BindReservation()
+        {
+            AccommodationReservationRepository accommodationReservationRepository = new AccommodationReservationRepository();
+            _ownerRating.ForEach(acc => { acc.reservations = accommodationReservationRepository.GetById(acc.reservations.id); });
+            return _ownerRating;
+        }
+        public List<OwnerAccommodationRating> BindOwner()
+        {
+            UserRepository userRepository = new UserRepository();
+            _ownerRating.ForEach(acc => { acc.accommodation.owner = userRepository.GetById(acc.accommodation.owner.Id); });
+            return _ownerRating;
+        }
+        public List<OwnerAccommodationRating> BindAccommodation()
+        {
+            AccommodationRepository accommodationRepository = new AccommodationRepository();
+            _ownerRating.ForEach(acc => { acc.accommodation = accommodationRepository.GetById(acc.accommodation.id); });
+            return _ownerRating;
+        }
         public OwnerAccommodationRating AddRating(OwnerAccommodationRating rating)
         {
             rating.id = NextId();
@@ -74,16 +107,27 @@ namespace BookingApp.Repository
                 if (DateTime.Now >= accommodationReservation.checkOut)
                 {
                     reservationsForRating.Add(accommodationReservation);
-                }
+                } 
             }
             return reservationsForRating;
 
         }
+       
 
         public OwnerAccommodationRating GetByReservationId(int reservationId)
         {
             _ownerRating = _serializer.FromCSV(FilePath);
             return _ownerRating.FirstOrDefault(g => g.reservations.id == reservationId);
+        }
+
+        public List<OwnerAccommodationRating> GetAllByOwnerId(int ownerId) {
+            _ownerRating = _serializer.FromCSV(FilePath);
+            BindAccommodation();
+            BindOwners();
+            BindReservation();  
+            
+            return _ownerRating.FindAll(g => g.owner.Id == ownerId);
+
         }
 
     }

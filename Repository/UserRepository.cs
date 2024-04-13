@@ -25,7 +25,16 @@ namespace BookingApp.Repository
             return _users.FirstOrDefault(u => u.Username == username);
 
         }
+        public User Update(User user)
+        {
+            var existingUser = _users.FirstOrDefault(a => a.Id == user.Id);
+            if (existingUser == null) return user;
+            int index = _users.IndexOf(existingUser);
+            _users[index] = user;
+            _serializer.ToCSV(FilePath, _users);
 
+            return user;
+        }
         public User GetById(int id)
         {
             _users = _serializer.FromCSV(FilePath);

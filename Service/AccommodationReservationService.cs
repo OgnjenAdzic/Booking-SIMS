@@ -39,6 +39,15 @@ namespace BookingApp.Service
             return reservationsForRating;
 
         }
+        public List<AccommodationReservation> GetAllReservations() { 
+            List<AccommodationReservation> ownerReservations=_accommodationReservationRepository.GetAll();
+            return ownerReservations;
+        }
+        public List<AccommodationReservation> GetAllReservationsForOwner(int ownerId) {
+            List<AccommodationReservation> ownerReservations = _accommodationReservationRepository.GetByOwner(ownerId);
+            return ownerReservations;
+        }
+        
     }
 
 } 

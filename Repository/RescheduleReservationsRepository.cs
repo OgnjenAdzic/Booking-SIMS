@@ -41,6 +41,7 @@ namespace BookingApp.Repository
         public List<RescheduleReservations> BindReservations()
         {
             AccommodationReservationRepository accommodationReservationRepository = new AccommodationReservationRepository();
+            accommodationReservationRepository.BindAccommodation();
             _rescheduleReservations.ForEach(acc => { acc.Reservation = accommodationReservationRepository.GetById(acc.Reservation.id); });
             return _rescheduleReservations;
         }
@@ -114,6 +115,7 @@ namespace BookingApp.Repository
         public List<RescheduleReservations> GetByOwnerAndStatusPending(int ownerId)
         {
             _rescheduleReservations = _serializer.FromCSV(filePath);
+            BindReservations();
             return _rescheduleReservations.FindAll(rr => rr.Owner.Id == ownerId && rr.Status == StatusOfReschedule.PENDING);
         }
 

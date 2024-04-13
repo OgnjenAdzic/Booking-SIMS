@@ -43,7 +43,22 @@ namespace BookingApp.View
             reschaduleReservationsForm.Show();
 
         }
+        
+        private void All_Reservations(object sender, RoutedEventArgs e)
+        {
+            OwnerReservationsOverview overview = new OwnerReservationsOverview();
+            overview.Show();
 
+        }
+        private void Rated_Reservations(object sender, RoutedEventArgs e) { 
+            OwnerAccommodationRatingOverview overview =new OwnerAccommodationRatingOverview();
+            overview.Show();
+        }
+        private void My_Profile(object sender, RoutedEventArgs e)
+        {
+            OwnerProfile profile = new OwnerProfile();
+            profile.Show();
+        }
 
     }
 }

@@ -19,6 +19,8 @@ namespace BookingApp.Model
         public Accommodation accommodation {get; set; }
         public AccommodationReservation reservations { get; set; }
 
+       
+
         public OwnerAccommodationRating()
         {
             pictures = new List<string>();
@@ -36,6 +38,7 @@ namespace BookingApp.Model
             owner = new User() { Id = Convert.ToInt32(values[5]) };
             accommodation = new Accommodation() { id = Convert.ToInt32(values[6]) };
             reservations = new AccommodationReservation() { id = Convert.ToInt32(values[7]) };
+            
         }
 
         public string[] ToCSV()

@@ -85,7 +85,7 @@ namespace BookingApp.View
                 int minDays = parameters.Length > 4 ? int.TryParse(parameters[4].Trim(), out int minResult) ? minResult : 0 : 0; // Minimalni broj dana
 
                 Accommodations = new ObservableCollection<Accommodation>(
-                    _repository.SearchAccommodation(name, location, type, numGuests, minDays));
+                    _repository.SearchAccommodationWithSuperUsers(name, location, type, numGuests, minDays));
 
             }
         }

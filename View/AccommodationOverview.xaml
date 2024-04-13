@@ -5,11 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View"
         mc:Ignorable="d"
-        Title="AccommodationOverview" Height="500" Width="800">
+        Title="AccommodationOverview" Height="500" Width="850">
     <Grid Height="484" VerticalAlignment="Top">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="760"/>
+            <ColumnDefinition Width="800"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
@@ -45,7 +45,7 @@
                     <DataGridTextColumn Header="Type" Binding="{Binding type}" Width="150"/>
                     <DataGridTextColumn Header="Max guests" Binding="{Binding maxGuests}" Width="150"/>
                     <DataGridTextColumn Header="Min reservation days" Binding="{Binding minReservationDays}" Width="*"/>
-
+                    <DataGridTextColumn Header="Is super star?" Binding="{Binding owner.IsSuperUser}" Width="*"/>
                 </DataGrid.Columns>
             </DataGrid>
             

@@ -35,6 +35,7 @@ namespace BookingApp.View
 
         private AccommodationReservation _selectedReservation;
         private OwnerAccommodationRatingRepositroy _ownerRatingRepository;
+        private OwnerAccommodationRatingService _ownerAccommodationRatingService;
 
         public RatingOwnerForm(AccommodationReservation accommodationReservation)
         {
@@ -42,6 +43,7 @@ namespace BookingApp.View
             this.DataContext = this;
             _selectedReservation = accommodationReservation;
             _ownerRatingRepository = new OwnerAccommodationRatingRepositroy();
+            _ownerAccommodationRatingService = new OwnerAccommodationRatingService();
             Numbers = new ObservableCollection<int> { 1, 2, 3, 4, 5 };
             _picutures = new List<string>();
         }
@@ -93,6 +95,8 @@ namespace BookingApp.View
             ownerRating.accommodation.id = _selectedReservation.accommodation.id;
             ownerRating.owner.Id = _selectedReservation.accommodation.owner.Id;
             _ownerRatingRepository.Create(ownerRating);
+
+            _ownerAccommodationRatingService.UpdateUserSuperStar(ownerRating.owner.Id);
             MessageBox.Show("Rating successful");
             this.Close();
         }

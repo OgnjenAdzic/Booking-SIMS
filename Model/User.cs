@@ -11,7 +11,7 @@ namespace BookingApp.Model
         public string Username { get; set; }
         public string Password { get; set; }
         public UserType Type { get; set; }
-
+        public bool IsSuperUser { get; set; }
         public User() { }
 
         public User(string username, string password)
@@ -22,7 +22,7 @@ namespace BookingApp.Model
 
         public string[] ToCSV()
         {
-            string[] csvValues = { Id.ToString(), Username, Password, Type.ToString()};
+            string[] csvValues = { Id.ToString(), Username, Password, Type.ToString(), IsSuperUser.ToString()};
             return csvValues;
         }
 
@@ -32,6 +32,8 @@ namespace BookingApp.Model
             Username = values[1];
             Password = values[2];
             Type = (UserType)Enum.Parse(typeof(UserType), values[3]);
+            IsSuperUser = Convert.ToBoolean(values[4]);
+          
         }
     }
 }

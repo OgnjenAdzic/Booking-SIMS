@@ -8,6 +8,7 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace BookingApp.Model
 {
+    //Vlasnik ocjenjuje gosta
     public class GuestRating: ISerializable
     {   
         public int id { get; set; } 

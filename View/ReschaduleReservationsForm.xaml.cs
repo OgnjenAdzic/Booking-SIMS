@@ -29,18 +29,24 @@ namespace BookingApp.View
         private string _name;
         private string _surname;
         private string _nameOfAccommodation;
+        private string _city;
+        private string _country;
         private DateTime _oldCheckIn;
         private DateTime _oldCheckOut;
 
         private RescheduleReservationsService _rescheduleReservationsService;
         public ObservableCollection<RescheduleReservations> RescheduleReservations { get; set; }
-        public ReschaduleReservationsForm()
+
+        public RescheduleReservations SelectedRescheduleReservation{ get; set; }
+
+    public ReschaduleReservationsForm()
         {
             InitializeComponent();
             this.DataContext = this;
             _rescheduleReservationsService = new RescheduleReservationsService();
             int loggedId = SignInForm.LoggedUser.Id; 
             RescheduleReservations = new ObservableCollection<RescheduleReservations>(_rescheduleReservationsService.GetByOwnerAndStatusPending(loggedId));
+       
         }
 
         public string GuestName
@@ -72,7 +78,24 @@ namespace BookingApp.View
                 OnPropertyChanged(nameof(ApartmentName));
             }
         }
-
+        public string City
+        {
+            get => _city;
+            set
+            {
+                _city = value;
+                OnPropertyChanged(nameof(City));
+            }
+        }
+        public string Country
+        {
+            get => _country;
+            set
+            {
+                _country = value;
+                OnPropertyChanged(nameof(Country));
+            }
+        }
         public DateTime OldCheckIn
         {
             get => _oldCheckIn;
@@ -102,7 +125,37 @@ namespace BookingApp.View
 
         private void Reschedule_Click(object sender, RoutedEventArgs e)
         {
-             
+            if (SelectedRescheduleReservation == null)
+            {
+
+                return;
+            }
+            _rescheduleReservationsService.AcceptRescheduleReservation(SelectedRescheduleReservation);
+
+            int loggedId = SignInForm.LoggedUser.Id;
+            RefreshView(_rescheduleReservationsService.GetByOwnerAndStatusPending(loggedId));
+        }
+
+        private void RefreshView(List<RescheduleReservations> rescheduleReservations)
+        {
+            RescheduleReservations.Clear();
+
+            foreach (RescheduleReservations rescheduleReservation in rescheduleReservations)
+            {
+                RescheduleReservations.Add(rescheduleReservation);
+            }
+        }
+        private void Decline_Click (object sender, RoutedEventArgs e) 
+        {
+            if(SelectedRescheduleReservation == null)
+            {
+                return;
+            }
+            RescheduleCommentForm form = new RescheduleCommentForm(SelectedRescheduleReservation);
+            form.ShowDialog();
+
+            int loggedId = SignInForm.LoggedUser.Id;
+            RefreshView(_rescheduleReservationsService.GetByOwnerAndStatusPending(loggedId));
         }
     }
 }

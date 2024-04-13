@@ -48,7 +48,8 @@ namespace BookingApp.Model
         {
             Id = Convert.ToInt32(values[0]);
             Reservation = new AccommodationReservation() { id = Convert.ToInt32(values[1]) };
-            Enum.TryParse(values[2], out StatusOfReschedule Status);
+            Enum.TryParse(values[2], out StatusOfReschedule StatusTmp);
+            Status = StatusTmp;
             NewCheckIn = DateTime.ParseExact(values[3], "yyyy-MM-dd", null);
             NewCheckOut = DateTime.ParseExact(values[4], "yyyy-MM-dd", null);
             Comment =  values[5];

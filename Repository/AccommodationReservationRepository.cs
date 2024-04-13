@@ -79,8 +79,17 @@ namespace BookingApp.Repository
             _accommodationReservations.Add(accommodationReservation);
             _serializer.ToCSV(reservationFilePath, _accommodationReservations);
             return accommodationReservation;
+        }
 
+        public AccommodationReservation Update(AccommodationReservation accommodationReservation)
+        {
+            var existingAccommodationReservation = _accommodationReservations.FirstOrDefault(a => a.id == accommodationReservation.id);
+            if (existingAccommodationReservation == null) return accommodationReservation;
+            int index = _accommodationReservations.IndexOf(existingAccommodationReservation);
+            _accommodationReservations[index] = accommodationReservation;
+            _serializer.ToCSV(reservationFilePath, _accommodationReservations);
 
+            return accommodationReservation;
         }
 
         public int NextId()
@@ -104,7 +113,8 @@ namespace BookingApp.Repository
         public AccommodationReservation GetById(int id)
         {
             _accommodationReservations = _serializer.FromCSV(reservationFilePath);
-            
+            BindAccommodation();
+            BindUser(); 
             return _accommodationReservations.FirstOrDefault(a => a.id == id);
         }
 
