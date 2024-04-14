@@ -1,4 +1,4 @@
-﻿using BookingApp.Domain.Model;
+﻿using BookingApp.Model;
 using BookingApp.Serializer;
 using BookingApp.Service;
 using System;
@@ -17,7 +17,6 @@ namespace BookingApp.Repository
         private const string filePath = "../../../Resources/Data/accommodations.csv";
         private readonly Serializer<Accommodation> _serializer;
         private List<Accommodation> _accommodations;
-        private AccommodationService _service;
 
         public AccommodationRepository()
         {
@@ -35,7 +34,7 @@ namespace BookingApp.Repository
         public List<Accommodation> BindOwners()
         {
             UserRepository userRepository = new UserRepository();
-            _accommodations.ForEach(acc => { acc.owner = userRepository.GetById(acc.owner.Id); });
+            _accommodations.ForEach(acc => { acc.owner =userRepository.GetById(acc.owner.Id); });
             return _accommodations;
         }
 
@@ -59,10 +58,6 @@ namespace BookingApp.Repository
             BindOwners();
             return _accommodations;
         }
-
-
-       
-       
 
         public Accommodation Save(Accommodation accommodation)
         {
@@ -100,12 +95,25 @@ namespace BookingApp.Repository
             _serializer.ToCSV(filePath, _accommodations);
         }
 
-
+        public List<Accommodation> SearchAccommodation(string name, string location, string type, int numGuests,
+            int minDays)
+        {
+            _accommodations = _serializer.FromCSV(filePath);
+            BindOwners();
+            BindLocations();
+            return _accommodations.Where(a =>
+                (string.IsNullOrEmpty(name) || a.name.ToLower().Contains(name.ToLower())) &&
+                (string.IsNullOrEmpty(location) || a.location.ToString().ToLower().Contains(location.ToLower())) &&
+                (string.IsNullOrEmpty(type) || a.type.ToString().ToLower() == type.ToLower()) &&
+                (numGuests == 0 || a.maxGuests >= numGuests) &&
+                (minDays == 0 || a.minReservationDays <= minDays)
+            ).ToList();
+        }
 
         public List<Accommodation> SearchAccommodationWithSuperUsers(string name, string location, string type, int numGuests,
             int minDays)
         {
-            List<Accommodation> accommodations = _service.SearchAccommodation(name, location, type, numGuests, minDays);
+            List<Accommodation> accommodations = SearchAccommodation(name, location, type, numGuests, minDays);
             accommodations = accommodations.OrderBy(acc => !acc.owner.IsSuperUser).ToList();
 
             return accommodations;

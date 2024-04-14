@@ -1,0 +1,30 @@
+﻿<Window x:Class="BookingApp.View.ReschaduleReservationsForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View"
+        mc:Ignorable="d"
+        Title="ReschaduleReservationsForm" Height="450" Width="700">
+    <Grid>
+        <StackPanel Orientation="Vertical">
+            <StackPanel Orientation="Horizontal" >
+                <Button Content="Reschedule" Click="Reschedule_Click"  Width="100" Margin="5"/>
+                <Button Content="Decline" Click="Decline_Click" Width="100" Margin="5"/>
+            </StackPanel>
+            <DataGrid  ItemsSource="{Binding RescheduleReservations}" AutoGenerateColumns="False" SelectionMode="Single" IsReadOnly="True" CanUserAddRows="false" SelectedItem="{Binding SelectedRescheduleReservation}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="New CheckIn" Binding="{Binding NewCheckIn}" Width="*" />
+                    <DataGridTextColumn Header="New CheckOut" Binding="{Binding NewCheckOut}" Width="*" />
+                    <DataGridTextColumn Header="Name of accommodation" Binding="{Binding Reservation.accommodation.name}" Width="*" />
+                    <DataGridTextColumn Header="City" Binding="{Binding Reservation.accommodation.location.city}" Width="*" />
+                    <DataGridTextColumn Header="Country" Binding="{Binding Reservation.accommodation.location.country}" Width="*" />
+                    <DataGridTextColumn Header="Old CheckIn" Binding="{Binding Reservation.checkIn}" Width="*" />
+                    <DataGridTextColumn Header="Old CheckOut" Binding="{Binding Reservation.checkOut}" Width="*" />
+                    <DataGridTextColumn Header="Already-reserved" Binding="{Binding IsDateRangeReserved}" Width="*"/>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>
