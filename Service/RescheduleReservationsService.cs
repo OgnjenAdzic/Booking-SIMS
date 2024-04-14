@@ -1,4 +1,4 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.Domain.Model;
 using BookingApp.Repository;
 using System;
 using System.Collections.Generic;
@@ -21,7 +21,7 @@ namespace BookingApp.Service
 
        public RescheduleReservations DeclineRescheduleReservation(RescheduleReservations rescheduleReservations)
         {
-            rescheduleReservations.Status = Model.Enums.StatusOfReschedule.REJECTED;
+            rescheduleReservations.Status = Domain.Model.Enums.StatusOfReschedule.REJECTED;
             _rescheduleReservationsRepository.Update(rescheduleReservations);
 
             return rescheduleReservations;
@@ -33,7 +33,7 @@ namespace BookingApp.Service
             {
                 return null;
             }
-            rescheduleReservations.Status = Model.Enums.StatusOfReschedule.APPROVED;
+            rescheduleReservations.Status = Domain.Model.Enums.StatusOfReschedule.APPROVED;
             int reservationId = rescheduleReservations.Reservation.id;
             AccommodationReservation accommodationReservation = _accommodationReservationRepository.GetById(reservationId);
             accommodationReservation.checkIn = rescheduleReservations.NewCheckIn;

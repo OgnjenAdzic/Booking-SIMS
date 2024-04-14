@@ -1,0 +1,139 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Windows;
+using System.Windows.Input;
+using BookingApp.Domain.Model;
+using BookingApp.Repository;
+using BookingApp.Service;
+using Microsoft.Win32;
+
+namespace BookingApp.WPF.ViewModels
+{
+    public class RatingOwnerFormViewModel : INotifyPropertyChanged
+    {
+        private int _cleanliness;
+        private int _hospitality;
+        private string _comment;
+        private ObservableCollection<string> _pictures;
+        private AccommodationReservation _selectedReservation;
+        private OwnerAccommodationRatingRepositroy _ownerRatingRepository;
+
+        public RatingOwnerFormViewModel(AccommodationReservation accommodationReservation)
+        {
+            _selectedReservation = accommodationReservation;
+            _ownerRatingRepository = new OwnerAccommodationRatingRepositroy();
+            Numbers = new ObservableCollection<int> { 1, 2, 3, 4, 5 };
+            Pictures = new ObservableCollection<string>();
+            ConfirmCommand = new RelayCommand(Confirm);
+            CancelCommand = new RelayCommand(Cancel);
+            PictureAddCommand = new RelayCommand(PictureAdd);
+            PictureDeleteCommand = new RelayCommand(PictureDelete);
+        }
+
+        public ObservableCollection<int> Numbers { get; }
+        public ObservableCollection<string> Pictures
+        {
+            get => _pictures;
+            set => SetProperty(ref _pictures, value);
+        }
+
+        public int Cleanliness
+        {
+            get => _cleanliness;
+            set => SetProperty(ref _cleanliness, value);
+        }
+
+        public int Hospitality
+        {
+            get => _hospitality;
+            set => SetProperty(ref _hospitality, value);
+        }
+
+        public string Comment
+        {
+            get => _comment;
+            set => SetProperty(ref _comment, value);
+        }
+
+        public ICommand ConfirmCommand { get; }
+        public ICommand CancelCommand { get; }
+        public ICommand PictureAddCommand { get; }
+        public ICommand PictureDeleteCommand { get; }
+
+        private void Confirm(object obj)
+        {
+            OwnerAccommodationRating ownerRating = new OwnerAccommodationRating
+            {
+                reservations = _selectedReservation,
+                cleanliness = _cleanliness,
+                hospitality = _hospitality,
+                comment = _comment,
+                pictures = _pictures.ToList(),
+                accommodation = new Accommodation { id = _selectedReservation.accommodation.id },
+                owner = new User { Id = _selectedReservation.accommodation.owner.Id }
+            };
+            _ownerRatingRepository.Create(ownerRating);
+            MessageBox.Show("Rating successful");
+            ((Window)obj)?.Close();
+        }
+
+        private void Cancel(object obj)
+        {
+            ((Window)obj)?.Close();
+        }
+
+        private void PictureAdd(object obj)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Title = "Select a picture",
+                Filter = "All supported graphics|*.jpg;*.jpeg;*.png|" +
+                         "JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg|" +
+                         "Portable Network Graphic (*.png)|*.png"
+            };
+            if (openFileDialog.ShowDialog() == true)
+            {
+                string selectedPicturePath = openFileDialog.FileName;
+                string relativePath = MakeRelativePath(selectedPicturePath);
+                Pictures.Add(relativePath);
+            }
+        }
+
+        private string MakeRelativePath(string fullPath)
+        {
+            string currentDirectory = System.IO.Directory.GetCurrentDirectory();
+            System.Uri fullUri = new System.Uri(fullPath);
+            System.Uri relativeUri = new System.Uri(currentDirectory + System.IO.Path.DirectorySeparatorChar);
+            string relativePath = relativeUri.MakeRelativeUri(fullUri).ToString();
+            relativePath = relativePath.Replace('/', System.IO.Path.DirectorySeparatorChar);
+            return relativePath;
+        }
+
+        private void PictureDelete(object obj)
+        {
+            if (Pictures.Count > 0)
+            {
+                Pictures.RemoveAt(Pictures.Count - 1);
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string propertyName = null)
+        {
+            if (EqualityComparer<T>.Default.Equals(field, value)) return false;
+            field = value;
+            OnPropertyChanged(propertyName);
+            return true;
+        }
+    }
+}

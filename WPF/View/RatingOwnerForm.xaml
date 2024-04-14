@@ -1,0 +1,41 @@
+﻿<Window x:Class="BookingApp.WPF.View.RatingOwnerForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RatingOwnerForm" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"></RowDefinition>
+            <RowDefinition Height="40"></RowDefinition>
+            <RowDefinition Height="40"></RowDefinition>
+            <RowDefinition Height="40"></RowDefinition>
+            <RowDefinition Height="40"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0">Cleanliness</Label>
+        <Label Grid.Row="1" Grid.Column="0">Hospitality</Label>
+        <Label Grid.Row="2" Grid.Column="0">Comment</Label>
+        <Label Grid.Row="3" Grid.Column="0">Pictures</Label>
+
+        <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding Numbers}" SelectedItem="{Binding Cleanliness}" ></ComboBox>
+        <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Numbers}" SelectedItem="{Binding Hospitality}" ></ComboBox>
+        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Comment}" ></TextBox>
+        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+            <Button Height="20" Width="20" Margin="10,0,10,0" Command="{Binding PictureAddCommand}">+</Button>
+            <Button Height="20" Width="20" Margin="10,0,10,0" Command="{Binding PictureDeleteCommand}">-</Button>
+        </StackPanel>
+
+        <WrapPanel Grid.Row="4" Grid.Column="0">
+            <Separator Visibility="Hidden" Width="300"></Separator>
+            <Button Command="{Binding ConfirmCommand}">Confirm</Button>
+        </WrapPanel>
+
+        <WrapPanel Grid.Row="4" Grid.Column="1">
+            <Button Command="{Binding CancelCommand}">Cancel</Button>
+        </WrapPanel>
+    </Grid>
+</Window>
