@@ -21,6 +21,8 @@
                     <DataGridTextColumn Header="Country" Binding="{Binding Reservation.accommodation.location.country}" Width="*" />
                     <DataGridTextColumn Header="Old CheckIn" Binding="{Binding Reservation.checkIn}" Width="*" />
                     <DataGridTextColumn Header="Old CheckOut" Binding="{Binding Reservation.checkOut}" Width="*" />
+                    <DataGridTextColumn Header="Already-reserved" Binding="{Binding IsDateRangeReserved}" Width="*"/>
+
                 </DataGrid.Columns>
             </DataGrid>
         </StackPanel>

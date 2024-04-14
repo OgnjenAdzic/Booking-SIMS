@@ -215,6 +215,8 @@ namespace BookingApp.Repository
             }
             return availableForCancelation;
         }
+
+        
     }
 }
 

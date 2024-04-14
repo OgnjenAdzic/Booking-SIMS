@@ -43,8 +43,42 @@ namespace BookingApp.Service
             _rescheduleReservationsRepository.Update(rescheduleReservations);
             return rescheduleReservations;
         }
-        public List<RescheduleReservations> GetByOwnerAndStatusPending( int ownerId) {
-            return _rescheduleReservationsRepository.GetByOwnerAndStatusPending(ownerId);
+        public bool DatesIntertwine(DateTime startDate1, DateTime endDate1, DateTime startDate2, DateTime endDate2)
+        {
+            if(endDate1.Date < startDate2.Date ||  endDate2.Date < startDate1.Date)
+            {
+                return false;
+            }
+            return true;
+        }
+        public bool ExistsReservationForDateRange(int accommodationId, DateTime startDate, DateTime endDate)
+        {
+            List<AccommodationReservation> accommodationReservations = _accommodationReservationRepository.GetReservationsForAccommodation(accommodationId);
+            return accommodationReservations.Any(ar => DatesIntertwine(ar.checkIn, ar.checkOut, startDate, endDate));
+        }
+        public bool ExistsReservationForDateRangeExcludeById(int accommodationId, DateTime startDate, DateTime endDate, int reservationId)
+        {
+            List<AccommodationReservation> accommodationReservations = _accommodationReservationRepository.GetReservationsForAccommodation(accommodationId);
+            accommodationReservations.RemoveAll(ar => ar.id ==  reservationId);
+            return accommodationReservations.Any(ar => DatesIntertwine(ar.checkIn, ar.checkOut, startDate, endDate));
+        }
+        public List<RescheduleReservations> GetByOwnerAndStatusPending(int ownerId) {
+            List<RescheduleReservations> rescheduleReservations = _rescheduleReservationsRepository.GetByOwnerAndStatusPending(ownerId);
+
+            foreach(RescheduleReservations rescheduleReservation in rescheduleReservations)
+            {
+                int accommodationId = rescheduleReservation.Reservation.accommodation.id;
+                int excludeReservationId = rescheduleReservation.Reservation.id;
+                if (ExistsReservationForDateRangeExcludeById(accommodationId, rescheduleReservation.NewCheckIn, rescheduleReservation.NewCheckOut, excludeReservationId))
+                {
+                    rescheduleReservation.IsDateRangeReserved = true;
+                }
+                else
+                {
+                   rescheduleReservation.IsDateRangeReserved = false;
+                }
+            }
+            return rescheduleReservations;
         }
 
 

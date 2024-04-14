@@ -38,8 +38,8 @@
         <ListView Name="AvailableDatesListView" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Check-In" Width="300" DisplayMemberBinding="{Binding checkIn}"/>
-                    <GridViewColumn Header="Check-Out" Width="300" DisplayMemberBinding="{Binding checkOut}"/>
+                    <GridViewColumn Header="Check-In" Width="250" DisplayMemberBinding="{Binding checkIn}"/>
+                    <GridViewColumn Header="Check-Out" Width="250" DisplayMemberBinding="{Binding checkOut}"/>
                 </GridView>
             </ListView.View>
             

@@ -22,6 +22,7 @@ namespace BookingApp.Model
         public string Comment { get; set; }
 
         public User Owner { get; set; }
+        public bool IsDateRangeReserved { get; set; }
 
         public RescheduleReservations()
         {
@@ -39,7 +40,7 @@ namespace BookingApp.Model
 
         public string[] ToCSV()
         {
-            string[] csvValues = { Id.ToString(), Reservation.id.ToString(), Status.ToString(), NewCheckIn.ToString("yyyy-MM-dd"), NewCheckOut.ToString("yyyy-MM-dd"), Comment ,Owner.Id.ToString()};
+            string[] csvValues = { Id.ToString(), Reservation.id.ToString(), Status.ToString(), NewCheckIn.ToString("yyyy-MM-dd"), NewCheckOut.ToString("yyyy-MM-dd"), Comment ,Owner.Id.ToString(), IsDateRangeReserved.ToString()};
             return csvValues;
         }
 
@@ -54,6 +55,7 @@ namespace BookingApp.Model
             NewCheckOut = DateTime.ParseExact(values[4], "yyyy-MM-dd", null);
             Comment =  values[5];
             Owner = new User() { Id = Convert.ToInt32(values[6]) };
+            IsDateRangeReserved = Convert.ToBoolean(values[7]);
         }
 
 
