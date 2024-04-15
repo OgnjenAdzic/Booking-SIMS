@@ -40,6 +40,7 @@
                     <DataGridTextColumn Header="Type" Binding="{Binding type}" Width="150"/>
                     <DataGridTextColumn Header="Max guests" Binding="{Binding maxGuests}" Width="150"/>
                     <DataGridTextColumn Header="Min reservation days" Binding="{Binding minReservationDays}" Width="*"/>
+                    <DataGridTextColumn Header="Is super star?" Binding="{Binding owner.IsSuperUser}" Width="*"/>
                 </DataGrid.Columns>
             </DataGrid>
         </StackPanel>
