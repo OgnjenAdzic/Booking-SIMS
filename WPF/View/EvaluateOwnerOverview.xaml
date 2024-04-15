@@ -20,8 +20,8 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="2" Grid.Column="1">
-            <DataGrid ItemsSource="{Binding reservations}"
-                      SelectedItem="{Binding Path=_selectedReservation}"
+            <DataGrid ItemsSource="{Binding Reservations}"
+                      SelectedItem="{Binding SelectedReservation}"
                       IsReadOnly="True" SelectionMode="Single" 
                       AutoGenerateColumns="False" Height="325" HeadersVisibility="Column" FontSize="13">
                 <DataGrid.Columns>
@@ -33,15 +33,14 @@
         </StackPanel>
 
         <ToolBar Grid.Row="0" Grid.ColumnSpan="3">
-            <Button Click="RateOwner_Click">
+            <Button Command="{Binding RateOwnerCommand}">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="../Resources/Images/add.png" Width="20" Height="25"/>
                     <TextBlock Text="Rate" FontSize="14" VerticalAlignment="Center" Margin="5,0,0,0" />
                 </StackPanel>
             </Button>
-
-
         </ToolBar>
 
     </Grid>
 </Window>
+

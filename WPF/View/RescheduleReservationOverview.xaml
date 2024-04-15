@@ -20,29 +20,29 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        
-        <Label Content="Start:" Grid.Row="0" Grid.Column="0"/>
-        <DatePicker Name="dpStartDate" Grid.Row="0" Grid.Column="1" />
 
-        
+        <Label Content="Start:" Grid.Row="0" Grid.Column="0" />
+        <DatePicker Name="dpStartDate" Grid.Row="0" Grid.Column="1" SelectedDate="{Binding StartDate}"/>
+
+
         <Label Content="End:" Grid.Row="1" Grid.Column="0"/>
-        <DatePicker Name="dpEndDate" Grid.Row="1" Grid.Column="1"/>
+        <DatePicker Name="dpEndDate" Grid.Row="1" Grid.Column="1" SelectedDate="{Binding EndDate}"/>
 
-        
 
-        
-        <Button Content="Search" Click="ShowAvailable_Click" Grid.Row="4" Grid.Column="0" Width="250"/>
-        <Button Content="Reschedule" Grid.Row="4" Grid.Column="1" Click="Confirme"/>
 
-        
-        <ListView Name="AvailableDatesListView" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
+
+        <Button Content="Search"  Command="{Binding SearchCommand}" Grid.Row="4" Grid.Column="0" Width="250"/>
+        <Button Content="Reschedule" Command="{Binding RescheduleReservationCommand}" Grid.Row="4" Grid.Column="1" />
+
+
+        <ListView Name="AvailableDatesListView"   SelectedItem="{Binding SelectedAvailablePeriod}" ItemsSource="{Binding AvailablePeriods}" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Check-In" Width="250" DisplayMemberBinding="{Binding checkIn}"/>
-                    <GridViewColumn Header="Check-Out" Width="250" DisplayMemberBinding="{Binding checkOut}"/>
+                    <GridViewColumn Header="Check-In" Width="300" DisplayMemberBinding="{Binding CheckIn}"/>
+                    <GridViewColumn Header="Check-Out" Width="300" DisplayMemberBinding="{Binding CheckOut}"/>
                 </GridView>
             </ListView.View>
-            
+
         </ListView>
     </Grid>
 </Window>

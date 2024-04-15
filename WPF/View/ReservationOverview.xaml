@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View"
         mc:Ignorable="d"
-        Title="ReservationOverview" Height="450" Width="800">
+        Title="Window1" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -22,30 +22,30 @@
 
         <!-- Start Date -->
         <Label Content="Start:" Grid.Row="0" Grid.Column="0"/>
-        <DatePicker Name="dpStartDate" Grid.Row="0" Grid.Column="1" />
+        <DatePicker Name="dpStartDate" Grid.Row="0" Grid.Column="1" SelectedDate="{Binding StartDate}" />
 
         <!-- End Date -->
         <Label Content="End:" Grid.Row="1" Grid.Column="0"/>
-        <DatePicker Name="dpEndDate" Grid.Row="1" Grid.Column="1"/>
+        <DatePicker Name="dpEndDate" Grid.Row="1" Grid.Column="1" SelectedDate="{Binding EndDate}"/>
 
         <!-- Number of Guests -->
         <Label Content="Number of Guests:" Grid.Row="2" Grid.Column="0"/>
-        <TextBox Grid.Row="2" Grid.Column="1" Name="NumberOfGuestsTextBox"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Name="NumberOfGuestsTextBox" Text="{Binding NumGuests}"/>
 
         <!-- Number of Days -->
         <Label Content="Number of Days:" Grid.Row="3" Grid.Column="0"/>
-        <TextBox Grid.Row="3" Grid.Column="1" Name="NumberOfDaysTextBox"/>
+        <TextBox Grid.Row="3" Grid.Column="1" Name="NumberOfDaysTextBox" Text="{Binding NumDays}"/>
 
         <!-- Search Button -->
-        <Button Content="Search" Click="ShowAvailable_Click" Grid.Row="4" Grid.Column="0" Width="250"/>
-        <Button Content="Make reservation" Grid.Row="4" Grid.Column="1" Click="MakeReservation"/>
+        <Button Content="Search" Command="{Binding SearchCommand}" Grid.Row="4" Grid.Column="0" Width="250"/>
+        <Button Content="Make reservation" Command="{Binding MakeReservationCommand}" Grid.Row="4" Grid.Column="1" />
 
         <!-- Available Dates List -->
-        <ListView Name="AvailableDatesListView" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
+        <ListView Name="AvailableDatesListView" SelectedItem="{Binding SelectedAvailablePeriod}" ItemsSource="{Binding AvailablePeriods}" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Check-In" Width="300" DisplayMemberBinding="{Binding checkIn}"/>
-                    <GridViewColumn Header="Check-Out" Width="300" DisplayMemberBinding="{Binding checkOut}"/>
+                    <GridViewColumn Header="Check-In" Width="300" DisplayMemberBinding="{Binding CheckIn}"/>
+                    <GridViewColumn Header="Check-Out" Width="300" DisplayMemberBinding="{Binding CheckOut}"/>
                 </GridView>
             </ListView.View>
             <!-- Items to be added programmatically -->

@@ -16,60 +16,23 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using BookingApp.Model;
 using BookingApp.Repository;
+using BookingApp.WPF.ViewModel;
 
 namespace BookingApp.WPF.View
 {
     /// <summary>
     /// Interaction logic for MyReservationsOverview.xaml
     /// </summary>
-    public partial class MyReservationsOverview : Window, INotifyPropertyChanged
+    public partial class MyReservationsOverview : Window
     {
 
-        public AccommodationReservationRepository _accommodationReservationRepository;
-        public AccommodationReservation selectedReservation { set; get; }
-        public ObservableCollection<AccommodationReservation> reservations { set; get; }
+       
         public MyReservationsOverview()
         {
             InitializeComponent();
-            this.DataContext = this;
+            this.DataContext = new MyReservationsOverviewViewModel();
 
-            _accommodationReservationRepository = new AccommodationReservationRepository();
-            int loginId = SignInForm.LoggedUser.Id;
-            reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationRepository.GetReservations(loginId));
         }
 
-
-        public AccommodationReservation SelectedReservation
-        {
-            set
-            {
-                selectedReservation = value;
-                OnPropertyChanged();
-            }
-            get { return selectedReservation; }
-        }
-
-        private void RescheduleReservation(object sender, RoutedEventArgs e)
-        {
-            if (selectedReservation != null)
-            {
-                RescheduleReservationOverview rescheduleReservation = new RescheduleReservationOverview(SelectedReservation);
-                rescheduleReservation.Show();
-            }
-            else
-            {
-                MessageBox.Show("First select reservation");
-            }
-            
-        }
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        
     }
 }

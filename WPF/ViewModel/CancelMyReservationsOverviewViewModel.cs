@@ -1,0 +1,80 @@
+﻿using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Windows;
+using System.Windows.Input;
+using BookingApp.Model;
+using BookingApp.Repository;
+using BookingApp.WPF.View;
+
+namespace BookingApp.WPF.ViewModel
+{
+    public class CancelMyReservationsOverviewViewModel : INotifyPropertyChanged
+    {
+        private AccommodationReservationRepository _accommodationReservationRepository;
+        private AccommodationReservation _selectedReservation;
+        private ObservableCollection<AccommodationReservation> _reservations;
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        public AccommodationReservation SelectedReservation
+        {
+            get { return _selectedReservation; }
+            set
+            {
+                _selectedReservation = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public ObservableCollection<AccommodationReservation> Reservations
+        {
+            get { return _reservations; }
+            set
+            {
+                _reservations = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public ICommand CancelReservationCommand { get; }
+
+        public CancelMyReservationsOverviewViewModel()
+        {
+            _accommodationReservationRepository = new AccommodationReservationRepository();
+            int loginId = SignInForm.LoggedUser.Id;
+            Reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationRepository.GetCancellationReservations(loginId));
+
+            CancelReservationCommand = new RelayCommand(CancelReservation);
+        }
+
+        private void CancelReservation(object parameter)
+        {
+            if (SelectedReservation != null)
+            {
+                _accommodationReservationRepository.RemoveReservation(SelectedReservation.id);
+                MessageBox.Show("Reservation successfully cancelled.");
+                RefreshReservations();
+            }
+            else
+            {
+                MessageBox.Show("Please select a reservation to cancel.");
+            }
+        }
+
+        private void RefreshReservations()
+        {
+            int loginId = SignInForm.LoggedUser.Id;
+            Reservations.Clear();
+            foreach (var reservation in _accommodationReservationRepository.GetCancellationReservations(loginId))
+            {
+                Reservations.Add(reservation);
+            }
+        }
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+}

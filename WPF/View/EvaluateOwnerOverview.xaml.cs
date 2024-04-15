@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using BookingApp.Model;
 using BookingApp.Repository;
 using BookingApp.Service;
+using BookingApp.WPF.ViewModel;
 
 namespace BookingApp.WPF.View
 {
@@ -23,41 +24,11 @@ namespace BookingApp.WPF.View
     /// </summary>
     public partial class EvaluateOwnerOverview : Window
     {
-        public OwnerAccommodationRatingRepositroy _ownerAccommodationRatingRepositroy;
-        public AccommodationReservation _selectedReservation { set; get; }
-        public ObservableCollection<AccommodationReservation> reservations {set; get; }
         public EvaluateOwnerOverview()
         {
             InitializeComponent();
-            this.DataContext = this;
-
-            _ownerAccommodationRatingRepositroy = new OwnerAccommodationRatingRepositroy();
-            int loginId = SignInForm.LoggedUser.Id;
-            reservations = new ObservableCollection<AccommodationReservation>(_ownerAccommodationRatingRepositroy.GetAllReservationsForRating(loginId));
+            DataContext = new EvaluateOwnerOverviewViewModel();
         }
-
-        private void RateOwner_Click(object sender, RoutedEventArgs e)
-        {
-            if (_selectedReservation == null)
-            {
-                MessageBoxResult result = MessageBox.Show("Must Select Reservation");
-                return;
-            }
-
-            RatingOwnerForm ratingOwnerForm = new RatingOwnerForm(_selectedReservation);
-            ratingOwnerForm.ShowDialog();
-            UpdateWidnow();
-        }
-
-        private void UpdateWidnow()
-        {
-            int loggedId = SignInForm.LoggedUser.Id;
-            reservations.Clear();
-
-            foreach (AccommodationReservation reservation in _ownerAccommodationRatingRepositroy.GetAllReservationsForRating(loggedId))
-            {
-                reservations.Add(reservation);
-            }
-        }
+        
     }
 }
