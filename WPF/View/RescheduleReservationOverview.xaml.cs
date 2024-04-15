@@ -50,7 +50,7 @@ namespace BookingApp.WPF.View
         private void ShowAvailable(DateTime startDate, DateTime endDate, int numGuests, int numDays)
         {
             List<AccommodationReservation> reservations = _reservationRepository.GetReservationsForAccommodation(SelectedReservation.accommodation.id);
-
+            reservations = reservations.Where(reservation => reservation.id != SelectedReservation.id).ToList();
             List<(DateTime, DateTime)> availablePeriods = GetAvailablePeriods(startDate, endDate, numGuests, numDays, SelectedReservation.accommodation, reservations);
 
             AddAvailable(numDays, availablePeriods);
