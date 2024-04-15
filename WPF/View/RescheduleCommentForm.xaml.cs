@@ -37,5 +37,9 @@ namespace BookingApp.WPF.View
         {
             Close();
         }
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
     }
 }
