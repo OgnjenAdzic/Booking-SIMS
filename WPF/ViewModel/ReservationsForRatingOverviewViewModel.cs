@@ -16,12 +16,14 @@ namespace BookingApp.WPF.ViewModel
         private AccommodationReservationService _accommodationReservationService;
         public ObservableCollection<AccommodationReservation> reservations { get; set; }
         public AccommodationReservation selectedReservation { get; set; }
+        public RelayCommand RateClickCommand { get; set; }
 
         public ReservationsForRatingOverviewViewModel()
         {
             _accommodationReservationService = new AccommodationReservationService();
             int loggedId = SignInForm.LoggedUser.Id;
             reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationService.GetAllOwnerReservationsForRating(loggedId));
+            RateClickCommand = new RelayCommand(Rate_Click);
         }
 
         private void UpdateWidnow()
@@ -36,7 +38,7 @@ namespace BookingApp.WPF.ViewModel
             }
         }
 
-        private void Rate_Click(object sender, RoutedEventArgs e)
+        private void Rate_Click(object sender)
         {
             if (selectedReservation == null)
             {

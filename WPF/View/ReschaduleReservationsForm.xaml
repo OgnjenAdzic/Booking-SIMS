@@ -9,8 +9,8 @@
     <Grid>
         <StackPanel Orientation="Vertical">
             <StackPanel Orientation="Horizontal" >
-                <Button Content="Reschedule" Click="Reschedule_Click"  Width="100" Margin="5"/>
-                <Button Content="Decline" Click="Decline_Click" Width="100" Margin="5"/>
+                <Button Content="Reschedule" Command="{Binding RescheduleClickCommand}"  Width="100" Margin="5"/>
+                <Button Content="Decline" Command="{Binding DeclineClickCommand}" Width="100" Margin="5"/>
             </StackPanel>
             <DataGrid  ItemsSource="{Binding RescheduleReservations}" AutoGenerateColumns="False" SelectionMode="Single" IsReadOnly="True" CanUserAddRows="false" SelectedItem="{Binding SelectedRescheduleReservation}">
                 <DataGrid.Columns>

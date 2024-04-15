@@ -10,7 +10,7 @@
         <StackPanel Orientation="Vertical" Margin="0,20,0,0">
             <DataGrid  ItemsSource="{Binding AccommodationReservations}" AutoGenerateColumns="False" SelectionMode="Single" IsReadOnly="True" CanUserAddRows="false" SelectedItem="{Binding SelectedRescheduleReservation}">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Username" Binding="{Binding user.username}" Width="*" />
+                    <DataGridTextColumn Header="Username" Binding="{Binding user.Username}" Width="*" />
                     <DataGridTextColumn Header="Name of accommodation" Binding="{Binding accommodation.name}" Width="*" />
                     <DataGridTextColumn Header="City" Binding="{Binding accommodation.location.city}" Width="*" />
                     <DataGridTextColumn Header="Country" Binding="{Binding accommodation.location.city}" Width="*" />

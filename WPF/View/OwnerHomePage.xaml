@@ -8,12 +8,12 @@
         Title="Owner HomePage" Height="450" Width="800">
     <Grid>
         <StackPanel Orientation="Vertical">
-            <Button Height="50" Width="200" Margin="0,20,0,0" Click="Create_Accommodation_Click">Create Accommodation</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Click="Reservations_For_Rating">Reservations for rating</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Click="Reservations_For_Rescheduling">Reservations for rescheduling</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Click="All_Reservations">All reservations</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Click="Rated_Reservations">Rated reservations</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Click="My_Profile">My profile</Button>
+            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding CreateAccommodationCommand}">Create Accommodation</Button>
+            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding ReservationsForRatingCommand}">Reservations for rating</Button>
+            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding ReservationsForReschedulingCommand}">Reservations for rescheduling</Button>
+            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding AllReservationsCommand}">All reservations</Button>
+            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding RatedReservationsCommand}">Rated reservations</Button>
+            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding MyProfileCommand}">My profile</Button>
 
         </StackPanel>
     </Grid>

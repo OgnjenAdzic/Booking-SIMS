@@ -33,5 +33,13 @@ namespace BookingApp.WPF.View
           
         }
 
+        private void btnSave_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
     }
 }
