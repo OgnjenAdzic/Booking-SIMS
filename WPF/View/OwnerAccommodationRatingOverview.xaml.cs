@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Service;
+using BookingApp.WPF.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -24,18 +25,10 @@ namespace BookingApp.WPF.View
     public partial class OwnerAccommodationRatingOverview : Window
     {
        
-
-        private OwnerAccommodationRatingService _ownerAccommodationRatingService;
-
-        public ObservableCollection<OwnerAccommodationRating> OwnerAccommodationRatings { get; set; }
-
         public OwnerAccommodationRatingOverview()
         {
             InitializeComponent();
-            this.DataContext = this;
-            _ownerAccommodationRatingService = new OwnerAccommodationRatingService();
-            int loggedId = SignInForm.LoggedUser.Id;
-            OwnerAccommodationRatings = new ObservableCollection<OwnerAccommodationRating>(_ownerAccommodationRatingService.GetAllByOwnerId(loggedId));
+            this.DataContext = new OwnerAccommodationRatingOverviewViewModel();
         }
 
        

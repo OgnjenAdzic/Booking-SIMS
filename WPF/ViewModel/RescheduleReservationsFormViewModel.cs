@@ -27,13 +27,16 @@ namespace BookingApp.WPF.ViewModel
         public ObservableCollection<RescheduleReservations> RescheduleReservations { get; set; }
 
         public RescheduleReservations SelectedRescheduleReservation { get; set; }
+        public RelayCommand DeclineClickCommand { get; set; }
+        public RelayCommand RescheduleClickCommand { get; set; }
 
         public RescheduleReservationsFormViewModel()
         {
             _rescheduleReservationsService = new RescheduleReservationsService();
             int loggedId = SignInForm.LoggedUser.Id;
             RescheduleReservations = new ObservableCollection<RescheduleReservations>(_rescheduleReservationsService.GetByOwnerAndStatusPending(loggedId));
-
+            DeclineClickCommand = new RelayCommand(Decline_Click);
+            RescheduleClickCommand = new RelayCommand(Reschedule_Click);
         }
 
         public string GuestName
@@ -110,7 +113,7 @@ namespace BookingApp.WPF.ViewModel
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        private void Reschedule_Click(object sender, RoutedEventArgs e)
+        private void Reschedule_Click(object sender)
         {
             if (SelectedRescheduleReservation == null)
             {
@@ -132,7 +135,7 @@ namespace BookingApp.WPF.ViewModel
                 RescheduleReservations.Add(rescheduleReservation);
             }
         }
-        private void Decline_Click(object sender, RoutedEventArgs e)
+        private void Decline_Click(object sender)
         {
             if (SelectedRescheduleReservation == null)
             {

@@ -33,7 +33,7 @@
         </StackPanel>
 
         <ToolBar Grid.Row="0" Grid.ColumnSpan="3">
-            <Button Click="Rate_Click">
+            <Button Command="{Binding RateClickCommand}">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="../Resources/Images/add.png" Width="20" Height="25"/>
                     <TextBlock Text="Rate" FontSize="14" VerticalAlignment="Center" Margin="5,0,0,0" />

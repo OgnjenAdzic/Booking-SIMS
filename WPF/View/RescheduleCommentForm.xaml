@@ -26,8 +26,8 @@
                      Text="{Binding Path=Text, UpdateSourceTrigger=PropertyChanged}"></TextBox>
         </Grid>
         <WrapPanel Grid.Row="1" FlowDirection="RightToLeft">
-            <Button Click="Cancel" Content="Cancel" HorizontalAlignment="Left" Margin="20, 5, 20, 5" Height="20" Width="60"/>
-            <Button Name="btnSave"  Click="SaveComment"  Content="Save" HorizontalAlignment="Left"  Margin="20, 5, 20, 5" Height="20" Width="60"/>
+            <Button Command="{Binding CancelCommand}" Content="Cancel" HorizontalAlignment="Left" Margin="20, 5, 20, 5" Height="20" Width="60"/>
+            <Button Name="btnSave" Click="btnSave_Click" Command="{Binding SaveCommand}"  Content="Save" HorizontalAlignment="Left"  Margin="20, 5, 20, 5" Height="20" Width="60"/>
         </WrapPanel>
         
     </Grid>

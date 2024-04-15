@@ -39,28 +39,42 @@ namespace BookingApp.WPF.ViewModel
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        public RelayCommand SaveCommand { get; set; }
+
+        public RelayCommand CancelCommand { get; set; }
         public RescheduleCommentFormViewModel(RescheduleReservations rescheduleReservations)
         {
             _selectedRescheduleReservation = rescheduleReservations;
 
             _rescheduleReservationsService = new RescheduleReservationsService();
+            SaveCommand = new RelayCommand(SaveComment, CanSaveComment);
+            CancelCommand = new RelayCommand(CancelComment, CanCancelComment);
         }
 
 
 
 
-        private void SaveComment(object sender, RoutedEventArgs e)
+        private void SaveComment(object sender)
         {
 
             _selectedRescheduleReservation.Comment = Text;
             _rescheduleReservationsService.DeclineRescheduleReservation(_selectedRescheduleReservation);
 
-            Close();
+            //Close();
         }
 
-        private void Cancel(object sender, RoutedEventArgs e)
+        private bool CanSaveComment(object sender)
         {
-            Close();
+            return true;
+        }
+
+        private void CancelComment(object sender)
+        {
+            
+        }
+        private bool CanCancelComment(object sender)
+        {
+            return true;
         }
     }
 }
