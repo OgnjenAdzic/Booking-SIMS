@@ -16,30 +16,22 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using BookingApp.Model;
 using BookingApp.Repository;
+using BookingApp.WPF.ViewModel;
 
 namespace BookingApp.WPF.View
 {
     /// <summary>
     /// Interaction logic for RescheduledOverview.xaml
     /// </summary>
-    public partial class RescheduledOverview : Window, INotifyPropertyChanged
+    public partial class RescheduledOverview : Window
     {
-        public ObservableCollection<RescheduleReservations> rescheduleReservations { get; set; }
-        private RescheduleReservationsRepository _repository;
+      
         public RescheduledOverview()
         {
             InitializeComponent();
-            this.DataContext = this;
-            _repository = new RescheduleReservationsRepository();
-            int logedIn = SignInForm.LoggedUser.Id;
-            rescheduleReservations = new ObservableCollection<RescheduleReservations>(_repository.GetAllReservationsForReschedule(logedIn));
+            this.DataContext = new RescheduledOverviewViewModel();
             
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }

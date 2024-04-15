@@ -1,6 +1,7 @@
 ﻿using BookingApp.Model;
 using BookingApp.Repository;
 using BookingApp.Service;
+using BookingApp.WPF.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,58 +25,13 @@ namespace BookingApp.WPF.View
     /// </summary>
     public partial class RescheduleCommentForm : Window
     {
-
-        private string _text;
-        public string Text
-        {
-            get => _text;
-            set
-            {
-                if (value != _text)
-                {
-                    _text = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        private RescheduleReservations _selectedRescheduleReservation;
-
-
-        private RescheduleReservationsService _rescheduleReservationsService;
-
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
         public RescheduleCommentForm(RescheduleReservations rescheduleReservations)
         {
             InitializeComponent();
             Title = "Leave comment";
-            DataContext = this;
-            _selectedRescheduleReservation = rescheduleReservations;
-
-            _rescheduleReservationsService = new RescheduleReservationsService();
+            DataContext = new RescheduleCommentFormViewModel(rescheduleReservations);
+          
         }
 
-        
-        
-
-        private void SaveComment(object sender, RoutedEventArgs e)
-        {
-
-            _selectedRescheduleReservation.Comment = Text;
-            _rescheduleReservationsService.DeclineRescheduleReservation(_selectedRescheduleReservation);
-
-            Close();
-        }
-
-        private void Cancel(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
     }
 }

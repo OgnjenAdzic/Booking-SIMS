@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Service;
+using BookingApp.WPF.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -22,44 +23,15 @@ namespace BookingApp.WPF.View
     /// </summary>
     public partial class ReservationsForRatingOverview : Window
     {
-        private AccommodationReservationService _accommodationReservationService;
-        public ObservableCollection<AccommodationReservation> reservations { get; set; }
-        public AccommodationReservation selectedReservation { get; set; }
-
         public ReservationsForRatingOverview()
         {
             InitializeComponent();
-            this.DataContext = this;
-
-            _accommodationReservationService = new AccommodationReservationService();
-            int loggedId = SignInForm.LoggedUser.Id;
-            reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationService.GetAllOwnerReservationsForRating(loggedId));
-        }
-
-        private void UpdateWidnow()
-        {
-            int loggedId = SignInForm.LoggedUser.Id;
-
-            reservations.Clear();
-
-            foreach (AccommodationReservation reservation in _accommodationReservationService.GetAllOwnerReservationsForRating(loggedId))
-            {
-                reservations.Add(reservation);
-            }
-        }
-
-        private void Rate_Click(object sender, RoutedEventArgs e)
-        {
-            if (selectedReservation == null)
-            {
-                MessageBoxResult result = MessageBox.Show("Must Select Reservation");
-                return;
-            }
-
-            RatingGuestForm ratingGuestForm = new RatingGuestForm(selectedReservation);
-            ratingGuestForm.ShowDialog();
-            UpdateWidnow();
+            this.DataContext = new ReservationsForRatingOverviewViewModel();
 
         }
+
+       
+
+        
     }
 }

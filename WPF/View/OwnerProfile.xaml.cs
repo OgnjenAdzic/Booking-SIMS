@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Service;
+using BookingApp.WPF.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -24,20 +25,11 @@ namespace BookingApp.WPF.View
     {
       
          
-        public User LoggedUser { get; set; }
-        
-        public Visibility StarVisibility { get; set; }
-        
+       
         public OwnerProfile()
         {
             InitializeComponent();
-            this.DataContext = this;
-            
-
-            LoggedUser  = SignInForm.LoggedUser;
-            StarVisibility = (LoggedUser.IsSuperUser) ? Visibility.Visible : Visibility.Hidden;
-            
-
+            this.DataContext = new OwnerProfileViewModel();
         }
     }
 }
