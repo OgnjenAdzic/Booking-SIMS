@@ -6,12 +6,14 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
+using BookingApp.Service;
 
 namespace BookingApp.WPF.ViewModel
 {
     public class EvaluateOwnerOverviewViewModel : INotifyPropertyChanged
     {
         private OwnerAccommodationRatingRepositroy _ownerAccommodationRatingRepositroy;
+        private OwnerAccommodationRatingService _service;
         private AccommodationReservation _selectedReservation;
         private ObservableCollection<AccommodationReservation> _reservations;
 
@@ -40,6 +42,8 @@ namespace BookingApp.WPF.ViewModel
         public EvaluateOwnerOverviewViewModel()
         {
             _ownerAccommodationRatingRepositroy = new OwnerAccommodationRatingRepositroy();
+            _service = new OwnerAccommodationRatingService();
+
             RateOwnerCommand = new RelayCommand(param => RateOwner());
             LoadReservations();
         }
@@ -47,7 +51,7 @@ namespace BookingApp.WPF.ViewModel
         private void LoadReservations()
         {
             int loginId = SignInForm.LoggedUser.Id;
-            Reservations = new ObservableCollection<AccommodationReservation>(_ownerAccommodationRatingRepositroy.GetAllReservationsForRating(loginId));
+            Reservations = new ObservableCollection<AccommodationReservation>(_service.GetAllReservationsForRating(loginId));
         }
 
         private void RateOwner()
@@ -68,7 +72,7 @@ namespace BookingApp.WPF.ViewModel
             int loggedId = SignInForm.LoggedUser.Id;
             Reservations.Clear();
 
-            foreach (AccommodationReservation reservation in _ownerAccommodationRatingRepositroy.GetAllReservationsForRating(loggedId))
+            foreach (AccommodationReservation reservation in _service.GetAllReservationsForRating(loggedId))
             {
                 Reservations.Add(reservation);
             }

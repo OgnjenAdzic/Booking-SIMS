@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using BookingApp.Service;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -25,6 +26,7 @@ namespace BookingApp.WPF.ViewModel
         private readonly AccommodationReservationRepository _reservationRepository;
         private readonly RescheduleReservationsRepository _rescheduleReservations;
 
+        private readonly AccommodationReservationService _service;
 
         public AvailablePeriodViewModel SelectedAvailablePeriod
         {
@@ -90,6 +92,7 @@ namespace BookingApp.WPF.ViewModel
             _reservationRepository = new AccommodationReservationRepository();
             _rescheduleReservations = new RescheduleReservationsRepository();
             _availablePeriods = new ObservableCollection<AvailablePeriodViewModel>();
+            _service = new AccommodationReservationService();
 
             StartDate = DateTime.Today;
             EndDate = DateTime.Today;
@@ -130,7 +133,7 @@ namespace BookingApp.WPF.ViewModel
         {
             List<AccommodationReservation> reservations = _reservationRepository.GetReservationsForAccommodation(SelectedReservation.accommodation.id);
             reservations = reservations.Where(reservation => reservation.id != SelectedReservation.id).ToList();
-            List<(DateTime, DateTime)> availablePeriods = _reservationRepository.GetAvailablePeriods(StartDate, EndDate, SelectedReservation.numGuests, SelectedReservation.reservationDays, SelectedReservation.accommodation, reservations);
+            List<(DateTime, DateTime)> availablePeriods = _service.GetAvailablePeriods(StartDate, EndDate, SelectedReservation.numGuests, SelectedReservation.reservationDays, SelectedReservation.accommodation, reservations);
 
             if (availablePeriods.Count == 0)
             {
@@ -142,7 +145,7 @@ namespace BookingApp.WPF.ViewModel
                     StartDate = DateTime.Today;
                 }
                 EndDate =  EndDate.AddDays(5);
-                availablePeriods = _reservationRepository.GetAvailablePeriods(StartDate, EndDate, SelectedReservation.numGuests, SelectedReservation.reservationDays, SelectedReservation.accommodation, reservations);
+                availablePeriods = _service.GetAvailablePeriods(StartDate, EndDate, SelectedReservation.numGuests, SelectedReservation.reservationDays, SelectedReservation.accommodation, reservations);
 
 
             }

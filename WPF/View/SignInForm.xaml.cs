@@ -17,6 +17,7 @@ namespace BookingApp.WPF.View
 
         private readonly UserRepository _repository;
         private AccommodationReservationService _accommodationReservationService;
+        private RescheduleReservationsRepository _rescheduleReservationsRepository;
 
         public static User LoggedUser { get; set; } 
 
@@ -47,6 +48,7 @@ namespace BookingApp.WPF.View
             DataContext = this;
             _repository = new UserRepository();
             _accommodationReservationService = new AccommodationReservationService();
+            _rescheduleReservationsRepository = new RescheduleReservationsRepository();
         }
 
         private void SignIn(object sender, RoutedEventArgs e)
@@ -56,8 +58,7 @@ namespace BookingApp.WPF.View
             {
                 if(user.Password == txtPassword.Password)
                 {
-                    //CommentsOverview commentsOverview = new CommentsOverview(user);
-                    //commentsOverview.Show();
+                    
 
                     LoggedUser = user;
                    
@@ -66,9 +67,15 @@ namespace BookingApp.WPF.View
                         AccommodationOverview accommodationOverview = new AccommodationOverview();
                         accommodationOverview.Show();
                         Close();
+                        List<RescheduleReservations> rescheduleReservations = _rescheduleReservationsRepository.GetRescheduledAnswers(LoggedUser.Id);
+                        Close();
+                        if (rescheduleReservations.Count > 0)
+                        {
+                            MessageBoxResult result = MessageBox.Show("You have " + rescheduleReservations.Count + " answers for reschedule.");
+                        }
 
                     }
-                     else if (user.Type == UserType.OWNER)
+                    else if (user.Type == UserType.OWNER)
                     {
                         OwnerHomePage ownerHomePage = new OwnerHomePage();
                         ownerHomePage.Show();

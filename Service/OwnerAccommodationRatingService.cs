@@ -11,6 +11,7 @@ namespace BookingApp.Service
     public class OwnerAccommodationRatingService
     {
         private OwnerAccommodationRatingRepositroy _ownerAccommodationRatingRepositroy;
+        private AccommodationReservationRepository _accommodationReservationRepository;
         private GuestRatingRepository _guestRatingRepository;
         private UserRepository _userRepository;
         public OwnerAccommodationRatingService()
@@ -18,6 +19,7 @@ namespace BookingApp.Service
             _ownerAccommodationRatingRepositroy = new OwnerAccommodationRatingRepositroy();
             _guestRatingRepository = new GuestRatingRepository();
             _userRepository = new UserRepository();
+            _accommodationReservationRepository = new AccommodationReservationRepository();
         }
 
 
@@ -62,5 +64,26 @@ namespace BookingApp.Service
             return ownerRatingsRatedByBothSides;
         }
 
+        public List<AccommodationReservation> GetAllReservationsForRating(int guestId)
+        {
+            List<AccommodationReservation> guestReservations = _accommodationReservationRepository.GetByGuest(guestId);
+            List<AccommodationReservation> reservationsForRating = new List<AccommodationReservation>();
+
+            foreach (AccommodationReservation accommodationReservation in guestReservations)
+            {
+                if (_ownerAccommodationRatingRepositroy.GetByReservationId(accommodationReservation.id) != null)
+                {
+                    continue;
+                }
+
+                if (DateTime.Now.AddDays(-5) > accommodationReservation.checkOut) continue;
+                if (DateTime.Now >= accommodationReservation.checkOut)
+                {
+                    reservationsForRating.Add(accommodationReservation);
+                }
+            }
+            return reservationsForRating;
+
+        }
     }
 }

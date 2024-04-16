@@ -34,9 +34,14 @@ namespace BookingApp.Repository
             AccommodationRepository accommodationRepository = new AccommodationRepository();
             _rescheduleReservations.ForEach(acc =>
             {
-                acc.Reservation.accommodation = accommodationRepository.GetById(acc.Reservation.accommodation.id);});
+                if (acc.Reservation != null && acc.Reservation.accommodation != null)
+                {
+                    acc.Reservation.accommodation = accommodationRepository.GetById(acc.Reservation.accommodation.id);
+                }
+            });
             return _rescheduleReservations;
         }
+
 
         public List<RescheduleReservations> BindReservations()
         {
@@ -51,10 +56,14 @@ namespace BookingApp.Repository
             LocationRepository locationRepository = new LocationRepository();
             _rescheduleReservations.ForEach(acc =>
             {
-                acc.Reservation.accommodation.location = locationRepository.GetById(acc.Reservation.accommodation.location.id);
+                if (acc.Reservation != null && acc.Reservation.accommodation != null && acc.Reservation.accommodation.location != null)
+                {
+                    acc.Reservation.accommodation.location = locationRepository.GetById(acc.Reservation.accommodation.location.id);
+                }
             });
             return _rescheduleReservations;
         }
+
         public List<RescheduleReservations> GetAll()
         {
             _rescheduleReservations = _serializer.FromCSV(filePath);
@@ -119,6 +128,13 @@ namespace BookingApp.Repository
             return _rescheduleReservations.FindAll(rr => rr.Owner.Id == ownerId && rr.Status == StatusOfReschedule.PENDING);
         }
 
+        public List<RescheduleReservations> GetRescheduledAnswers(int guestId)
+        {
+            _rescheduleReservations = _serializer.FromCSV(filePath);
+            BindReservations();
+            return _rescheduleReservations.FindAll(rr => rr.Reservation != null && rr.Reservation.user != null && rr.Reservation.user.Id == guestId && (rr.Status == StatusOfReschedule.APPROVED || rr.Status == StatusOfReschedule.REJECTED));
+
+        }
 
 
         public List<RescheduleReservations> GetAllReservationsForReschedule(int guestId)
@@ -128,18 +144,14 @@ namespace BookingApp.Repository
 
             foreach (RescheduleReservations reschedule in rescheduleReservations)
             {
-                if (reschedule.Reservation.user.Id == guestId)
+                if (reschedule.Reservation != null && reschedule.Reservation.user != null && reschedule.Reservation.user.Id == guestId)
                 {
                     myReservationReschedule.Add(reschedule);
                 }
-                else
-                {
-                    continue;
-                }
             }
             return myReservationReschedule;
-
         }
+
 
 
 

@@ -91,27 +91,7 @@ namespace BookingApp.Repository
             return ownerRating;
         }
 
-        public List<AccommodationReservation> GetAllReservationsForRating(int guestId)
-        {
-            List<AccommodationReservation> guestReservations = _accommodationReservationRepository.GetByGuest(guestId);
-            List<AccommodationReservation> reservationsForRating = new List<AccommodationReservation>();
-
-            foreach (AccommodationReservation accommodationReservation in guestReservations)
-            {
-                if (GetByReservationId(accommodationReservation.id) != null)
-                {
-                    continue;
-                }
-
-                if (DateTime.Now.AddDays(-5) > accommodationReservation.checkOut) continue;
-                if (DateTime.Now >= accommodationReservation.checkOut)
-                {
-                    reservationsForRating.Add(accommodationReservation);
-                } 
-            }
-            return reservationsForRating;
-
-        }
+        
        
 
         public OwnerAccommodationRating GetByReservationId(int reservationId)

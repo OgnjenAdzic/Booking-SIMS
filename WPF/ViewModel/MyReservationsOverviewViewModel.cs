@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using BookingApp.Model;
 using BookingApp.Repository;
+using BookingApp.Service;
 using BookingApp.WPF.View;
 using BookingApp.WPF.ViewModel;
 
@@ -13,14 +14,16 @@ namespace BookingApp.WPF.ViewModel
     public class MyReservationsOverviewViewModel : INotifyPropertyChanged
     {
         private AccommodationReservationRepository _accommodationReservationRepository;
+        private AccommodationReservationService _service;
         private AccommodationReservation _selectedReservation;
         private ObservableCollection<AccommodationReservation> _reservations;
 
         public MyReservationsOverviewViewModel()
         {
             _accommodationReservationRepository = new AccommodationReservationRepository();
+            _service = new AccommodationReservationService();
             int loginId = SignInForm.LoggedUser.Id;
-            Reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationRepository.GetReservations(loginId));
+            Reservations = new ObservableCollection<AccommodationReservation>(_service.GetReservations(loginId));
             RescheduleReservationCommand = new RelayCommand(RescheduleReservation);
         }
 

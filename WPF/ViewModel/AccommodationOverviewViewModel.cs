@@ -61,6 +61,7 @@ namespace BookingApp.WPF.ViewModel
         public AccommodationOverviewViewModel()
         {
             _repository = new AccommodationRepository();
+            _serivce = new AccommodationService();
             LoadAccommodations();
 
             SearchCommand = new RelayCommand(param => Search(SearchText));

@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using BookingApp.Service;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -25,6 +26,7 @@ namespace BookingApp.WPF.ViewModel
         private AvailablePeriodViewModel _selectedAvailablePeriod;
 
         private readonly AccommodationReservationRepository _reservationRepository;
+        private readonly AccommodationReservationService _service;
 
 
         public DateTime StartDate
@@ -117,6 +119,7 @@ namespace BookingApp.WPF.ViewModel
             _reservationRepository = new AccommodationReservationRepository();
             SelectedAccommodation = selected;
             _availablePeriods = new ObservableCollection<AvailablePeriodViewModel>();
+            _service = new AccommodationReservationService();
 
             StartDate = DateTime.Today;
             EndDate = DateTime.Today;
@@ -128,7 +131,7 @@ namespace BookingApp.WPF.ViewModel
         private void Search(object obj)
         {
             List<AccommodationReservation> reservations = _reservationRepository.GetReservationsForAccommodation(SelectedAccommodation.id);
-            List<(DateTime, DateTime)> availablePeriods = _reservationRepository.GetAvailablePeriods(StartDate, EndDate, NumGuests, NumDays, SelectedAccommodation, reservations);
+            List<(DateTime, DateTime)> availablePeriods = _service.GetAvailablePeriods(StartDate, EndDate, NumGuests, NumDays, SelectedAccommodation, reservations);
 
             if (availablePeriods.Count == 0)
             {
@@ -140,7 +143,7 @@ namespace BookingApp.WPF.ViewModel
                     StartDate = DateTime.Today;
                 }
                 EndDate = EndDate.AddDays(5);
-                availablePeriods = _reservationRepository.GetAvailablePeriods(StartDate, EndDate, NumGuests, NumDays, SelectedAccommodation, reservations);
+                availablePeriods = _service.GetAvailablePeriods(StartDate, EndDate, NumGuests, NumDays, SelectedAccommodation, reservations);
 
 
             }

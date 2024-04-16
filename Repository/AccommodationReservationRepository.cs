@@ -169,27 +169,6 @@ namespace BookingApp.Repository
             reservation.numGuests = int.Parse(parts[5]);
             reservation.reservationDays = int.Parse(parts[6]);
         }
-
-        public List<AccommodationReservation> GetCancellationReservations(int guestId)
-        {
-            List<AccommodationReservation> allReservations = GetByGuest(guestId);
-            List<AccommodationReservation> availableForCancelation = new List<AccommodationReservation>();
-
-            foreach (var reservation in allReservations)
-            {
-                if (IsCancellationAllowed(reservation))
-                {
-                    availableForCancelation.Add(reservation);
-                }
-            }
-            return availableForCancelation;
-        }
-
-        private bool IsCancellationAllowed(AccommodationReservation reservation)
-        {
-            return (reservation.checkIn - DateTime.Now).TotalHours >= 24 && (reservation.checkIn - DateTime.Now).TotalDays >= reservation.accommodation.cancelationDays;
-
-        }
         public void RemoveReservation(int reservationId)
         {
             _accommodationReservations = _serializer.FromCSV(reservationFilePath);
@@ -201,58 +180,7 @@ namespace BookingApp.Repository
             _serializer.ToCSV(reservationFilePath, _accommodationReservations);
         }
 
-        public List<AccommodationReservation> GetReservations(int guestId)
-        {
-            List<AccommodationReservation> allReservations = GetByGuest(guestId);
-            List<AccommodationReservation> availableForCancelation = new List<AccommodationReservation>();
-
-            foreach (var reservation in allReservations)
-            {
-                if (reservation.checkIn > DateTime.Now)
-                {
-                    availableForCancelation.Add(reservation);
-                }
-            }
-            return availableForCancelation;
-        }
-
-        public List<(DateTime, DateTime)> GetAvailablePeriods(DateTime startDate, DateTime endDate, int numGuests, int numDays, Accommodation selectedAccommodation, List<AccommodationReservation> reservations)
-        {
-            List<(DateTime, DateTime)> availablePeriods = new List<(DateTime, DateTime)>();
-
-            DateTime today = DateTime.Today;
-            if (today.Date > startDate.Date)
-            {
-                startDate = today;
-            }
-
-            FindAvailablePeriods(startDate, endDate, numDays, selectedAccommodation, reservations, availablePeriods);
-
-            return availablePeriods;
-        }
-
-        private static void FindAvailablePeriods(DateTime startDate, DateTime endDate, int numDays,
-            Accommodation selectedAccommodation, List<AccommodationReservation> reservations, List<(DateTime, DateTime)> availablePeriods)
-        {
-            for (DateTime start = startDate; start <= endDate.AddDays(-numDays + 1); start = start.AddDays(1))
-            {
-                DateTime end = start.AddDays(numDays);
-                bool isAvailable = reservations.All(reservation => !IsAvailable(selectedAccommodation, reservation, start, end));
-
-                if (isAvailable)
-                {
-                    availablePeriods.Add((start, end));
-                }
-            }
-        }
-
-        private static bool IsAvailable(Accommodation selectedAccommodation, AccommodationReservation reservation, DateTime start, DateTime end)
-        {
-            return reservation.accommodation.id == selectedAccommodation.id &&
-                   ((start >= reservation.checkIn && start < reservation.checkOut) ||
-                    (end > reservation.checkIn && end <= reservation.checkOut) ||
-                    (start <= reservation.checkIn && end >= reservation.checkOut));
-        }
+        
 
 
     }

@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Input;
 using BookingApp.Model;
 using BookingApp.Repository;
+using BookingApp.Service;
 using BookingApp.WPF.View;
 
 namespace BookingApp.WPF.ViewModel
@@ -12,6 +13,7 @@ namespace BookingApp.WPF.ViewModel
     public class CancelMyReservationsOverviewViewModel : INotifyPropertyChanged
     {
         private AccommodationReservationRepository _accommodationReservationRepository;
+        private AccommodationReservationService _service;
         private AccommodationReservation _selectedReservation;
         private ObservableCollection<AccommodationReservation> _reservations;
 
@@ -42,8 +44,10 @@ namespace BookingApp.WPF.ViewModel
         public CancelMyReservationsOverviewViewModel()
         {
             _accommodationReservationRepository = new AccommodationReservationRepository();
+            _service = new AccommodationReservationService();
+
             int loginId = SignInForm.LoggedUser.Id;
-            Reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationRepository.GetCancellationReservations(loginId));
+            Reservations = new ObservableCollection<AccommodationReservation>(_service.GetCancellationReservations(loginId));
 
             CancelReservationCommand = new RelayCommand(CancelReservation);
         }
@@ -66,7 +70,7 @@ namespace BookingApp.WPF.ViewModel
         {
             int loginId = SignInForm.LoggedUser.Id;
             Reservations.Clear();
-            foreach (var reservation in _accommodationReservationRepository.GetCancellationReservations(loginId))
+            foreach (var reservation in _service.GetCancellationReservations(loginId))
             {
                 Reservations.Add(reservation);
             }

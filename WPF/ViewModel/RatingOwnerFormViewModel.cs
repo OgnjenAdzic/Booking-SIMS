@@ -9,6 +9,7 @@ using System.Windows.Input;
 using BookingApp.Model;
 using BookingApp.Repository;
 using BookingApp.Service;
+using BookingApp.WPF.View;
 using Microsoft.Win32;
 
 namespace BookingApp.WPF.ViewModel
@@ -78,7 +79,7 @@ namespace BookingApp.WPF.ViewModel
             };
             _ownerRatingRepository.Create(ownerRating);
             MessageBox.Show("Rating successful");
-            ((Window)obj)?.Close();
+            Application.Current.Windows.OfType<RatingOwnerForm>().FirstOrDefault()?.Close();
         }
 
         private void Cancel(object obj)
@@ -105,13 +106,15 @@ namespace BookingApp.WPF.ViewModel
 
         private string MakeRelativePath(string fullPath)
         {
-            string currentDirectory = System.IO.Directory.GetCurrentDirectory();
+            string currentDirectory = System.AppDomain.CurrentDomain.BaseDirectory;
             System.Uri fullUri = new System.Uri(fullPath);
-            System.Uri relativeUri = new System.Uri(currentDirectory + System.IO.Path.DirectorySeparatorChar);
+            System.Uri relativeUri = new System.Uri(currentDirectory);
             string relativePath = relativeUri.MakeRelativeUri(fullUri).ToString();
             relativePath = relativePath.Replace('/', System.IO.Path.DirectorySeparatorChar);
+
             return relativePath;
         }
+
 
         private void PictureDelete(object obj)
         {
