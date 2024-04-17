@@ -9,12 +9,14 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
+using BookingApp.IRepository;
+
 namespace BookingApp.WPF.ViewModel
 {
     public class AccommodationOverviewViewModel : INotifyPropertyChanged
     {
         
-        private AccommodationRepository _repository;
+        private IAccommodationRepository _repository;
         private ObservableCollection<Accommodation> _accommodations;
         private Accommodation _selectedAccommodation;
         private AccommodationService _serivce;
@@ -60,7 +62,7 @@ namespace BookingApp.WPF.ViewModel
 
         public AccommodationOverviewViewModel()
         {
-            _repository = new AccommodationRepository();
+            _repository = Injector.CreateInstance<IAccommodationRepository>();
             _serivce = new AccommodationService();
             LoadAccommodations();
 

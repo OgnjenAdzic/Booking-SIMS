@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.IRepository;
+using BookingApp.Model;
 using BookingApp.Serializer;
 using BookingApp.Service;
 using System;
@@ -11,7 +12,7 @@ using System.Xml.Linq;
 
 namespace BookingApp.Doamin.Repository
 {
-    public class AccommodationRepository
+    public class AccommodationRepository : IAccommodationRepository
     {
 
         private const string filePath = "../../../Resources/Data/accommodations.csv";
