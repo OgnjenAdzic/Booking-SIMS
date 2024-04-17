@@ -10,7 +10,7 @@ using System.Xml.Linq;
 using System.IO;
 
 
-namespace BookingApp.Repository
+namespace BookingApp.Doamin.Repository
 {
     public class AccommodationReservationRepository
     {
@@ -53,7 +53,8 @@ namespace BookingApp.Repository
             LocationRepository locationRepository = new LocationRepository();
             _accommodationReservations.ForEach(acc =>
             {
-                acc.accommodation.location = locationRepository.GetById(acc.accommodation.location.id);});
+                acc.accommodation.location = locationRepository.GetById(acc.accommodation.location.id);
+            });
             return _accommodationReservations;
         }
 
@@ -99,7 +100,7 @@ namespace BookingApp.Repository
             {
                 return 1;
             }
-            
+
             return _accommodationReservations.Max(c => c.id) + 1;
         }
 
@@ -114,7 +115,7 @@ namespace BookingApp.Repository
         {
             _accommodationReservations = _serializer.FromCSV(reservationFilePath);
             BindAccommodation();
-            BindUser(); 
+            BindUser();
             return _accommodationReservations.FirstOrDefault(a => a.id == id);
         }
 
@@ -128,7 +129,7 @@ namespace BookingApp.Repository
             return _accommodationReservations.FindAll(ar => ar.user.Id == guestId);
         }
 
-        
+
 
         public List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId)
         {
@@ -180,7 +181,7 @@ namespace BookingApp.Repository
             _serializer.ToCSV(reservationFilePath, _accommodationReservations);
         }
 
-        
+
 
 
     }

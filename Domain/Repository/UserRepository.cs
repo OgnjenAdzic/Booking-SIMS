@@ -3,7 +3,7 @@ using BookingApp.Serializer;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BookingApp.Repository
+namespace BookingApp.Doamin.Repository
 {
     public class UserRepository
     {

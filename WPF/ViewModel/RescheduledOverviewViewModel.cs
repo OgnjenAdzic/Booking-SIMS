@@ -1,5 +1,5 @@
-﻿using BookingApp.Model;
-using BookingApp.Repository;
+﻿using BookingApp.Doamin.Repository;
+using BookingApp.Model;
 using BookingApp.WPF.View;
 using System;
 using System.Collections.Generic;

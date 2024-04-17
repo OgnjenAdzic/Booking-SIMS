@@ -13,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using BookingApp.Model;
-using BookingApp.Repository;
+using BookingApp.Doamin.Repository;
 using BookingApp.Service;
 using BookingApp.WPF.ViewModel;
 

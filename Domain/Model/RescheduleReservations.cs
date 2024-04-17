@@ -27,6 +27,7 @@ namespace BookingApp.Model
         public RescheduleReservations()
         {
             Reservation = new AccommodationReservation();
+            Owner = new User();
         }
         public RescheduleReservations(AccommodationReservation reservation, StatusOfReschedule status, DateTime newCheckIn, DateTime newCheckOut, string comment,User owner)
         {
@@ -40,8 +41,9 @@ namespace BookingApp.Model
 
         public string[] ToCSV()
         {
-            string[] csvValues = { Id.ToString(), Reservation.id.ToString(), Status.ToString(), NewCheckIn.ToString("yyyy-MM-dd"), NewCheckOut.ToString("yyyy-MM-dd"), Comment ,Owner.Id.ToString(), IsDateRangeReserved.ToString()};
+            string[] csvValues = { Id.ToString(), Reservation.id.ToString(), Status.ToString(), NewCheckIn.ToString("yyyy-MM-dd"), NewCheckOut.ToString("yyyy-MM-dd"), Comment, Owner.Id.ToString(), IsDateRangeReserved.ToString() };
             return csvValues;
+           
         }
 
 

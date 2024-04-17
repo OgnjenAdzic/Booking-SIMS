@@ -8,14 +8,14 @@ using System.Security.RightsManagement;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BookingApp.Repository
+namespace BookingApp.Doamin.Repository
 {
     public class RescheduleReservationsRepository
     {
         private const string filePath = "../../../Resources/Data/rescheduledReservations.csv";
         private readonly Serializer<RescheduleReservations> _serializer;
         private List<RescheduleReservations> _rescheduleReservations;
-        
+
         public RescheduleReservationsRepository()
         {
             _serializer = new Serializer<RescheduleReservations>();
@@ -25,7 +25,7 @@ namespace BookingApp.Repository
         public List<RescheduleReservations> BindOwner()
         {
             UserRepository userRepository = new UserRepository();
-            _rescheduleReservations.ForEach(acc => { acc.Owner = userRepository.GetById(acc.Owner.Id); } );
+            _rescheduleReservations.ForEach(acc => { acc.Owner = userRepository.GetById(acc.Owner.Id); });
             return _rescheduleReservations;
         }
 
@@ -73,8 +73,8 @@ namespace BookingApp.Repository
             return _rescheduleReservations;
         }
 
-    
-        public RescheduleReservations Save(RescheduleReservations rescheduleReservations )
+
+        public RescheduleReservations Save(RescheduleReservations rescheduleReservations)
         {
             rescheduleReservations.Id = NextId();
             _rescheduleReservations = _serializer.FromCSV(filePath);

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BookingApp.Repository
+namespace BookingApp.Doamin.Repository
 {
     public class OwnerAccommodationRatingRepositroy
     {
@@ -32,7 +32,7 @@ namespace BookingApp.Repository
             return _ownerRating;
         }
 
-        
+
         public List<OwnerAccommodationRating> BindOwners()
         {
             UserRepository userRepository = new UserRepository();
@@ -62,7 +62,7 @@ namespace BookingApp.Repository
             rating.id = NextId();
             _ownerRating = _serializer.FromCSV(FilePath);
             _ownerRating.Add(rating);
-            _serializer.ToCSV( FilePath,_ownerRating);
+            _serializer.ToCSV(FilePath, _ownerRating);
             return rating;
         }
 
@@ -91,8 +91,8 @@ namespace BookingApp.Repository
             return ownerRating;
         }
 
-        
-       
+
+
 
         public OwnerAccommodationRating GetByReservationId(int reservationId)
         {
@@ -100,12 +100,13 @@ namespace BookingApp.Repository
             return _ownerRating.FirstOrDefault(g => g.reservations.id == reservationId);
         }
 
-        public List<OwnerAccommodationRating> GetAllByOwnerId(int ownerId) {
+        public List<OwnerAccommodationRating> GetAllByOwnerId(int ownerId)
+        {
             _ownerRating = _serializer.FromCSV(FilePath);
             BindAccommodation();
             BindOwners();
-            BindReservation();  
-            
+            BindReservation();
+
             return _ownerRating.FindAll(g => g.owner.Id == ownerId);
 
         }

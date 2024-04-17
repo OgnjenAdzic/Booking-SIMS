@@ -1,6 +1,5 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.Enums;
-using BookingApp.Repository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -12,6 +11,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using BookingApp.Service;
+using BookingApp.Doamin.Repository;
 
 namespace BookingApp.WPF.ViewModel
 {

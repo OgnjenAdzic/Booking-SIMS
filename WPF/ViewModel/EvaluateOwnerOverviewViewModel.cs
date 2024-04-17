@@ -1,5 +1,4 @@
 ﻿using BookingApp.Model;
-using BookingApp.Repository;
 using BookingApp.WPF.View;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -7,6 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
 using BookingApp.Service;
+using BookingApp.Doamin.Repository;
 
 namespace BookingApp.WPF.ViewModel
 {

@@ -3,7 +3,7 @@ using BookingApp.Serializer;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BookingApp.Repository
+namespace BookingApp.Doamin.Repository
 {
     public class CommentRepository
     {
@@ -58,7 +58,7 @@ namespace BookingApp.Repository
             Comment current = _comments.Find(c => c.Id == comment.Id);
             int index = _comments.IndexOf(current);
             _comments.Remove(current);
-            _comments.Insert(index, comment);       
+            _comments.Insert(index, comment);
             _serializer.ToCSV(FilePath, _comments);
             return comment;
         }

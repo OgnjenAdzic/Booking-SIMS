@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BookingApp.Repository
+namespace BookingApp.Doamin.Repository
 {
     public class GuestRatingRepository
     {
@@ -55,7 +55,7 @@ namespace BookingApp.Repository
 
         public GuestRating GetById(int id)
         {
-            _guestRating= _serializer.FromCSV(FilePath);
+            _guestRating = _serializer.FromCSV(FilePath);
             return _guestRating.FirstOrDefault(g => g.id == id);
         }
 
@@ -65,6 +65,6 @@ namespace BookingApp.Repository
             return _guestRating.FirstOrDefault(gr => gr.reservation.id == reservationId);
         }
 
-        
+
     }
 }

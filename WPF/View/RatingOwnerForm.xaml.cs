@@ -16,7 +16,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using BookingApp.Repository;
+using BookingApp.Doamin.Repository;
 using BookingApp.WPF.ViewModel;
 using Microsoft.Win32;
 

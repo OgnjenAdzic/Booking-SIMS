@@ -3,8 +3,8 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
+using BookingApp.Doamin.Repository;
 using BookingApp.Model;
-using BookingApp.Repository;
 using BookingApp.Service;
 using BookingApp.WPF.View;
 

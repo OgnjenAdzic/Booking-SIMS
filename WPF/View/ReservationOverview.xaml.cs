@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using BookingApp.Model;
-using BookingApp.Repository;
+using BookingApp.Doamin.Repository;
 using BookingApp.WPF.View;
 using BookingApp.WPF.ViewModel;
 

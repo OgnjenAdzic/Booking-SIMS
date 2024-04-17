@@ -1,6 +1,6 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.Doamin.Repository;
+using BookingApp.Model;
 using BookingApp.Model.Enums;
-using BookingApp.Repository;
 using BookingApp.Service;
 using System.Collections.Generic;
 using System.ComponentModel;

@@ -1,4 +1,4 @@
-﻿using BookingApp.Repository;
+﻿using BookingApp.Doamin.Repository;
 using System;
 using System.Collections.Generic;
 using System.Linq;

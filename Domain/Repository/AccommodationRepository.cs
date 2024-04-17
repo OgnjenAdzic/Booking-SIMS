@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace BookingApp.Repository
+namespace BookingApp.Doamin.Repository
 {
     public class AccommodationRepository
     {
@@ -34,7 +34,7 @@ namespace BookingApp.Repository
         public List<Accommodation> BindOwners()
         {
             UserRepository userRepository = new UserRepository();
-            _accommodations.ForEach(acc => { acc.owner =userRepository.GetById(acc.owner.Id); });
+            _accommodations.ForEach(acc => { acc.owner = userRepository.GetById(acc.owner.Id); });
             return _accommodations;
         }
 
@@ -67,7 +67,7 @@ namespace BookingApp.Repository
             _serializer.ToCSV(filePath, _accommodations);
             return accommodation;
 
-            
+
         }
 
         public int NextId()
@@ -86,7 +86,7 @@ namespace BookingApp.Repository
             BindLocations();
             return _accommodations.FirstOrDefault(a => a.id == id);
         }
-       
+
 
         public void AddAccommodation(Accommodation accommodation)
         {
@@ -137,7 +137,7 @@ namespace BookingApp.Repository
 
             return accommodation;
         }
-        
+
 
     }
 }
