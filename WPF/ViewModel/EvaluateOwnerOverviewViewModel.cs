@@ -7,12 +7,13 @@ using System.Windows;
 using System.Windows.Input;
 using BookingApp.Service;
 using BookingApp.Doamin.Repository;
+using BookingApp.IRepository;
 
 namespace BookingApp.WPF.ViewModel
 {
     public class EvaluateOwnerOverviewViewModel : INotifyPropertyChanged
     {
-        private OwnerAccommodationRatingRepositroy _ownerAccommodationRatingRepositroy;
+        private IOwnerAccommodationRatingRepository _ownerAccommodationRatingRepositroy;
         private OwnerAccommodationRatingService _service;
         private AccommodationReservation _selectedReservation;
         private ObservableCollection<AccommodationReservation> _reservations;
@@ -41,7 +42,7 @@ namespace BookingApp.WPF.ViewModel
 
         public EvaluateOwnerOverviewViewModel()
         {
-            _ownerAccommodationRatingRepositroy = new OwnerAccommodationRatingRepositroy();
+            _ownerAccommodationRatingRepositroy = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
             _service = new OwnerAccommodationRatingService();
 
             RateOwnerCommand = new RelayCommand(param => RateOwner());

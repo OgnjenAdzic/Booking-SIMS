@@ -8,11 +8,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using System.IO;
+using BookingApp.IRepository;
 
 
 namespace BookingApp.Doamin.Repository
 {
-    public class AccommodationReservationRepository
+    public class AccommodationReservationRepository : IAccommodationReservationRepository
     {
 
         private const string reservationFilePath = "../../../Resources/Data/accommodationReservation.csv";

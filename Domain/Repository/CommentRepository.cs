@@ -2,10 +2,11 @@
 using BookingApp.Serializer;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.IRepository;
 
 namespace BookingApp.Doamin.Repository
 {
-    public class CommentRepository
+    public class CommentRepository : ICommentRepository
     {
 
         private const string FilePath = "../../../Resources/Data/comments.csv";

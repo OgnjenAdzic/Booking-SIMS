@@ -2,10 +2,11 @@
 using BookingApp.Serializer;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.IRepository;
 
 namespace BookingApp.Doamin.Repository
 {
-    public class UserRepository
+    public class UserRepository : IUserRepository
     {
         private const string FilePath = "../../../Resources/Data/users.csv";
 

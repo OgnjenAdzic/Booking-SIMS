@@ -9,17 +9,18 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.IRepository;
 
 namespace BookingApp.WPF.ViewModel
 {
     public class RescheduledOverviewViewModel: INotifyPropertyChanged
     {
         public ObservableCollection<RescheduleReservations> rescheduleReservations { get; set; }
-        private RescheduleReservationsRepository _repository;
+        private IRescheduleReservationsRepository _repository;
         public RescheduledOverviewViewModel()
         {
 
-            _repository = new RescheduleReservationsRepository();
+            _repository = Injector.CreateInstance<IRescheduleReservationsRepository>();
             int logedIn = SignInForm.LoggedUser.Id;
             rescheduleReservations = new ObservableCollection<RescheduleReservations>(_repository.GetAllReservationsForReschedule(logedIn));
 

@@ -11,6 +11,7 @@ using BookingApp.Model;
 using BookingApp.Service;
 using BookingApp.WPF.View;
 using Microsoft.Win32;
+using BookingApp.IRepository;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -21,12 +22,12 @@ namespace BookingApp.WPF.ViewModel
         private string _comment;
         private ObservableCollection<string> _pictures;
         private AccommodationReservation _selectedReservation;
-        private OwnerAccommodationRatingRepositroy _ownerRatingRepository;
+        private IOwnerAccommodationRatingRepository _ownerRatingRepository;
 
         public RatingOwnerFormViewModel(AccommodationReservation accommodationReservation)
         {
             _selectedReservation = accommodationReservation;
-            _ownerRatingRepository = new OwnerAccommodationRatingRepositroy();
+            _ownerRatingRepository = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
             Numbers = new ObservableCollection<int> { 1, 2, 3, 4, 5 };
             Pictures = new ObservableCollection<string>();
             ConfirmCommand = new RelayCommand(Confirm);

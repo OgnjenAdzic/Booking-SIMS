@@ -13,6 +13,13 @@ namespace BookingApp.IRepository
         private static Dictionary<Type, object> _implementations = new Dictionary<Type, object>
         {
             { typeof(IAccommodationRepository), new AccommodationRepository() },
+            { typeof(IAccommodationReservationRepository), new AccommodationReservationRepository()},
+            { typeof(ICommentRepository), new CommentRepository()},
+            { typeof(IGuestRatingRepository), new GuestRatingRepository()},
+            { typeof(ILocationRepository), new LocationRepository()},
+            { typeof(IOwnerAccommodationRatingRepository), new OwnerAccommodationRatingRepositroy()},
+            { typeof(IRescheduleReservationsRepository), new RescheduleReservationsRepository()},
+            { typeof(IUserRepository), new UserRepository()},
             
             // Add more implementations here
         };

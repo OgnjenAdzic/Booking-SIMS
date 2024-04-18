@@ -12,6 +12,7 @@ using System.Windows;
 using System.Windows.Input;
 using BookingApp.Service;
 using BookingApp.Doamin.Repository;
+using BookingApp.IRepository;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -23,8 +24,8 @@ namespace BookingApp.WPF.ViewModel
         private ObservableCollection<AvailablePeriodViewModel> _availablePeriods { get; set; }  
         private AvailablePeriodViewModel _selectedAvailablePeriod;
 
-        private readonly AccommodationReservationRepository _reservationRepository;
-        private readonly RescheduleReservationsRepository _rescheduleReservations;
+        private readonly IAccommodationReservationRepository _reservationRepository;
+        private readonly IRescheduleReservationsRepository _rescheduleReservationsRepository;
 
         private readonly AccommodationReservationService _service;
 
@@ -89,8 +90,8 @@ namespace BookingApp.WPF.ViewModel
         public RescheduleReservationOverviewViewModel(AccommodationReservation selected)
         {
             SelectedReservation = selected;
-            _reservationRepository = new AccommodationReservationRepository();
-            _rescheduleReservations = new RescheduleReservationsRepository();
+            _reservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            _rescheduleReservationsRepository = Injector.CreateInstance<IRescheduleReservationsRepository>();
             _availablePeriods = new ObservableCollection<AvailablePeriodViewModel>();
             _service = new AccommodationReservationService();
 
@@ -118,7 +119,7 @@ namespace BookingApp.WPF.ViewModel
                     Owner = SelectedReservation.accommodation.owner
                 };
 
-                _rescheduleReservations.Save(rescheduleReservations);
+                _rescheduleReservationsRepository.Save(rescheduleReservations);
 
                 MessageBox.Show("Reschedule successfully sent!");
 

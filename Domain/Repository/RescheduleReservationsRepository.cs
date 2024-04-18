@@ -7,10 +7,11 @@ using System.Linq;
 using System.Security.RightsManagement;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.IRepository;
 
 namespace BookingApp.Doamin.Repository
 {
-    public class RescheduleReservationsRepository
+    public class RescheduleReservationsRepository : IRescheduleReservationsRepository
     {
         private const string filePath = "../../../Resources/Data/rescheduledReservations.csv";
         private readonly Serializer<RescheduleReservations> _serializer;
