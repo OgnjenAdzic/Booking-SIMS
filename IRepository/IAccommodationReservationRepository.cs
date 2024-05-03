@@ -19,5 +19,6 @@ namespace BookingApp.IRepository
         List<AccommodationReservation> GetByGuest(int guestId);
         List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId);
         void RemoveReservation(int reservationId);
+        public List<AccommodationReservation> BindAccommodation() ;
     }
 }

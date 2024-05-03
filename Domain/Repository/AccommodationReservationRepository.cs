@@ -31,27 +31,27 @@ namespace BookingApp.Doamin.Repository
         }
         public List<AccommodationReservation> BindUser()
         {
-            UserRepository userRepository = new UserRepository();
+            IUserRepository userRepository = Injector.CreateInstance<IUserRepository>();
             _accommodationReservations.ForEach(acc => { acc.user = userRepository.GetById(acc.user.Id); });
             return _accommodationReservations;
         }
 
         public List<AccommodationReservation> BindOwner()
         {
-            UserRepository userRepository = new UserRepository();
+            IUserRepository userRepository = Injector.CreateInstance<IUserRepository>();
             _accommodationReservations.ForEach(acc => { acc.accommodation.owner = userRepository.GetById(acc.accommodation.owner.Id); });
             return _accommodationReservations;
         }
         public List<AccommodationReservation> BindAccommodation()
         {
-            AccommodationRepository accommodationRepository = new AccommodationRepository();
+            IAccommodationRepository accommodationRepository = Injector.CreateInstance<IAccommodationRepository>();
             _accommodationReservations.ForEach(acc => { acc.accommodation = accommodationRepository.GetById(acc.accommodation.id); });
             return _accommodationReservations;
         }
 
         public List<AccommodationReservation> BindLocation()
         {
-            LocationRepository locationRepository = new LocationRepository();
+            ILocationRepository locationRepository = Injector.CreateInstance<ILocationRepository>();
             _accommodationReservations.ForEach(acc =>
             {
                 acc.accommodation.location = locationRepository.GetById(acc.accommodation.location.id);
@@ -182,9 +182,7 @@ namespace BookingApp.Doamin.Repository
             _serializer.ToCSV(reservationFilePath, _accommodationReservations);
         }
 
-
-
-
+        
     }
 }
 

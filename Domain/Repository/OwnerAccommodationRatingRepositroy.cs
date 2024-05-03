@@ -28,7 +28,7 @@ namespace BookingApp.Doamin.Repository
         }
         public List<OwnerAccommodationRating> BindLocations()
         {
-            LocationRepository locationRepository = new LocationRepository();
+            ILocationRepository locationRepository = Injector.CreateInstance<ILocationRepository>();
             _ownerRating.ForEach(acc => { acc.accommodation.location = locationRepository.GetById(acc.accommodation.location.id); });
             return _ownerRating;
         }
@@ -36,7 +36,7 @@ namespace BookingApp.Doamin.Repository
 
         public List<OwnerAccommodationRating> BindOwners()
         {
-            UserRepository userRepository = new UserRepository();
+            IUserRepository userRepository = Injector.CreateInstance<IUserRepository>();
             _ownerRating.ForEach(acc => { acc.owner = userRepository.GetById(acc.owner.Id); });
             return _ownerRating;
         }
@@ -54,7 +54,7 @@ namespace BookingApp.Doamin.Repository
         }
         public List<OwnerAccommodationRating> BindAccommodation()
         {
-            AccommodationRepository accommodationRepository = new AccommodationRepository();
+            IAccommodationRepository accommodationRepository = Injector.CreateInstance<IAccommodationRepository>();
             _ownerRating.ForEach(acc => { acc.accommodation = accommodationRepository.GetById(acc.accommodation.id); });
             return _ownerRating;
         }

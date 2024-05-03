@@ -1,4 +1,5 @@
 ﻿using BookingApp.Doamin.Repository;
+using BookingApp.IRepository;
 using BookingApp.Model;
 using System;
 using System.Collections.Generic;
@@ -10,9 +11,9 @@ namespace BookingApp.Service
 {
     public class GuestRatingService
     {
-        private GuestRatingRepository _guestRatingRepository;
+        private IGuestRatingRepository _guestRatingRepository;
         public GuestRatingService() { 
-            _guestRatingRepository = new GuestRatingRepository();
+            _guestRatingRepository =Injector.CreateInstance<IGuestRatingRepository>();
         }
 
 

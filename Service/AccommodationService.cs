@@ -1,22 +1,24 @@
 ﻿using BookingApp.Doamin.Repository;
+using BookingApp.IRepository;
 using BookingApp.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.WebRequestMethods;
 
 namespace BookingApp.Service
 {
     public class AccommodationService
     {
 
-        private AccommodationRepository _accommodationRepository;
+        private IRepository.IAccommodationRepository _accommodationRepository;
 
-        private LocationRepository _locationRepository;
+        private ILocationRepository _locationRepository;
         public AccommodationService() {
-            _accommodationRepository = new AccommodationRepository();
-            _locationRepository = new LocationRepository();
+            _accommodationRepository = Injector.CreateInstance<IRepository.IAccommodationRepository>();
+            _locationRepository = Injector.CreateInstance<ILocationRepository>();
         }
 
         

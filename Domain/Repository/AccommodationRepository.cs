@@ -27,14 +27,14 @@ namespace BookingApp.Doamin.Repository
 
         public List<Accommodation> BindLocations()
         {
-            LocationRepository locationRepository = new LocationRepository();
+            ILocationRepository locationRepository = Injector.CreateInstance<ILocationRepository>();
             _accommodations.ForEach(acc => { acc.location = locationRepository.GetById(acc.location.id); });
             return _accommodations;
         }
 
         public List<Accommodation> BindOwners()
         {
-            UserRepository userRepository = new UserRepository();
+            IUserRepository userRepository = Injector.CreateInstance<IUserRepository>();
             _accommodations.ForEach(acc => { acc.owner = userRepository.GetById(acc.owner.Id); });
             return _accommodations;
         }

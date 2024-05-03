@@ -25,14 +25,14 @@ namespace BookingApp.Doamin.Repository
 
         public List<RescheduleReservations> BindOwner()
         {
-            UserRepository userRepository = new UserRepository();
+            IUserRepository userRepository = Injector.CreateInstance<IUserRepository>();
             _rescheduleReservations.ForEach(acc => { acc.Owner = userRepository.GetById(acc.Owner.Id); });
             return _rescheduleReservations;
         }
 
         public List<RescheduleReservations> BindAccommodation()
         {
-            AccommodationRepository accommodationRepository = new AccommodationRepository();
+            IAccommodationRepository accommodationRepository = Injector.CreateInstance<IAccommodationRepository>();
             _rescheduleReservations.ForEach(acc =>
             {
                 if (acc.Reservation != null && acc.Reservation.accommodation != null)
@@ -46,7 +46,7 @@ namespace BookingApp.Doamin.Repository
 
         public List<RescheduleReservations> BindReservations()
         {
-            AccommodationReservationRepository accommodationReservationRepository = new AccommodationReservationRepository();
+            IAccommodationReservationRepository accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
             accommodationReservationRepository.BindAccommodation();
             _rescheduleReservations.ForEach(acc => { acc.Reservation = accommodationReservationRepository.GetById(acc.Reservation.id); });
             return _rescheduleReservations;
@@ -54,7 +54,7 @@ namespace BookingApp.Doamin.Repository
 
         public List<RescheduleReservations> BindLocation()
         {
-            LocationRepository locationRepository = new LocationRepository();
+            ILocationRepository locationRepository = Injector.CreateInstance<ILocationRepository>();
             _rescheduleReservations.ForEach(acc =>
             {
                 if (acc.Reservation != null && acc.Reservation.accommodation != null && acc.Reservation.accommodation.location != null)

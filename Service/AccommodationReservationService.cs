@@ -1,4 +1,5 @@
 ﻿using BookingApp.Doamin.Repository;
+using BookingApp.IRepository;
 using BookingApp.Model;
 using System;
 using System.Collections.Generic;
@@ -10,12 +11,12 @@ namespace BookingApp.Service
 {
     public class AccommodationReservationService
     {
-        private AccommodationReservationRepository _accommodationReservationRepository;
-        private GuestRatingRepository _guestRatingRepository;
+        private IAccommodationReservationRepository _accommodationReservationRepository;
+        private IGuestRatingRepository _guestRatingRepository;
         public AccommodationReservationService()
         {
-            _accommodationReservationRepository = new AccommodationReservationRepository();
-            _guestRatingRepository = new GuestRatingRepository();
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
         }
 
         public List<AccommodationReservation> GetAllOwnerReservationsForRating(int ownerId)

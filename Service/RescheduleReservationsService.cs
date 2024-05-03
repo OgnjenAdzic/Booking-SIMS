@@ -1,4 +1,5 @@
 ﻿using BookingApp.Doamin.Repository;
+using BookingApp.IRepository;
 using BookingApp.Model;
 using System;
 using System.Collections.Generic;
@@ -10,12 +11,12 @@ namespace BookingApp.Service
 {
     public class RescheduleReservationsService
     {
-        private RescheduleReservationsRepository _rescheduleReservationsRepository;
-        private AccommodationReservationRepository _accommodationReservationRepository;
+        private IRescheduleReservationsRepository _rescheduleReservationsRepository;
+        private IAccommodationReservationRepository _accommodationReservationRepository;
         public RescheduleReservationsService()
         {
-            _rescheduleReservationsRepository = new RescheduleReservationsRepository();
-            _accommodationReservationRepository = new AccommodationReservationRepository();
+            _rescheduleReservationsRepository = Injector.CreateInstance<IRescheduleReservationsRepository>();
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
         }
 
 

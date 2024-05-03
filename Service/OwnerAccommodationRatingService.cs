@@ -5,21 +5,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.IRepository;
 
 namespace BookingApp.Service
 {
     public class OwnerAccommodationRatingService
     {
-        private OwnerAccommodationRatingRepositroy _ownerAccommodationRatingRepositroy;
-        private AccommodationReservationRepository _accommodationReservationRepository;
-        private GuestRatingRepository _guestRatingRepository;
-        private UserRepository _userRepository;
+        private IOwnerAccommodationRatingRepository _ownerAccommodationRatingRepositroy;
+        private IAccommodationReservationRepository _accommodationReservationRepository;
+        private IGuestRatingRepository _guestRatingRepository;
+        private IUserRepository _userRepository;
         public OwnerAccommodationRatingService()
         {
-            _ownerAccommodationRatingRepositroy = new OwnerAccommodationRatingRepositroy();
-            _guestRatingRepository = new GuestRatingRepository();
-            _userRepository = new UserRepository();
-            _accommodationReservationRepository = new AccommodationReservationRepository();
+            _ownerAccommodationRatingRepositroy = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
         }
 
 

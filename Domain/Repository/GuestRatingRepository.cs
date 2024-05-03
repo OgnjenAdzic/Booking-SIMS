@@ -30,7 +30,7 @@ namespace BookingApp.Doamin.Repository
         }
         public List<GuestRating> BindReservation()
         {
-            AccommodationReservationRepository accommodationReservationRepository = new AccommodationReservationRepository();
+            IAccommodationReservationRepository accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
             _guestRating.ForEach(acc => { acc.reservation = accommodationReservationRepository.GetById(acc.reservation.id); });
             return _guestRating;
         }
