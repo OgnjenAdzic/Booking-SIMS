@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BookingApp.Doamin.Repository;
+using BookingApp.Domain.Repository;
 using BookingApp.Service;
 
 namespace BookingApp.IRepository
@@ -20,6 +21,7 @@ namespace BookingApp.IRepository
             { typeof(IOwnerAccommodationRatingRepository), new OwnerAccommodationRatingRepositroy()},
             { typeof(IRescheduleReservationsRepository), new RescheduleReservationsRepository()},
             { typeof(IUserRepository), new UserRepository()},
+            { typeof(IRenovationReository), new RenovationRepository()},
             
             // Add more implementations here
         };
