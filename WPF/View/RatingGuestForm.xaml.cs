@@ -18,6 +18,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Xml.Linq;
+using BookingApp.IRepository;
 
 namespace BookingApp.WPF.View
 {
@@ -37,14 +38,17 @@ namespace BookingApp.WPF.View
         private AccommodationReservation _selectedReservation;
         private GuestRatingService _guestRatingService;
 
-        
+        private IGuestRatingRepository _guestRatingRepository;
 
         public RatingGuestForm(AccommodationReservation accommodationReservation)
         {
             InitializeComponent();
             this.DataContext = this;
             _selectedReservation = accommodationReservation;
-            _guestRatingService = new GuestRatingService();
+
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _guestRatingService = new GuestRatingService(_guestRatingRepository);
+
             Numbers = new ObservableCollection<int> { 1, 2, 3, 4, 5 };
         }
 

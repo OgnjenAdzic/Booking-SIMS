@@ -13,10 +13,10 @@ namespace BookingApp.Service
     {
         private IAccommodationReservationRepository _accommodationReservationRepository;
         private IGuestRatingRepository _guestRatingRepository;
-        public AccommodationReservationService()
+        public AccommodationReservationService(IAccommodationReservationRepository accommodationReservationRepository, IGuestRatingRepository guestRatingRepository )
         {
-            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
-            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _accommodationReservationRepository = accommodationReservationRepository;
+            _guestRatingRepository = guestRatingRepository;
         }
 
         public List<AccommodationReservation> GetAllOwnerReservationsForRating(int ownerId)

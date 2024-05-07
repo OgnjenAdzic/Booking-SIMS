@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using BookingApp.IRepository;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -18,9 +19,15 @@ namespace BookingApp.WPF.ViewModel
         public AccommodationReservation selectedReservation { get; set; }
         public RelayCommand RateClickCommand { get; set; }
 
+        private IAccommodationReservationRepository _accommodationReservationRepository;
+        private IGuestRatingRepository _guestRatingRepository;
+
         public ReservationsForRatingOverviewViewModel()
         {
-            _accommodationReservationService = new AccommodationReservationService();
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+
+            _accommodationReservationService = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository);
             int loggedId = SignInForm.LoggedUser.Id;
             reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationService.GetAllOwnerReservationsForRating(loggedId));
             RateClickCommand = new RelayCommand(Rate_Click);

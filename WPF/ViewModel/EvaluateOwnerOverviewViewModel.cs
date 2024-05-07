@@ -14,6 +14,10 @@ namespace BookingApp.WPF.ViewModel
     public class EvaluateOwnerOverviewViewModel : INotifyPropertyChanged
     {
         private IOwnerAccommodationRatingRepository _ownerAccommodationRatingRepositroy;
+        private IAccommodationReservationRepository _accommodationReservationRepository;
+        private IGuestRatingRepository _guestRatingRepository;
+        private IUserRepository _userRepository;
+
         private OwnerAccommodationRatingService _service;
         private AccommodationReservation _selectedReservation;
         private ObservableCollection<AccommodationReservation> _reservations;
@@ -43,7 +47,11 @@ namespace BookingApp.WPF.ViewModel
         public EvaluateOwnerOverviewViewModel()
         {
             _ownerAccommodationRatingRepositroy = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
-            _service = new OwnerAccommodationRatingService();
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+
+            _service = new OwnerAccommodationRatingService(_ownerAccommodationRatingRepositroy, _accommodationReservationRepository, _guestRatingRepository, _userRepository);
 
             RateOwnerCommand = new RelayCommand(param => RateOwner());
             LoadReservations();

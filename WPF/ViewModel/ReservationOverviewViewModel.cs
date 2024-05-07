@@ -12,6 +12,7 @@ using System.Windows;
 using System.Windows.Input;
 using BookingApp.Service;
 using BookingApp.Doamin.Repository;
+using BookingApp.IRepository;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -27,6 +28,9 @@ namespace BookingApp.WPF.ViewModel
 
         private readonly AccommodationReservationRepository _reservationRepository;
         private readonly AccommodationReservationService _service;
+
+        private IAccommodationReservationRepository _accommodationReservationRepository;
+        private IGuestRatingRepository _guestRatingRepository;
 
 
         public DateTime StartDate
@@ -119,7 +123,11 @@ namespace BookingApp.WPF.ViewModel
             _reservationRepository = new AccommodationReservationRepository();
             SelectedAccommodation = selected;
             _availablePeriods = new ObservableCollection<AvailablePeriodViewModel>();
-            _service = new AccommodationReservationService();
+
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+
+            _service = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository);
 
             StartDate = DateTime.Today;
             EndDate = DateTime.Today;
@@ -148,16 +156,25 @@ namespace BookingApp.WPF.ViewModel
 
             }
 
-            AddAvailable(NumDays, availablePeriods);
+            AddAvailable(NumGuests, NumDays, availablePeriods);
         }
-        private void AddAvailable(int numDays, List<(DateTime, DateTime)> availablePeriods)
+        private void AddAvailable(int numGuests, int numDays, List<(DateTime, DateTime)> availablePeriods)
         {
-            AvailablePeriods.Clear();
-            foreach (var period in availablePeriods)
+            if (!(_selectedAccommodation.maxGuests < numGuests || _selectedAccommodation.minReservationDays > numDays))
             {
-                DateTime endDateOfPeriod = period.Item1.AddDays(numDays);
-                AvailablePeriods.Add(new AvailablePeriodViewModel { CheckIn = period.Item1.ToShortDateString(), CheckOut = period.Item2.ToShortDateString() });
+                AvailablePeriods.Clear();
+                foreach (var period in availablePeriods)
+                {
+                    DateTime endDateOfPeriod = period.Item1.AddDays(numDays);
+                    AvailablePeriods.Add(new AvailablePeriodViewModel { CheckIn = period.Item1.ToShortDateString(), CheckOut = period.Item2.ToShortDateString() });
+                }
             }
+            else
+            {
+                AvailablePeriods.Clear();
+                MessageBox.Show("Max number of guests is: " + _selectedAccommodation.maxGuests + " Min reservation days is: " + _selectedAccommodation.minReservationDays);
+            }
+
         }
 
         private void MakeReservation(object obj)

@@ -12,8 +12,8 @@ namespace BookingApp.Service
     public class GuestRatingService
     {
         private IGuestRatingRepository _guestRatingRepository;
-        public GuestRatingService() { 
-            _guestRatingRepository =Injector.CreateInstance<IGuestRatingRepository>();
+        public GuestRatingService(IGuestRatingRepository guestRatingRepository) { 
+            _guestRatingRepository = guestRatingRepository;
         }
 
 

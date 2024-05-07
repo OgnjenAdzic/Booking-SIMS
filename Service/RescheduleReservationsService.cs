@@ -13,10 +13,11 @@ namespace BookingApp.Service
     {
         private IRescheduleReservationsRepository _rescheduleReservationsRepository;
         private IAccommodationReservationRepository _accommodationReservationRepository;
-        public RescheduleReservationsService()
+
+        public RescheduleReservationsService(IRescheduleReservationsRepository rescheduleReservationsRepository, IAccommodationReservationRepository accommodationReservationRepository)
         {
-            _rescheduleReservationsRepository = Injector.CreateInstance<IRescheduleReservationsRepository>();
-            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            _rescheduleReservationsRepository = rescheduleReservationsRepository;
+            _accommodationReservationRepository = accommodationReservationRepository;
         }
 
 

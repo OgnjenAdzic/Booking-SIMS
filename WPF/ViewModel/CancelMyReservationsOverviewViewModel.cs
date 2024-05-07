@@ -14,6 +14,7 @@ namespace BookingApp.WPF.ViewModel
     public class CancelMyReservationsOverviewViewModel : INotifyPropertyChanged
     {
         private IAccommodationReservationRepository _accommodationReservationRepository;
+        private IGuestRatingRepository _guestRatingRepository;
         private AccommodationReservationService _service;
         private AccommodationReservation _selectedReservation;
         private ObservableCollection<AccommodationReservation> _reservations;
@@ -45,7 +46,8 @@ namespace BookingApp.WPF.ViewModel
         public CancelMyReservationsOverviewViewModel()
         {
             _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
-            _service = new AccommodationReservationService();
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _service = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository);
 
             int loginId = SignInForm.LoggedUser.Id;
             Reservations = new ObservableCollection<AccommodationReservation>(_service.GetCancellationReservations(loginId));

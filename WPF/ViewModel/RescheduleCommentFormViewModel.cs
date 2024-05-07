@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.IRepository;
+using BookingApp.Model;
 using BookingApp.Service;
 using System;
 using System.Collections.Generic;
@@ -11,9 +12,18 @@ using System.Windows;
 
 namespace BookingApp.WPF.ViewModel
 {
+
     public class RescheduleCommentFormViewModel
     {
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private RescheduleReservations _selectedRescheduleReservation;
+
+        private RescheduleReservationsService _rescheduleReservationsService;
         private string _text;
+
+        private IRescheduleReservationsRepository _rescheduleReservationsRepository;
+        private IAccommodationReservationRepository _accommodationReservationRepository;
         public string Text
         {
             get => _text;
@@ -27,18 +37,7 @@ namespace BookingApp.WPF.ViewModel
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        private RescheduleReservations _selectedRescheduleReservation;
-
-
-        private RescheduleReservationsService _rescheduleReservationsService;
-
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
+        
         public RelayCommand SaveCommand { get; set; }
 
         public RelayCommand CancelCommand { get; set; }
@@ -46,7 +45,10 @@ namespace BookingApp.WPF.ViewModel
         {
             _selectedRescheduleReservation = rescheduleReservations;
 
-            _rescheduleReservationsService = new RescheduleReservationsService();
+            _rescheduleReservationsRepository = Injector.CreateInstance<IRescheduleReservationsRepository>();
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+
+            _rescheduleReservationsService = new RescheduleReservationsService(_rescheduleReservationsRepository, _accommodationReservationRepository);
             SaveCommand = new RelayCommand(SaveComment, CanSaveComment);
             CancelCommand = new RelayCommand(CancelComment, CanCancelComment);
         }
@@ -75,6 +77,10 @@ namespace BookingApp.WPF.ViewModel
         private bool CanCancelComment(object sender)
         {
             return true;
+        }
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

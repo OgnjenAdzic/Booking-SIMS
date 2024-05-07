@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.IRepository;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -23,13 +24,21 @@ namespace BookingApp.WPF.ViewModel
         private int _numOfGuests;
         private int _daysUntilCancellation;
 
+        private IAccommodationReservationRepository _accommodationReservationRepository;
+        private IGuestRatingRepository _guestRatingRepository;
+
         private AccommodationReservationService _accommodationReservationService;
 
         public ObservableCollection<AccommodationReservation> AccommodationReservations { get; set; }
 
+
         public OwnerReservationsOverviewViewModel()
         {
-            _accommodationReservationService = new AccommodationReservationService();
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+
+            _accommodationReservationService = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository);
+
             int loggedId = SignInForm.LoggedUser.Id;
             AccommodationReservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationService.GetAllReservationsForOwner(loggedId));
         }

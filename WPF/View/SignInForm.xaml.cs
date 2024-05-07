@@ -1,4 +1,5 @@
 ﻿using BookingApp.Doamin.Repository;
+using BookingApp.IRepository;
 using BookingApp.Model;
 using BookingApp.Model.Enums;
 using BookingApp.Service;
@@ -18,6 +19,10 @@ namespace BookingApp.WPF.View
         private readonly UserRepository _repository;
         private AccommodationReservationService _accommodationReservationService;
         private RescheduleReservationsRepository _rescheduleReservationsRepository;
+
+        private IAccommodationReservationRepository accommodationReservationRepository;
+        private IGuestRatingRepository guestRatingRepository;
+
 
         public static User LoggedUser { get; set; } 
 
@@ -47,7 +52,12 @@ namespace BookingApp.WPF.View
             InitializeComponent();
             DataContext = this;
             _repository = new UserRepository();
-            _accommodationReservationService = new AccommodationReservationService();
+
+            accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+
+            _accommodationReservationService = new AccommodationReservationService(accommodationReservationRepository, guestRatingRepository);
+
             _rescheduleReservationsRepository = new RescheduleReservationsRepository();
         }
 

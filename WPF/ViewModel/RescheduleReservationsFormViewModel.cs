@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.IRepository;
+using BookingApp.Model;
 using BookingApp.Service;
 using BookingApp.WPF.View;
 using System;
@@ -23,6 +24,9 @@ namespace BookingApp.WPF.ViewModel
         private DateTime _oldCheckIn;
         private DateTime _oldCheckOut;
 
+        private IRescheduleReservationsRepository _rescheduleReservationsRepository;
+        private IAccommodationReservationRepository _accommodationReservationRepository;
+
         private RescheduleReservationsService _rescheduleReservationsService;
         public ObservableCollection<RescheduleReservations> RescheduleReservations { get; set; }
 
@@ -32,7 +36,11 @@ namespace BookingApp.WPF.ViewModel
 
         public RescheduleReservationsFormViewModel()
         {
-            _rescheduleReservationsService = new RescheduleReservationsService();
+            _rescheduleReservationsRepository = Injector.CreateInstance<IRescheduleReservationsRepository>();
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+
+            _rescheduleReservationsService = new RescheduleReservationsService(_rescheduleReservationsRepository, _accommodationReservationRepository);
+
             int loggedId = SignInForm.LoggedUser.Id;
             RescheduleReservations = new ObservableCollection<RescheduleReservations>(_rescheduleReservationsService.GetByOwnerAndStatusPending(loggedId));
             DeclineClickCommand = new RelayCommand(Decline_Click);
