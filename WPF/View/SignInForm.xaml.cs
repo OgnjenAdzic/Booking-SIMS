@@ -64,8 +64,11 @@ namespace BookingApp.WPF.View
                    
                     if(user.Type == UserType.GUEST)
                     {
-                        AccommodationOverview accommodationOverview = new AccommodationOverview();
-                        accommodationOverview.Show();
+
+                        //AccommodationOverview accommodationOverview = new AccommodationOverview();
+                        //accommodationOverview.Show();
+                        Window1 w = new Window1();
+                        w.Show();
                         Close();
                         List<RescheduleReservations> rescheduleReservations = _rescheduleReservationsRepository.GetRescheduledAnswers(LoggedUser.Id);
                         Close();
@@ -73,6 +76,7 @@ namespace BookingApp.WPF.View
                         {
                             MessageBoxResult result = MessageBox.Show("You have " + rescheduleReservations.Count + " answers for reschedule.");
                         }
+                        
 
                     }
                     else if (user.Type == UserType.OWNER)

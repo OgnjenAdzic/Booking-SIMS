@@ -9,9 +9,14 @@
 
   <ItemGroup>
     <None Remove="Resources\Images\add.png" />
+    <None Remove="Resources\Images\Budvajpeg.jpeg" />
     <None Remove="Resources\Images\delete.png" />
     <None Remove="Resources\Images\edit.png" />
+    <None Remove="Resources\Images\file_piribv.jpg" />
     <None Remove="Resources\Images\profile.jpg" />
+    <None Remove="Resources\Images\ProfileImagePlaceholderMale.jpg" />
+    <None Remove="Resources\Images\Przno.jpg" />
+    <None Remove="Resources\Images\Tivat.jpeg" />
     <None Remove="Resources\Images\view.png" />
   </ItemGroup>
 
@@ -25,13 +30,28 @@
     <Content Include="Resources\Images\edit.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Resource Include="Resources\Images\file_piribv.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tivat.jpeg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Content Include="Resources\Images\view.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Resources\Images\Budvajpeg.jpeg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\profile.jpg" />
+    <Resource Include="Resources\Images\ProfileImagePlaceholderMale.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Przno.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
 </Project>

@@ -4,51 +4,67 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View"
+        xmlns:viewmodel="clr-namespace:BookingApp.WPF.ViewModel"
         mc:Ignorable="d"
-        Title="Window1" Height="450" Width="800">
+        Title="Make reservation" Height="450" Width="900">
+    
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="25" />
             <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50" />
+            <RowDefinition Height="15" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="15"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="15"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Start Date -->
-        <Label Content="Start:" Grid.Row="0" Grid.Column="0"/>
-        <DatePicker Name="dpStartDate" Grid.Row="0" Grid.Column="1" SelectedDate="{Binding StartDate}" />
+        <Menu Grid.ColumnSpan="4" Grid.Row="0">
+            <MenuItem Header="Help"/>
+            <MenuItem Header="Tutorial"/>
+            <MenuItem Header="Shortcut"/>
+            <MenuItem Header="Report"/>
+        </Menu>
 
-        <!-- End Date -->
-        <Label Content="End:" Grid.Row="1" Grid.Column="0"/>
-        <DatePicker Name="dpEndDate" Grid.Row="1" Grid.Column="1" SelectedDate="{Binding EndDate}"/>
+        <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal">
+            <Image Source="{Binding SelectedAccommodation.pictures[0]}" Height="150" Width="200" Stretch="UniformToFill" Margin="5,0,5,0" />
+            <StackPanel Orientation="Vertical" Margin="0,20,0,0">
+                <TextBlock Text="{Binding SelectedAccommodation.name}" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" />
+                <TextBlock Text="{Binding SelectedAccommodation.LocationInfo}" />
+            </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Grid.Row="1" Margin="0,20,0,0" >
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Range from:" Width="100" />
+                <DatePicker Name="dpStartDate"  SelectedDate="{Binding StartDate}" />
 
-        <!-- Number of Guests -->
-        <Label Content="Number of Guests:" Grid.Row="2" Grid.Column="0"/>
-        <TextBox Grid.Row="2" Grid.Column="1" Name="NumberOfGuestsTextBox" Text="{Binding NumGuests}"/>
+                <Label Content="Number of Guests:" />
+                <TextBox  Name="NumberOfGuestsTextBox" Width="80" Text="{Binding NumGuests}"/>
+            </StackPanel>
 
-        <!-- Number of Days -->
-        <Label Content="Number of Days:" Grid.Row="3" Grid.Column="0"/>
-        <TextBox Grid.Row="3" Grid.Column="1" Name="NumberOfDaysTextBox" Text="{Binding NumDays}"/>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Range to:" Width="100" />
+                <DatePicker Name="dpEndDate"  SelectedDate="{Binding EndDate}"/>
 
-        <!-- Search Button -->
-        <Button Content="Search" Command="{Binding SearchCommand}" Grid.Row="4" Grid.Column="0" Width="250"/>
-        <Button Content="Make reservation" Command="{Binding MakeReservationCommand}" Grid.Row="4" Grid.Column="1" />
+                <Label Content="Number of Days:"/>
+                <TextBox Name="NumberOfDaysTextBox" Width="80" Margin="10,0,0,0" Text="{Binding NumDays}"/>
+            </StackPanel>
+            <Button Content="See available" Command="{Binding SearchCommand}" Margin="300,20,0,0"  Width="80"  />
+        </StackPanel>
 
-        <!-- Available Dates List -->
-        <ListView Name="AvailableDatesListView" SelectedItem="{Binding SelectedAvailablePeriod}" ItemsSource="{Binding AvailablePeriods}" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
+        <ListView Name="AvailableDatesListView" SelectedItem="{Binding SelectedAvailablePeriod}" ItemsSource="{Binding AvailablePeriods}" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="5">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Check-In" Width="300" DisplayMemberBinding="{Binding CheckIn}"/>
-                    <GridViewColumn Header="Check-Out" Width="300" DisplayMemberBinding="{Binding CheckOut}"/>
+                    <GridViewColumn Header="Check-In" Width="450" DisplayMemberBinding="{Binding CheckIn}"/>
+                    <GridViewColumn Header="Check-Out" Width="450" DisplayMemberBinding="{Binding CheckOut}"/>
                 </GridView>
             </ListView.View>
-            <!-- Items to be added programmatically -->
         </ListView>
+
+        <Button Content="Make reservation" Command="{Binding MakeReservationCommand}" Grid.Row="3" Grid.ColumnSpan="3" Width="100" Height="30" />
     </Grid>
 </Window>
