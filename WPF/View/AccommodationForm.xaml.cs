@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.IRepository;
+using BookingApp.Model;
 using BookingApp.Model.Enums;
 using BookingApp.Service;
 using Microsoft.Win32;
@@ -36,6 +37,9 @@ namespace BookingApp.WPF.View
         private List<string> _pictures;
         private AccommodationService _accommodationService;
 
+        private IAccommodationRepository _accommodationRepository;
+        private ILocationRepository _locationRepository;
+
         public ObservableCollection<AccommodationType> AccommodationTypes { get; set; }
 
         public AccommodationForm()
@@ -44,7 +48,9 @@ namespace BookingApp.WPF.View
             this.DataContext = this;
 
             Pictures = new List<string>();
-            _accommodationService = new AccommodationService();
+            _accommodationRepository = Injector.CreateInstance<IAccommodationRepository>();
+            _locationRepository = Injector.CreateInstance<ILocationRepository>();
+            _accommodationService = new AccommodationService(_accommodationRepository, _locationRepository);
 
             AccommodationTypes = new ObservableCollection<AccommodationType>((AccommodationType[])Enum.GetValues(typeof(AccommodationType)));
         }

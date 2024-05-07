@@ -16,7 +16,8 @@ namespace BookingApp.WPF.ViewModel
     public class AccommodationOverviewViewModel : INotifyPropertyChanged
     {
         
-        private IAccommodationRepository _repository;
+        private IAccommodationRepository _accommodationRepository;
+        private ILocationRepository _locationRepository;
         private ObservableCollection<Accommodation> _accommodations;
         private Accommodation _selectedAccommodation;
         private AccommodationService _serivce;
@@ -62,8 +63,9 @@ namespace BookingApp.WPF.ViewModel
 
         public AccommodationOverviewViewModel()
         {
-            _repository = Injector.CreateInstance<IAccommodationRepository>();
-            _serivce = new AccommodationService();
+            _accommodationRepository = Injector.CreateInstance<IAccommodationRepository>();
+            _locationRepository = Injector.CreateInstance<ILocationRepository>();
+            _serivce = new AccommodationService(_accommodationRepository, _locationRepository);
             LoadAccommodations();
 
             SearchCommand = new RelayCommand(param => Search(SearchText));
@@ -77,7 +79,7 @@ namespace BookingApp.WPF.ViewModel
 
         private void LoadAccommodations()
         {
-            Accommodations = new ObservableCollection<Accommodation>(_repository.GetAll());
+            Accommodations = new ObservableCollection<Accommodation>(_serivce.GetAll());
         }
 
         public void Search(string searchText)
@@ -97,7 +99,7 @@ namespace BookingApp.WPF.ViewModel
                 int minDays = parameters.Length > 4 ? int.TryParse(parameters[4].Trim(), out int minResult) ? minResult : 0 : 0;
 
                 Accommodations = new ObservableCollection<Accommodation>(
-                    _repository.SearchAccommodation(name, location, type, numGuests, minDays));
+                    _serivce.SearchAccommodation(name, location, type, numGuests, minDays));
             }
         }
 

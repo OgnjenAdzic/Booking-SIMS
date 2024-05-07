@@ -13,12 +13,13 @@ namespace BookingApp.Service
     public class AccommodationService
     {
 
-        private IRepository.IAccommodationRepository _accommodationRepository;
+        private IAccommodationRepository _accommodationRepository;
 
         private ILocationRepository _locationRepository;
-        public AccommodationService() {
-            _accommodationRepository = Injector.CreateInstance<IRepository.IAccommodationRepository>();
-            _locationRepository = Injector.CreateInstance<ILocationRepository>();
+        public AccommodationService(IAccommodationRepository accommodationRepository, ILocationRepository locationRepository)
+        {
+            _accommodationRepository = accommodationRepository;
+            _locationRepository = locationRepository;
         }
 
         
@@ -38,6 +39,17 @@ namespace BookingApp.Service
 
             return accommodation;
             
+        }
+
+        public List<Accommodation> GetAll()
+        {
+            return _accommodationRepository.GetAll();
+        }
+
+        public List<Accommodation> SearchAccommodation(string name, string location, string type, int numGuests,
+            int minDays)
+        {
+            return _accommodationRepository.SearchAccommodation(name, location, type, numGuests, minDays);
         }
     }
 }
