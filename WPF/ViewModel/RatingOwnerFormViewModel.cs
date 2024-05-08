@@ -26,7 +26,7 @@ namespace BookingApp.WPF.ViewModel
 
         public RatingOwnerFormViewModel(AccommodationReservation accommodationReservation)
         {
-            _selectedReservation = accommodationReservation;
+            SelectedAccommodationReservation = accommodationReservation;
             _ownerRatingRepository = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
             Numbers = new ObservableCollection<int> { 1, 2, 3, 4, 5 };
             Pictures = new ObservableCollection<string>();
@@ -36,7 +36,21 @@ namespace BookingApp.WPF.ViewModel
             PictureDeleteCommand = new RelayCommand(PictureDelete);
         }
 
+        public AccommodationReservation SelectedAccommodationReservation
+        {
+            get { return _selectedReservation; }
+            set
+            {
+                if (value != _selectedReservation)
+                {
+                    _selectedReservation = value;
+                    OnPropertyChanged(nameof(SelectedAccommodationReservation));
+                }
+            }
+        }
+
         public ObservableCollection<int> Numbers { get; }
+
         public ObservableCollection<string> Pictures
         {
             get => _pictures;
@@ -94,8 +108,8 @@ namespace BookingApp.WPF.ViewModel
             {
                 Title = "Select a picture",
                 Filter = "All supported graphics|*.jpg;*.jpeg;*.png|" +
-                         "JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg|" +
-                         "Portable Network Graphic (*.png)|*.png"
+            "JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg|" +
+            "Portable Network Graphic (*.png)|*.png"
             };
             if (openFileDialog.ShowDialog() == true)
             {
@@ -116,13 +130,10 @@ namespace BookingApp.WPF.ViewModel
             return relativePath;
         }
 
-
         private void PictureDelete(object obj)
         {
             if (Pictures.Count > 0)
-            {
                 Pictures.RemoveAt(Pictures.Count - 1);
-            }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
