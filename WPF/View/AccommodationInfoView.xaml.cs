@@ -1,4 +1,5 @@
-﻿using BookingApp.WPF.ViewModel;
+﻿using BookingApp.Model;
+using BookingApp.WPF.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,19 +12,20 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace BookingApp.WPF.View
 {
     /// <summary>
-    /// Interaction logic for AllAccommodationsView.xaml
+    /// Interaction logic for AccommodationInfoView.xaml
     /// </summary>
-    public partial class AllAccommodationsView : Window
+    public partial class AccommodationInfoView : Page
     {
-        public AllAccommodationsView()
+        public AccommodationInfoView(NavigationService navigationService, Accommodation accommodation)
         {
             InitializeComponent();
-            DataContext = new AllAccommodationViewModel();
+            DataContext = new AccommodationInfoViewModel(navigationService, accommodation);
         }
     }
 }

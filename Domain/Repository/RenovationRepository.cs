@@ -1,9 +1,11 @@
 ﻿using BookingApp.Domain.Model;
+using BookingApp.Domain.Model.Enums;
 using BookingApp.IRepository;
 using BookingApp.Model;
 using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -114,6 +116,44 @@ namespace BookingApp.Domain.Repository
             BindOwners();
 
             return _renovations;
+        }
+        public List<Renovation> GetReservationsForAccommodation(int renovationId)
+        {
+            List<Renovation> renovations = new List<Renovation>();
+
+            try
+            {
+                using StreamReader sr = new StreamReader(filePath);
+                while (sr.ReadLine() is { } line)
+                {
+                    string[] parts = line.Split('|');
+
+                    if (parts.Length < 7) continue;
+                    Renovation renovation = new Renovation();
+                    CheckingAgruments(renovation, parts);
+
+                    if (renovation.Id == renovationId)
+                    {
+                        renovations.Add(renovation);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
+            return renovations;
+        }
+        private static void CheckingAgruments(Renovation renovation, string[] parts)
+        {
+            renovation.Id = int.Parse(parts[1]);
+            renovation.Accommodation.id = int.Parse(parts[2]);
+            renovation.Owner.Id = int.Parse(parts[0]);
+            renovation.StartDate = DateTime.Parse(parts[3]);
+            renovation.EndDate = DateTime.Parse(parts[4]);
+            renovation.Status =  (StatusOfRenovation)Enum.Parse(typeof(StatusOfRenovation), parts[5]);
+            renovation.Description = parts[6];
         }
     }
 }

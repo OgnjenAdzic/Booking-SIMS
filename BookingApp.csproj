@@ -8,10 +8,24 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Resources\Images\Accommodation.png" />
     <None Remove="Resources\Images\add.png" />
+    <None Remove="Resources\Images\addAccommodation.png" />
+    <None Remove="Resources\Images\Budvajpeg.jpeg" />
+    <None Remove="Resources\Images\close.png" />
     <None Remove="Resources\Images\delete.png" />
     <None Remove="Resources\Images\edit.png" />
+    <None Remove="Resources\Images\Forums.png" />
+    <None Remove="Resources\Images\Menu.png" />
+    <None Remove="Resources\Images\MyProfile.png" />
     <None Remove="Resources\Images\profile.jpg" />
+    <None Remove="Resources\Images\Przno.jpg" />
+    <None Remove="Resources\Images\rate.png" />
+    <None Remove="Resources\Images\rateReservations.png" />
+    <None Remove="Resources\Images\ren.png" />
+    <None Remove="Resources\Images\renovations.png" />
+    <None Remove="Resources\Images\Reservations.png" />
+    <None Remove="Resources\Images\Tivat.jpeg" />
     <None Remove="Resources\Images\view.png" />
   </ItemGroup>
 
@@ -31,13 +45,21 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Resources\Images\Accommodation.png" />
+    <Resource Include="Resources\Images\addAccommodation.png" />
+    <Resource Include="Resources\Images\Budvajpeg.jpeg" />
+    <Resource Include="Resources\Images\close.png" />
+    <Resource Include="Resources\Images\Forums.png" />
+    <Resource Include="Resources\Images\Menu.png" />
+    <Resource Include="Resources\Images\MyProfile.png" />
     <Resource Include="Resources\Images\profile.jpg" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Update="WPF\ViewModel\AllAccommodationsViewModel.cs">
-      <Generator>MSBuild:Compile</Generator>
-    </Compile>
+    <Resource Include="Resources\Images\Przno.jpg" />
+    <Resource Include="Resources\Images\rate.png" />
+    <Resource Include="Resources\Images\rateReservations.png" />
+    <Resource Include="Resources\Images\ren.png" />
+    <Resource Include="Resources\Images\renovations.png" />
+    <Resource Include="Resources\Images\Reservations.png" />
+    <Resource Include="Resources\Images\Tivat.jpeg" />
   </ItemGroup>
 
 </Project>

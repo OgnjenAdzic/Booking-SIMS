@@ -10,56 +10,26 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
 using BookingApp.IRepository;
+using System.Windows.Navigation;
 
 namespace BookingApp.WPF.ViewModel
 {
-    public class AllAccommodationViewModel : INotifyPropertyChanged
+    public class AllAccommodationViewModel
     {
 
         public ObservableCollection<Accommodation> Accommodations { get; set; }
         
         private AccommodationService _accommodationService;
-        public RelayCommand RenovateClickCommand { get; set; }
-        public RelayCommand ViewRenovationsClickCommand { get; set; }
 
-        public Accommodation SelectedAccommodation { get; set; }
-       
         public AllAccommodationViewModel()
         {
             _accommodationService = new AccommodationService();
-            RenovateClickCommand = new RelayCommand(Renovate_Click);
-            ViewRenovationsClickCommand = new RelayCommand(ViewRenovations_Click);
+            
             int loggedId = SignInForm.LoggedUser.Id;
             Accommodations = new ObservableCollection<Accommodation>(_accommodationService.GetAllByOwnerId(loggedId));
-
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        private void Renovate_Click(object sender)
-        {
-            if (SelectedAccommodation == null)
-            {
-                //TODO: messagebox morate selektovati accommodation
-                return;
-            }
-           
-        }
-        private void ViewRenovations_Click(object sender)
-        {
-            if(SelectedAccommodation == null)
-            {
-                //TODO: messagebox morate selektovati accommodation
-                return;
-            }
-            OwnerRenovationsView rescheduled = new OwnerRenovationsView(SelectedAccommodation);
-            rescheduled.Show();
-        }
     }
 }
 
