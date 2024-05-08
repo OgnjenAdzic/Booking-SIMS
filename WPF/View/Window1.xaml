@@ -8,7 +8,7 @@
             xmlns:viewModel="clr-namespace:BookingApp.WPF.ViewModel"
             xmlns:model1="clr-namespace:BookingApp.Model"
             mc:Ignorable="d"
-            Title="Window1" Height="720" Width="1080">
+            Title="HomePage" Height="720" Width="1080">
     <Window.DataContext>
         <viewModel:AccommodationOverviewViewModel/>
     </Window.DataContext>
@@ -57,6 +57,20 @@
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Padding" Value="5"/>
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="Button.Click">
+                    <EventTrigger.Actions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <ColorAnimation 
+                                    Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)" 
+                                    To="Gray" Duration="0:0:0.2"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger.Actions>
+                </EventTrigger>
+                
+            </Style.Triggers>
         </Style>
 
 
@@ -79,6 +93,10 @@
 
         </Grid.RowDefinitions>
 
+        <!--<Grid.Background>
+            <ImageBrush ImageSource="/Resources/Images/plava.jpg" Stretch="UniformToFill"/>
+        </Grid.Background>-->
+
         <Menu Grid.ColumnSpan="3" Grid.Row="0">
             <MenuItem Header="Help"/>
             <MenuItem Header="Tutorial"/>
@@ -100,15 +118,20 @@
         <StackPanel Grid.Row="2" Grid.Column="0"  Style="{StaticResource LeftStackPanelStyle}">
             <Image Source="/Resources/Images/ProfileImagePlaceholderMale.jpg" Stretch="Uniform" Height="100"/>
 
-            <TextBlock Text="{Binding LogedUser}"/>
-            <TextBlock>
+            <!-- Prvi redak: LogedUser -->
+            <TextBlock Text="{Binding LogedUser}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+            <!-- Drugi redak: Status -->
+            <TextBlock HorizontalAlignment="Center">
                 <TextBlock.Text>
                     <MultiBinding StringFormat="Status: {0} ">
                         <Binding Path="Status"/>
                     </MultiBinding>
                 </TextBlock.Text>
             </TextBlock>
-            <TextBlock Text="Points:"/>
+
+            <!-- Treći redak: Points -->
+            <TextBlock Text="Points: 0" HorizontalAlignment="Center"/>
 
             <Button Content="Home page" Command="{Binding HomeCommand}" Style="{StaticResource LeftButtonStyle}"/>
             <Button Content="My reservations" Command="{Binding SeeReservationsCommand}" Style="{StaticResource LeftButtonStyle}"/>
@@ -154,7 +177,7 @@
                                           ItemsSource="{Binding Path=pictures}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Image Source="{Binding Path=.,TargetNullValue='/Resources/Images/file_piribv.jpeg'}"
+                                        <Image Source="{Binding Path=.,TargetNullValue='/Resources/Images/file_piribv.jpg'}"
                                                Height="100" Width="100" Stretch="UniformToFill"/>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
