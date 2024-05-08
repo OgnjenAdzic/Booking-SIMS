@@ -1,4 +1,5 @@
 ﻿using BookingApp.Model;
+using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,5 +19,8 @@ namespace BookingApp.IRepository
         List<Accommodation> SearchAccommodationWithSuperUsers(string name, string location, string type, int numGuests, int minDays);
         void Delete(Accommodation accommodation);
         Accommodation Update(Accommodation accommodation);
+        List<Accommodation> GetAllByOwnerId(int ownerId);
+        
+        
     }
 }

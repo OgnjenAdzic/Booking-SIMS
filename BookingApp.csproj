@@ -34,4 +34,10 @@
     <Resource Include="Resources\Images\profile.jpg" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="WPF\ViewModel\AllAccommodationsViewModel.cs">
+      <Generator>MSBuild:Compile</Generator>
+    </Compile>
+  </ItemGroup>
+
 </Project>

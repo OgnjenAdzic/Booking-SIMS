@@ -1,0 +1,34 @@
+﻿<Window x:Class="BookingApp.WPF.View.OwnerRenovationsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.WPF.View"
+        mc:Ignorable="d"
+        Title="OwnerRenovationsView" Height="450" Width="800">
+    <Grid Height="484" VerticalAlignment="Top">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="400"/>
+        </Grid.RowDefinitions>
+        <ToolBar Grid.Row="0" >
+            <Button Height="40" Width="100"  Command="{Binding RenovateClickCommand}">Cancel</Button>
+        </ToolBar>
+        <StackPanel Grid.Row="1">
+            <DataGrid  ItemsSource="{Binding Renovations}"
+                      SelectedItem="{Binding SelectedRenovation, Mode=TwoWay}"
+                      IsReadOnly="True" SelectionMode="Single" 
+                      AutoGenerateColumns="False" Height="300" HeadersVisibility="Column" FontSize="13">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Accommodation.name}" Width="100"/>
+                    <DataGridTextColumn Header="City" Binding="{Binding  Accommodation.location.city}"  Width="100"/>
+                    <DataGridTextColumn Header="Country" Binding="{Binding Accommodation.location.country}" Width="100"/>
+                    <DataGridTextColumn Header="Start of renovation" Binding="{Binding StartDate}" Width="120"/>
+                    <DataGridTextColumn Header="End of renovation" Binding="{Binding EndDate}" Width="120"/>
+                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="100"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>
