@@ -76,19 +76,19 @@
         </StackPanel>
         <StackPanel Grid.Column="2" Grid.Row="1" Margin="0,20,0,0" >
             <StackPanel Orientation="Horizontal">
-                <Label Content="Range from:" Width="100" />
-                <DatePicker Name="dpStartDate"  SelectedDate="{Binding StartDate}" />
-
                 <Label Content="Current check in:" />
                 <TextBox  Name="NumberOfGuestsTextBox" Width="80" Text="{Binding SelectedReservation.checkIn}"/>
+
+                <Label Content="Range from:" Width="100" />
+                <DatePicker Name="dpStartDate"  SelectedDate="{Binding StartDate}" />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal">
-                <Label Content="Range to:" Width="100" />
-                <DatePicker Name="dpEndDate"  SelectedDate="{Binding EndDate}"/>
-
                 <Label Content="Current check out:"/>
                 <TextBox Name="NumberOfDaysTextBox" Width="80" Margin="10,0,0,0" Text="{Binding SelectedReservation.checkOut}"/>
+
+                <Label Content="Range to:" Width="100" />
+                <DatePicker Name="dpEndDate"  SelectedDate="{Binding EndDate}"/>
             </StackPanel>
             <Button Content="See available" Command="{Binding SearchCommand}" Margin="300,20,0,0"  Width="80"  />
         </StackPanel>
