@@ -1,5 +1,5 @@
 
-﻿using BookingApp.Model.Enums;
+using BookingApp.Model.Enums;
 using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
@@ -13,19 +13,19 @@ namespace BookingApp.Model
 {
     public class Accommodation : ISerializable
     {
-        public int id{get;set;}
-        public string name { get;set;}
-        public Location location { get;set;}   
-        
-        public AccommodationType type { get;set;}
+        public int id { get; set; }
+        public string name { get; set; }
+        public Location location { get; set; }
 
-        public int maxGuests { get;set;}    
-        public int minReservationDays {get;set;}
+        public AccommodationType type { get; set; }
+
+        public int maxGuests { get; set; }
+        public int minReservationDays { get; set; }
         public int cancelationDays { get; set; }
 
         public User owner { get; set; }
 
-        public List<string> pictures { get; set;}
+        public List<string> pictures { get; set; }
 
         public Accommodation()
         {
@@ -47,7 +47,7 @@ namespace BookingApp.Model
         public string[] ToCSV()
         {
 
-            
+
             string[] csvValues = { id.ToString(), name, location.id.ToString(), type.ToString(), maxGuests.ToString(), minReservationDays.ToString(), cancelationDays.ToString(), owner.Id.ToString(), string.Join(',', pictures) };
 
             return csvValues;
@@ -71,11 +71,23 @@ namespace BookingApp.Model
         {
             get { return $"{location.city} {location.country}"; }
         }
+
+        public string DisplayImage
+        {
+            get
+            {
+                if (this.pictures == null || this.pictures.Count == 0)
+                {
+                    return null;
+                } 
+                return this.pictures[0];
+            }
+        }
     }
 }
 
 
 
 
-   
+
 

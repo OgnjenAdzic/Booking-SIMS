@@ -11,6 +11,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Navigation;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -22,8 +23,8 @@ namespace BookingApp.WPF.ViewModel
         public RelayCommand RenovateClickCommand { get; set; }
         public Renovation SelectedRenovation { get; set; }
         private Accommodation SelectedAccommodation { get; set; }
-        
-        public OwnerRenovationsViewModel(Accommodation accommodation)
+        public NavigationService NavService { get; set; }
+        public OwnerRenovationsViewModel(NavigationService navService,Accommodation accommodation)
         {
             SelectedAccommodation = accommodation;
             _renovationService = new RenovationService();
@@ -31,7 +32,7 @@ namespace BookingApp.WPF.ViewModel
 
 
             Renovations = new ObservableCollection<Renovation>(_renovationService.GetAllByAccomodationId(SelectedAccommodation.id));
-
+            NavService = navService;
         }
         private void RefreshView()
         {

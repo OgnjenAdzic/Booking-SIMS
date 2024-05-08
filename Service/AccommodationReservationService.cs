@@ -1,6 +1,7 @@
 ﻿using BookingApp.Doamin.Repository;
 using BookingApp.IRepository;
 using BookingApp.Model;
+using BookingApp.WPF.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,7 +27,7 @@ namespace BookingApp.Service
 
             foreach (AccommodationReservation accommodationReservation in ownerReservations)
             {
-                if(_guestRatingRepository.GetByReservationId(accommodationReservation.id) != null)
+                if (_guestRatingRepository.GetByReservationId(accommodationReservation.id) != null)
                 {
                     continue;
                 }
@@ -40,11 +41,13 @@ namespace BookingApp.Service
             return reservationsForRating;
 
         }
-        public List<AccommodationReservation> GetAllReservations() { 
-            List<AccommodationReservation> ownerReservations=_accommodationReservationRepository.GetAll();
+        public List<AccommodationReservation> GetAllReservations()
+        {
+            List<AccommodationReservation> ownerReservations = _accommodationReservationRepository.GetAll();
             return ownerReservations;
         }
-        public List<AccommodationReservation> GetAllReservationsForOwner(int ownerId) {
+        public List<AccommodationReservation> GetAllReservationsForOwner(int ownerId)
+        {
             List<AccommodationReservation> ownerReservations = _accommodationReservationRepository.GetByOwner(ownerId);
             return ownerReservations;
         }
@@ -123,6 +126,37 @@ namespace BookingApp.Service
                     (end > reservation.checkIn && end <= reservation.checkOut) ||
                     (start <= reservation.checkIn && end >= reservation.checkOut));
         }
+        public bool DatesIntertwin(DateTime firstStart, DateTime firstEnd, DateTime secondStart, DateTime secondEnd)
+        {
+            if (secondStart > firstEnd || secondEnd < firstStart)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public List<DateRange> GetFreeDateRanges(DateTime startDate, DateTime endDate, int accommodationId, int duartionInDays)
+        {
+            List<AccommodationReservation> reservations = _accommodationReservationRepository.GetByAccommodation(accommodationId);
+            List<DateRange> dateRanges = new List<DateRange>();
+
+            DateTime iter = startDate;
+            while(iter.AddDays(duartionInDays) < endDate)
+            {
+                DateTime endDateIter = startDate.AddDays(duartionInDays);
+                if(!reservations.Any(r => DatesIntertwin(r.checkIn, r.checkOut, iter, endDateIter)))
+                {
+                    dateRanges.Add(new DateRange() { Start = iter, End = endDateIter});
+                }
+
+                iter = iter.AddDays(1);
+            }
+
+            
+            return dateRanges;
+        }
+
+
     }
 
-} 
+}
