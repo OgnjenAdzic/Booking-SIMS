@@ -129,7 +129,15 @@ namespace BookingApp.Doamin.Repository
             BindOwner();
             return _accommodationReservations.FindAll(ar => ar.user.Id == guestId);
         }
-
+        public List<AccommodationReservation> GetByAccommodation(int accId)
+        {
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
+            BindUser();
+            BindAccommodation();
+            BindLocation();
+            BindOwner();
+            return _accommodationReservations.FindAll(ar => ar.accommodation.id == accId);
+        }
 
 
         public List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId)

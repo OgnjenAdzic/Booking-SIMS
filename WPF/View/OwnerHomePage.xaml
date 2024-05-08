@@ -5,16 +5,248 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View"
         mc:Ignorable="d"
-        Title="Owner HomePage" Height="450" Width="800">
-    <Grid>
-        <StackPanel Orientation="Vertical">
-            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding CreateAccommodationCommand}">Create Accommodation</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding ReservationsForRatingCommand}">Reservations for rating</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding ReservationsForReschedulingCommand}">Reservations for rescheduling</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding AllReservationsCommand}">All reservations</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding RatedReservationsCommand}">Rated reservations</Button>
-            <Button Height="50" Width="200" Margin="0,20,0,0" Command="{Binding MyProfileCommand}">My profile</Button>
+        Height="750" Width="420">
+    <Window.Resources>
+        <Style x:Key="ExtendMenuStyle" TargetType="Menu">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Menu}">
+                        <ControlTemplate.Resources>
+                            <Storyboard x:Key="OpenMenuAnimation">
+                                <DoubleAnimation Storyboard.TargetProperty="Width" To="250" Duration="0:0:0.3" />
+                            </Storyboard>
+                            <Storyboard x:Key="CloseMenuAnimation">
+                                <DoubleAnimation Storyboard.TargetProperty="Width" To="0" Duration="0:0:0.3" />
+                            </Storyboard>
+                        </ControlTemplate.Resources>
+                        <Border x:Name="MenuBorder" BorderThickness="5" Width="0">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="BorderBrush" Value="#FF888888"/>
+                                    <Setter Property="Background" Value="#FF888888"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Path=IsMenuOpened}" Value="True">
+                                            <DataTrigger.EnterActions>
+                                                <BeginStoryboard Storyboard="{StaticResource OpenMenuAnimation}" />
+                                            </DataTrigger.EnterActions>
+                                            <DataTrigger.ExitActions>
+                                                <BeginStoryboard Storyboard="{StaticResource CloseMenuAnimation}" />
+                                            </DataTrigger.ExitActions>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <StackPanel
+                        ClipToBounds="True"
+                        IsItemsHost="True"
+                        Orientation="Vertical" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-        </StackPanel>
-    </Grid>
+        <Style x:Key="BaseMenuItem" TargetType="MenuItem">
+            <Setter Property="FontSize" Value="25" />
+            <Setter Property="Width" Value="250" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Grid x:Name="MenuItemGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="MenuItemBorder" Grid.ColumnSpan="2">
+                                <Border.BorderBrush>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <LinearGradientBrush.GradientStops>
+                                            <GradientStopCollection>
+                                                <GradientStop Offset="0.0" Color="#FF888888" />
+                                                <GradientStop Offset="1.0" Color="#FF888888" />
+                                            </GradientStopCollection>
+                                        </LinearGradientBrush.GradientStops>
+                                    </LinearGradientBrush>
+
+                                </Border.BorderBrush>
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                        <GradientStop Offset="0" Color="#FF888888" />
+                                        <GradientStop Offset="1" Color="#FF888888" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+
+                                <!--<StackPanel
+                                    ClipToBounds="True"
+                                    IsItemsHost="True"
+                                    Orientation="Horizontal" />-->
+                            </Border>
+                            <ContentPresenter
+                                x:Name="IconPresenter"
+                                Grid.Column="0"
+                                ContentSource="Icon" />
+                            <ContentPresenter
+                                Grid.Column="1"
+                                Margin="7,1,7,1"
+                                ContentSource="Header" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="MenuItemBorder" Property="Background" Value="CadetBlue" />
+                                <Setter Property="Cursor" Value="Hand" />
+                            </Trigger>
+
+                           
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <Menu Visibility="{Binding MenuVisibility}" DockPanel.Dock="Left"  Style="{StaticResource ExtendMenuStyle}">
+
+            <MenuItem
+                        Name="OpenMenuItem"
+                        Command="{Binding OpenMenuCommand}"
+                        Style="{StaticResource BaseMenuItem}">
+                <MenuItem.Icon>
+                    <Image Source="/Resources/Images/close.png" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                        Command="{Binding CreateAccommodationCommand}"
+                        Header="Create Accommodation" FontSize="16"
+                        Style="{StaticResource BaseMenuItem}">
+                <MenuItem.Icon>
+                    <Image Source="/Resources/Images/add.png" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                        Command="{Binding MyAccommodationsCommand}"
+                        Header="My accommodations" FontSize="16"
+                        Style="{StaticResource BaseMenuItem}">
+                <MenuItem.Icon>
+                    <Image Source="/Resources/Images/Accommodation.png" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                        Command="{Binding AllReservationsCommand}"
+                        Header="All reservations" FontSize="16"
+                        Style="{StaticResource BaseMenuItem}">
+                <MenuItem.Icon>
+                    <Image Source="/Resources/Images/Reservations.png" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem 
+                        Command="{Binding ReservationsForRatingCommand}"
+                        Header="Reservations for rating" FontSize="16"
+                        Style="{StaticResource BaseMenuItem}">
+                <MenuItem.Icon>
+                    <Image Source="/Resources/Images/rateReservations.png" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem  
+                        Command="{Binding  }"
+                        Header="Reservations for rescheduling" FontSize="16"
+                        Style="{StaticResource BaseMenuItem}">
+                <MenuItem.Icon>
+                    <Image Source="/Resources/Images/Reservations.png" />
+                </MenuItem.Icon>
+            </MenuItem>
+            
+            <MenuItem
+                        Command="{Binding RatedReservationsCommand}"
+                        Header="Rated reservations" FontSize="16"
+                        Style="{StaticResource BaseMenuItem}">
+                <MenuItem.Icon>
+                    <Image Source="/Resources/Images/rate.png" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                        Command="{Binding RenovateCommand}"
+                        Header="Renovations" FontSize="16"
+                        Style="{StaticResource BaseMenuItem}">
+                <MenuItem.Icon>
+                    <Image Source="/Resources/Images/ren.png" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                        Command="{Binding MyProfileCommand}"
+                        Header="My profile" FontSize="16"
+                        Style="{StaticResource BaseMenuItem}">
+                <MenuItem.Icon>
+                    <Image Source="/Resources/Images/MyProfile.png" />
+                </MenuItem.Icon>
+            </MenuItem>
+            
+        </Menu>
+
+        <Grid DockPanel.Dock="Right">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="610" />
+                <RowDefinition Height="60" />
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Background="LightGray" Orientation="Horizontal" Height="50" VerticalAlignment="Top">
+
+                <Button x:Name="menuButton" Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="5" Width="50" Height="30" BorderBrush="LightGray" Command="{Binding OpenMenuCommand}">
+                    <Button.Content>
+                        <Image Source="/Resources/Images/Menu.png"/>
+                    </Button.Content>
+                </Button>
+
+
+                <TextBlock Margin="20,0,0,0" Text="BOOKING" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" />
+
+                <Button Margin="180,10,0,0" Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top"  Width="30" Height="30" BorderBrush="LightGray" Command="{Binding MyProfileCommand}">
+                    <Button.Content>
+                        <Image Source="/Resources/Images/MyProfile.png"/>
+                    </Button.Content>
+                </Button>
+
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Height="60" VerticalAlignment="Bottom">
+                <StackPanel.Background>
+                    <SolidColorBrush Color="Gray"/>
+                </StackPanel.Background>
+                <StackPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="Gray"/>
+                        <Setter Property="BorderBrush" Value="Gray"/>
+                        <Setter Property="Foreground" Value="Black"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="DarkGray"/>
+                                <Setter Property="BorderBrush" Value="DarkGray"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Resources>
+                <UniformGrid Rows="1">
+                    <Button Width="135" Margin="5" Command="{Binding MyAccommodationsCommand}">
+                        <Button.Content>
+                            <Image Source="/Resources/Images/Accommodation.png" Width="50" Height="40"/>
+                        </Button.Content>
+                    </Button>
+                    <Button Width="135" Margin="5" Command="{Binding AllReservationsCommand}">
+                        <Button.Content>
+                            <Image Source="/Resources/Images/Reservations.png" Width="50" Height="50"/>
+                        </Button.Content>
+                    </Button>
+                    <Button Width="135" Margin="5">
+                        <Button.Content>
+                            <Image Source="/Resources/Images/Forums.png" Width="50" Height="50"/>
+                        </Button.Content>
+                    </Button>
+                </UniformGrid>
+
+            </StackPanel>
+
+            <Frame x:Name="frame" Grid.Row="1" Source="MyAccommodationsView.xaml" />
+
+        </Grid>
+
+    </DockPanel>
 </Window>

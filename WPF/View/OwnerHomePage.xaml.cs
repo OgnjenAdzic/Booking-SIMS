@@ -23,7 +23,7 @@ namespace BookingApp.WPF.View
         public OwnerHomePage()
         {
             InitializeComponent();
-            this.DataContext = new OwnerHomePageViewModel();
+            this.DataContext = new OwnerHomePageViewModel(this.frame.NavigationService);
         }
 
         

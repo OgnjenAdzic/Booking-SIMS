@@ -1,6 +1,7 @@
 ﻿using BookingApp.Doamin.Repository;
 using BookingApp.IRepository;
 using BookingApp.Model;
+using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +23,10 @@ namespace BookingApp.Service
             _locationRepository = locationRepository;
         }
 
-        
+        public List<Accommodation> GetAllByOwnerId(int ownerId)
+        {
+            return _accommodationRepository.GetAllByOwnerId(ownerId);
+        }
 
         public Accommodation Create(Accommodation accommodation)
         {

@@ -1,10 +1,7 @@
-﻿using BookingApp.Model.Enums;
-using BookingApp.Model;
-using BookingApp.Service;
+﻿using BookingApp.Model;
+using BookingApp.WPF.ViewModel;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,23 +12,20 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
-using BookingApp.WPF.ViewModel;
 
 namespace BookingApp.WPF.View
 {
     /// <summary>
-    /// Interaction logic for OwnerReservationsOverview.xaml
+    /// Interaction logic for AccommodationInfoView.xaml
     /// </summary>
-    public partial class OwnerReservationsOverview : Window
+    public partial class AccommodationInfoView : Page
     {
-        public OwnerReservationsOverview()
+        public AccommodationInfoView(NavigationService navigationService, Accommodation accommodation)
         {
             InitializeComponent();
-            this.DataContext = new OwnerReservationsOverviewViewModel();
+            DataContext = new AccommodationInfoViewModel(navigationService, accommodation);
         }
-
-
-       
     }
 }

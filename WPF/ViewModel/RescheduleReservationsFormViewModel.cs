@@ -11,6 +11,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Navigation;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -33,8 +34,8 @@ namespace BookingApp.WPF.ViewModel
         public RescheduleReservations SelectedRescheduleReservation { get; set; }
         public RelayCommand DeclineClickCommand { get; set; }
         public RelayCommand RescheduleClickCommand { get; set; }
-
-        public RescheduleReservationsFormViewModel()
+        public NavigationService NavService { get; set; }
+        public RescheduleReservationsFormViewModel(NavigationService navService)
         {
             _rescheduleReservationsRepository = Injector.CreateInstance<IRescheduleReservationsRepository>();
             _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
@@ -45,6 +46,7 @@ namespace BookingApp.WPF.ViewModel
             RescheduleReservations = new ObservableCollection<RescheduleReservations>(_rescheduleReservationsService.GetByOwnerAndStatusPending(loggedId));
             DeclineClickCommand = new RelayCommand(Decline_Click);
             RescheduleClickCommand = new RelayCommand(Reschedule_Click);
+            NavService = navService;
         }
 
         public string GuestName
