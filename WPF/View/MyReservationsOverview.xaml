@@ -8,7 +8,7 @@
         xmlns:model1="clr-namespace:BookingApp.Model"
         mc:Ignorable="d"
 
-        Title="MyReservationsOverview" Height="450" Width="800">
+        Title="MyReservationsOverview" Height="720" Width="1080">
 
     <Window.DataContext>
         <viewModels:MyReservationsOverviewViewModel/>
@@ -189,7 +189,7 @@
 
         <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
             <Button Content="Cancel Reservation" Command="{Binding CancelReservationCommand}" Width="120" Margin="0,20,0,0"/>
-            <Button Content="Change of Reservation" Command="{Binding RescheduleReservationCommand}" Width="120" Margin="450,20,0,0"/>
+            <Button Content="Change of Reservation" Command="{Binding RescheduleReservationCommand}" Width="130" Margin="450,20,0,0"/>
         </StackPanel>
 
     </Grid>

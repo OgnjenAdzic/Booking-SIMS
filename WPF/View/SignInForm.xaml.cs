@@ -79,6 +79,8 @@ namespace BookingApp.WPF.View
                         //accommodationOverview.Show();
                         Window1 w = new Window1();
                         w.Show();
+                        //ReviewsOverview r = new ReviewsOverview();
+                        //r.Show();
                         Close();
                         List<RescheduleReservations> rescheduleReservations = _rescheduleReservationsRepository.GetRescheduledAnswers(LoggedUser.Id);
                         Close();

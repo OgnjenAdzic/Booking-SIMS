@@ -39,6 +39,8 @@ namespace BookingApp.WPF.View
         private GuestRatingService _guestRatingService;
 
         private IGuestRatingRepository _guestRatingRepository;
+        private IOwnerAccommodationRatingRepository _ownerAccommodationRatingRepository;
+
 
         public RatingGuestForm(AccommodationReservation accommodationReservation)
         {
@@ -47,9 +49,11 @@ namespace BookingApp.WPF.View
             _selectedReservation = accommodationReservation;
 
             _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
-            _guestRatingService = new GuestRatingService(_guestRatingRepository);
+            _ownerAccommodationRatingRepository = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
+            _guestRatingService = new GuestRatingService(_guestRatingRepository, _ownerAccommodationRatingRepository);
 
             Numbers = new ObservableCollection<int> { 1, 2, 3, 4, 5 };
+      
         }
 
         public int Cleanliness

@@ -15,5 +15,6 @@ namespace BookingApp.IRepository
         int NextId();
         GuestRating GetById(int id);
         GuestRating GetByReservationId(int reservationId);
+        List<GuestRating> GetAllById(int guestId);
     }
 }
