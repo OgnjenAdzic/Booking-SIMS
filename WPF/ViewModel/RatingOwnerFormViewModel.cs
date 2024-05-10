@@ -20,6 +20,8 @@ namespace BookingApp.WPF.ViewModel
         private int _cleanliness;
         private int _hospitality;
         private string _comment;
+        private string _recommendationForRenovation;
+        private int _level;
         private ObservableCollection<string> _pictures;
         private AccommodationReservation _selectedReservation;
         private IOwnerAccommodationRatingRepository _ownerRatingRepository;
@@ -75,6 +77,18 @@ namespace BookingApp.WPF.ViewModel
             set => SetProperty(ref _comment, value);
         }
 
+        public string RecommendationForRenovation
+        {
+            get => _recommendationForRenovation;
+            set => SetProperty(ref _recommendationForRenovation, value);
+        }
+
+        public int Level
+        {
+            get => _level;
+            set => SetProperty(ref _level, value);
+        }
+
         public ICommand ConfirmCommand { get; }
         public ICommand CancelCommand { get; }
         public ICommand PictureAddCommand { get; }
@@ -88,6 +102,8 @@ namespace BookingApp.WPF.ViewModel
                 cleanliness = _cleanliness,
                 hospitality = _hospitality,
                 comment = _comment,
+                recommendationForRenovation = _recommendationForRenovation,
+                level = _level,
                 pictures = _pictures.ToList(),
                 accommodation = new Accommodation { id = _selectedReservation.accommodation.id },
                 owner = new User { Id = _selectedReservation.accommodation.owner.Id }

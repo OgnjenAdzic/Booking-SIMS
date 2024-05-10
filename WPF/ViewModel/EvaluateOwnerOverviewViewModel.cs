@@ -71,8 +71,9 @@ namespace BookingApp.WPF.ViewModel
         public ICommand SeeReservationsCommand { get; set; }
         public ICommand RescheduleReservationsCommand { get; set; }
         public ICommand HomeCommand { get; set; }
+        public ICommand ReviewsCommand { get; set; }
 
-       
+
 
         public EvaluateOwnerOverviewViewModel()
         {
@@ -89,6 +90,7 @@ namespace BookingApp.WPF.ViewModel
             SeeReservationsCommand = new RelayCommand(param => SeeReservations());
             RescheduleReservationsCommand = new RelayCommand(param => RescheduleReservations());
             HomeCommand = new RelayCommand(param => Home());
+            ReviewsCommand = new RelayCommand(param => Reviews());
 
             LoadReservations();
             LoadUser();
@@ -174,6 +176,12 @@ namespace BookingApp.WPF.ViewModel
         {
             RescheduledOverview rescheduled = new RescheduledOverview();
             rescheduled.Show();
+            Application.Current.Windows.OfType<EvaluateOwnerOverview>().FirstOrDefault()?.Close();
+        }
+        private void Reviews()
+        {
+            ReviewsOverview reviewsOverview = new ReviewsOverview();
+            reviewsOverview.Show();
             Application.Current.Windows.OfType<EvaluateOwnerOverview>().FirstOrDefault()?.Close();
         }
 

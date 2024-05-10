@@ -36,6 +36,7 @@ namespace BookingApp.WPF.ViewModel
         public ICommand RescheduleReservationsCommand { get; set; }
         public ICommand HomeCommand { get; set; }
         public ICommand RescheduleReservationCommand { get; }
+        public ICommand ReviewsCommand { get; set; }
         public MyReservationsOverviewViewModel()
         {
             _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
@@ -55,6 +56,7 @@ namespace BookingApp.WPF.ViewModel
             SeeReservationsCommand = new RelayCommand(param => SeeReservations());
             RescheduleReservationsCommand = new RelayCommand(param => RescheduleReservations());
             HomeCommand = new RelayCommand(param => Home());
+            ReviewsCommand = new RelayCommand(param => Reviews());
         }
 
         
@@ -127,6 +129,12 @@ namespace BookingApp.WPF.ViewModel
         {
             MyReservationsOverview myReservations = new MyReservationsOverview();
             myReservations.Show();
+            Application.Current.Windows.OfType<MyReservationsOverview>().FirstOrDefault()?.Close();
+        }
+        private void Reviews()
+        {
+            ReviewsOverview reviewsOverview = new ReviewsOverview();
+            reviewsOverview.Show();
             Application.Current.Windows.OfType<MyReservationsOverview>().FirstOrDefault()?.Close();
         }
 

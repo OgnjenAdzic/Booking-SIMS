@@ -14,6 +14,8 @@ namespace BookingApp.Model
         public int hospitality { get; set; }
         public string comment {get; set; }
         public List<string> pictures { get; set; }
+        public string recommendationForRenovation { get; set; }
+        public int level { get; set; }
 
         public User owner {get; set; }
         public Accommodation accommodation {get; set; }
@@ -34,10 +36,12 @@ namespace BookingApp.Model
             cleanliness = Convert.ToInt32(values[1]);
             hospitality = Convert.ToInt32(values[2]);
             comment = values[3];
-            pictures = values[4].Split(',').ToList();
-            owner = new User() { Id = Convert.ToInt32(values[5]) };
-            accommodation = new Accommodation() { id = Convert.ToInt32(values[6]) };
-            reservations = new AccommodationReservation() { id = Convert.ToInt32(values[7]) };
+            recommendationForRenovation = values[4];
+            level = Convert.ToInt32(values[5]);
+            pictures = values[6].Split(',').ToList();
+            owner = new User() { Id = Convert.ToInt32(values[7]) };
+            accommodation = new Accommodation() { id = Convert.ToInt32(values[8]) };
+            reservations = new AccommodationReservation() { id = Convert.ToInt32(values[9]) };
             
         }
 
@@ -45,7 +49,7 @@ namespace BookingApp.Model
         {
             string[] csvValues =
             {
-                id.ToString(), cleanliness.ToString(), hospitality.ToString(), comment, string.Join(',', pictures),
+                id.ToString(), cleanliness.ToString(), hospitality.ToString(), comment, recommendationForRenovation, level.ToString(), string.Join(',', pictures),
                 owner.Id.ToString(), accommodation.id.ToString(), reservations.id.ToString()
             };
             return csvValues;

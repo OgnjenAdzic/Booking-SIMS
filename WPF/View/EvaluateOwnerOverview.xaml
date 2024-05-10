@@ -144,7 +144,7 @@
 
             <Button Content="Home page" Command="{Binding HomeCommand}" Style="{StaticResource LeftButtonStyle}"/>
             <Button Content="My reservations" Command="{Binding SeeReservationsCommand}" Style="{StaticResource LeftButtonStyle}"/>
-            <Button Content="Reviews" Style="{StaticResource LeftButtonStyle}"/>
+            <Button Content="Reviews" Command="{Binding ReviewsCommand}" Style="{StaticResource LeftButtonStyle}"/>
             <Button Content="Review reservations"  Command="{Binding EvaluateCommand}" Style="{StaticResource LeftButtonStyle}"/>
             <Button Content="Anywhere/Anytime" Style="{StaticResource LeftButtonStyle}"/>
             <Button Content="Forum" Style="{StaticResource LeftButtonStyle}"/>

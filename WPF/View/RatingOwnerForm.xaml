@@ -78,13 +78,14 @@
         <StackPanel Grid.Column="2" Grid.Row="2">
             <StackPanel Orientation="Vertical">
                 <Label Margin="5" >Additional comment</Label>
-                <TextBox Width="260" Height="100" Margin="-105,0,0,0" Text="{Binding Comment}"></TextBox>
+                <TextBox Width="260" Height="100" Margin="-105,0,0,0" Text="{Binding Comment}"/>
                 
                 <StackPanel Orientation="Horizontal">
                     <Label Margin="5">Recommended for renovation</Label>
-                    <ComboBox Margin="140,0,0,0" ItemsSource="{Binding Numbers}" SelectedItem="{Binding Hospitality}" />
+                    <ComboBox Margin="140,0,0,0" ItemsSource="{Binding Numbers}" SelectedItem="{Binding Level}" />
                 </StackPanel>
-                <TextBox Width="260" Height="100" Margin="-105,0,0,0"/>
+
+                <TextBox Width="260" Height="100" Margin="-105,0,0,0" Text="{Binding RecommendationForRenovation}"/>
             </StackPanel>
         </StackPanel>
         <Button Grid.Row="3" Grid.ColumnSpan="4" Width="100" Command="{Binding ConfirmCommand}">Confirm</Button>
