@@ -27,6 +27,7 @@ namespace BookingApp.WPF.ViewModel
         private readonly IAccommodationReservationRepository _reservationRepository;
         private readonly IRescheduleReservationsRepository _rescheduleReservationsRepository;
         private IGuestRatingRepository _guestRatingRepository;
+        private IUserRepository _userRepository;
 
         private readonly AccommodationReservationService _service;
 
@@ -94,10 +95,11 @@ namespace BookingApp.WPF.ViewModel
             _reservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
             _rescheduleReservationsRepository = Injector.CreateInstance<IRescheduleReservationsRepository>();
             _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
 
             _availablePeriods = new ObservableCollection<AvailablePeriodViewModel>();
 
-            _service = new AccommodationReservationService(_reservationRepository, _guestRatingRepository);
+            _service = new AccommodationReservationService(_reservationRepository, _guestRatingRepository, _userRepository);
 
             StartDate = DateTime.Today;
             EndDate = DateTime.Today;

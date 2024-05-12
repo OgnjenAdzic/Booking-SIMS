@@ -14,10 +14,12 @@ namespace BookingApp.Service
     {
         private IAccommodationReservationRepository _accommodationReservationRepository;
         private IGuestRatingRepository _guestRatingRepository;
-        public AccommodationReservationService(IAccommodationReservationRepository accommodationReservationRepository, IGuestRatingRepository guestRatingRepository )
+        private IUserRepository _userRepository;
+        public AccommodationReservationService(IAccommodationReservationRepository accommodationReservationRepository, IGuestRatingRepository guestRatingRepository, IUserRepository userRepository )
         {
             _accommodationReservationRepository = accommodationReservationRepository;
             _guestRatingRepository = guestRatingRepository;
+            _userRepository = userRepository;
         }
 
         public List<AccommodationReservation> GetAllOwnerReservationsForRating(int ownerId)
@@ -156,7 +158,57 @@ namespace BookingApp.Service
             return dateRanges;
         }
 
+        public void SuperGuest(int guestId)
+        {
+            User guest = _userRepository.GetById(guestId);
+            if (!guest.superGuest)
+            {
+                List<AccommodationReservation> reservations = _accommodationReservationRepository.GetByGuest(guestId);
+                List<AccommodationReservation> lastYearReservations = new List<AccommodationReservation>();
 
+                DateTime currentDate = DateTime.Now;
+                DateTime lastYeareDate = currentDate.AddYears(-1);
+
+
+
+
+                lastYearReservations = reservations.Where(r => r.checkIn >= lastYeareDate).ToList();
+
+                if (lastYearReservations.Count >= 10)
+                {
+                    guest.superGuest = true;
+                    guest.points = 5;
+                    _userRepository.Update(guest);
+                }
+                else
+                {
+                    guest.superGuest = false;
+                    guest.points = 0;
+                    _userRepository.Update(guest);
+                }
+            }
+
+        }
+
+        public User GetById(int userId)
+        {
+            return _userRepository.GetById(userId);
+        }
+
+        public List<AccommodationReservation> GetReservationsForAccommodation(int id)
+        {
+           return _accommodationReservationRepository.GetReservationsForAccommodation(id);
+        }
+
+        public void Save(AccommodationReservation newReservation)
+        {
+           _accommodationReservationRepository.Save(newReservation);
+        }
+
+        public void Update(User guest)
+        {
+            _userRepository.Update(guest);
+        }
     }
 
 }

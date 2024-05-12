@@ -22,6 +22,7 @@ namespace BookingApp.WPF.View
 
         private IAccommodationReservationRepository accommodationReservationRepository;
         private IGuestRatingRepository guestRatingRepository;
+        private IUserRepository _userRepository;
 
 
         public static User LoggedUser { get; set; } 
@@ -55,8 +56,9 @@ namespace BookingApp.WPF.View
 
             accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
             guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
 
-            _accommodationReservationService = new AccommodationReservationService(accommodationReservationRepository, guestRatingRepository);
+            _accommodationReservationService = new AccommodationReservationService(accommodationReservationRepository, guestRatingRepository, _userRepository);
 
             _rescheduleReservationsRepository = new RescheduleReservationsRepository();
         }
@@ -72,16 +74,12 @@ namespace BookingApp.WPF.View
 
                     LoggedUser = user;
                    
-                    if(user.Type == UserType.GUEST)
+                    if(user.Type == UserType.GUEST || user.Type == UserType.SUPER_GUEST)
                     {
-
-                        //AccommodationOverview accommodationOverview = new AccommodationOverview();
-                        //accommodationOverview.Show();
                         Window1 w = new Window1();
                         w.Show();
-                        //ReviewsOverview r = new ReviewsOverview();
-                        //r.Show();
                         Close();
+
                         List<RescheduleReservations> rescheduleReservations = _rescheduleReservationsRepository.GetRescheduledAnswers(LoggedUser.Id);
                         Close();
                         if (rescheduleReservations.Count > 0)
@@ -109,8 +107,6 @@ namespace BookingApp.WPF.View
                     {
 
                     }
-                    
-
                     
                 } 
                 else

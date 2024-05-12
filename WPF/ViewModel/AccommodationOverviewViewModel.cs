@@ -18,11 +18,31 @@ namespace BookingApp.WPF.ViewModel
         
         private IAccommodationRepository _accommodationRepository;
         private ILocationRepository _locationRepository;
+        private IAccommodationReservationRepository _accommodationReservationRepository;
+        private IGuestRatingRepository _guestRatingRepository;
+        private IUserRepository _userRepository ;
+
         private ObservableCollection<Accommodation> _accommodations;
         private Accommodation _selectedAccommodation;
-        private AccommodationService _serivce;
+        private AccommodationService _accommodationService;
+        private AccommodationReservationService _accommodationReservationService;
+
         private string logedIn;
         private string status;
+        private int points;
+        private int userId;
+        private bool _superGuest;
+
+        private ReservationOverviewViewModel _reservationOverviewViewModel;
+        public bool SuperGuest
+        {
+            get { return _superGuest; }
+            set
+            {
+                _superGuest = value;
+                OnPropertyChanged();
+            }
+        }
 
         public ObservableCollection<Accommodation> Accommodations
         {
@@ -34,7 +54,15 @@ namespace BookingApp.WPF.ViewModel
             }
         }
 
-        
+        public int Points
+        {
+            get { return points; }
+            set
+            {
+                points = value;
+                OnPropertyChanged();
+            }
+        }
         public string Status
         {
             get { return status; }
@@ -90,10 +118,18 @@ namespace BookingApp.WPF.ViewModel
 
             _accommodationRepository = Injector.CreateInstance<IAccommodationRepository>();
             _locationRepository = Injector.CreateInstance<ILocationRepository>();
-            _serivce = new AccommodationService(_accommodationRepository, _locationRepository);
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
 
-            LoadUser();
+            _accommodationService = new AccommodationService(_accommodationRepository, _locationRepository);
+            _accommodationReservationService =
+                new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository, _userRepository);
+
+            GetUserId();
             LoadAccommodations();
+
+            _accommodationReservationService.SuperGuest(userId);
 
             SearchCommand = new RelayCommand(param => Search(SearchText));
             MakeReservationCommand = new RelayCommand(param => MakeReservation());
@@ -104,30 +140,44 @@ namespace BookingApp.WPF.ViewModel
             RescheduleReservationsCommand = new RelayCommand(param => RescheduleReservations());
             HomeCommand = new RelayCommand(param => Home());
             ReviewsCommand = new RelayCommand(param => Reviews());
+
+            LoadUser();
+
+            _reservationOverviewViewModel = new ReservationOverviewViewModel();
+            _reservationOverviewViewModel.ReservationClosed += ReservationOverviewViewModel_ReservationClosed;
         }
 
-        
 
+        private void ReservationOverviewViewModel_ReservationClosed(object sender, EventArgs e)
+        {
+            LoadUser();
+        }
         private void LoadAccommodations()
         {
-            Accommodations = new ObservableCollection<Accommodation>(_serivce.GetAll());
+            Accommodations = new ObservableCollection<Accommodation>(_accommodationService.GetAll());
+        }
+
+        private void GetUserId()
+        {
+            userId = SignInForm.LoggedUser.Id;
         }
 
         private void LoadUser()
         {
             LogedUser = SignInForm.LoggedUser.Username;
-            if (SignInForm.LoggedUser.Type == UserType.OWNER)
+            User guest = new User();
+            guest = _accommodationReservationService.GetById(userId);
+            Points = guest.points;
+            SuperGuest = guest.superGuest;
+            if (SuperGuest)
             {
-                Status = "Owner";
-            }
-            else if (SignInForm.LoggedUser.Type == UserType.GUEST)
-            {
-                Status = "Guest";
+                Status = "Super guest";
             }
             else
             {
-                Status = "Tourist";
+                Status = "Guest";
             }
+           
         }
 
 
@@ -148,7 +198,7 @@ namespace BookingApp.WPF.ViewModel
                 int minDays = parameters.Length > 4 ? int.TryParse(parameters[4].Trim(), out int minResult) ? minResult : 0 : 0;
 
                 Accommodations = new ObservableCollection<Accommodation>(
-                    _serivce.SearchAccommodation(name, location, type, numGuests, minDays));
+                    _accommodationService.SearchAccommodation(name, location, type, numGuests, minDays));
             }
         }
 
@@ -160,7 +210,7 @@ namespace BookingApp.WPF.ViewModel
             }
             else
             {
-                ReservationOverview reservationOverview = new ReservationOverview(SelectedAccommodation);
+                ReservationOverview reservationOverview = new ReservationOverview(SelectedAccommodation, userId);
                 reservationOverview.Show();
             }
         }

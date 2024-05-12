@@ -21,13 +21,15 @@ namespace BookingApp.WPF.ViewModel
 
         private IAccommodationReservationRepository _accommodationReservationRepository;
         private IGuestRatingRepository _guestRatingRepository;
+        private IUserRepository _userRepository;
 
         public ReservationsForRatingOverviewViewModel()
         {
             _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
             _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
 
-            _accommodationReservationService = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository);
+            _accommodationReservationService = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository, _userRepository);
             int loggedId = SignInForm.LoggedUser.Id;
             reservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationService.GetAllOwnerReservationsForRating(loggedId));
             RateClickCommand = new RelayCommand(Rate_Click);
