@@ -161,34 +161,34 @@ namespace BookingApp.Service
         public void SuperGuest(int guestId)
         {
             User guest = _userRepository.GetById(guestId);
+
+            List<AccommodationReservation> reservations = _accommodationReservationRepository.GetByGuest(guestId);
+            List<AccommodationReservation> lastYearReservations = new List<AccommodationReservation>();
+
+            DateTime currentDate = DateTime.Now;
+            DateTime lastYeareDate = currentDate.AddYears(-1);
+            DateTime endOfSuperGuestTitle = guest.startOfSuperGuestTitle.AddYears(1);
+
             if (!guest.superGuest)
             {
-                List<AccommodationReservation> reservations = _accommodationReservationRepository.GetByGuest(guestId);
-                List<AccommodationReservation> lastYearReservations = new List<AccommodationReservation>();
-
-                DateTime currentDate = DateTime.Now;
-                DateTime lastYeareDate = currentDate.AddYears(-1);
-
-
-
-
                 lastYearReservations = reservations.Where(r => r.checkIn >= lastYeareDate).ToList();
 
-                if (lastYearReservations.Count >= 10)
+                guest.UpdateGuestSuperStatus(lastYearReservations, guest);
+                _userRepository.Update(guest);
+            }
+            else
+            {
+                if (endOfSuperGuestTitle <= DateTime.Now)
                 {
-                    guest.superGuest = true;
-                    guest.points = 5;
-                    _userRepository.Update(guest);
-                }
-                else
-                {
-                    guest.superGuest = false;
-                    guest.points = 0;
+                    lastYearReservations = reservations.Where(r => r.checkIn <= endOfSuperGuestTitle).ToList();
+
+                    guest.UpdateGuestSuperStatus(lastYearReservations, guest);
                     _userRepository.Update(guest);
                 }
             }
 
         }
+
 
         public User GetById(int userId)
         {

@@ -9,9 +9,7 @@
             xmlns:model1="clr-namespace:BookingApp.Model"
             mc:Ignorable="d"
             Title="Window1" Height="720" Width="1080">
-    <Window.DataContext>
-        <viewModel:AccommodationOverviewViewModel/>
-    </Window.DataContext>
+    
     <Window.Resources>
         <!-- Stil za Menu -->
         <Style TargetType="Menu">
