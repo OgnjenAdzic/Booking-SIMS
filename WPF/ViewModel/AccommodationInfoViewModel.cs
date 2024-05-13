@@ -23,6 +23,7 @@ namespace BookingApp.WPF.ViewModel
         private AccommodationService _accommodationService;
         public RelayCommand RenovateClickCommand { get; set; }
         public RelayCommand ViewRenovationsClickCommand { get; set; }
+        public RelayCommand StatisticsCommand { get; set; }
         public NavigationService NavService { get; set; }
         public Accommodation SelectedAccommodation { get; set; }
         public RelayCommand Button_Command { get; set; }
@@ -42,6 +43,7 @@ namespace BookingApp.WPF.ViewModel
             NavService = navigation;
             ViewRenovationsClickCommand = new RelayCommand(ViewRenovations_Click);
             Button_Command = new RelayCommand(Button_Click);
+            StatisticsCommand = new RelayCommand(Statistics_Click);
         }
 
         private void Button_Click(object obj)
@@ -76,6 +78,17 @@ namespace BookingApp.WPF.ViewModel
             }
             OwnerRenovationsView ownerRenovationsView = new OwnerRenovationsView(SelectedAccommodation);
             this.NavService.Navigate(ownerRenovationsView);
+        }
+
+        private void Statistics_Click(object sender)
+        {
+            if (SelectedAccommodation == null)
+            {
+                MessageBox.Show("You have to select accommodation");
+                return;
+            }
+            AccommodationSatisticsView accommodationStatisticsView = new AccommodationSatisticsView(NavService, SelectedAccommodation);
+            this.NavService.Navigate(accommodationStatisticsView);
         }
     }
 }

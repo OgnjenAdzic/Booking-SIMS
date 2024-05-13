@@ -28,6 +28,8 @@ namespace BookingApp.Doamin.Repository
 
             _accommodationReservations = _serializer.FromCSV(reservationFilePath);
             _canceledAccommodationReservations = new List<AccommodationReservation>();
+            _canceledAccommodationReservations = _serializer.FromCSV(canceldReservationFilePath);
+
         }
         public List<AccommodationReservation> BindUser()
         {

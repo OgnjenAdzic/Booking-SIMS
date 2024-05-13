@@ -25,21 +25,15 @@ namespace BookingApp.WPF.View
     /// </summary>
     public partial class OwnerRenovationsView : Page
     {
-        public ObservableCollection<Renovation> Renovations { get; set; }
 
-        private RenovationService _renovationService;
-        public RelayCommand RenovateClickCommand { get; set; }
-        public Renovation SelectedRenovation { get; set; }
-        private Accommodation SelectedAccommodation { get; set; }
         public OwnerRenovationsView(Accommodation accommodation)
         {
             InitializeComponent();
 
-            this.DataContext = new OwnerRenovationsViewModel(this.NavigationService,accommodation);
-            
-   
+            this.DataContext = new OwnerRenovationsViewModel(this.NavigationService, accommodation);
+
+
         }
 
-        
     }
 }

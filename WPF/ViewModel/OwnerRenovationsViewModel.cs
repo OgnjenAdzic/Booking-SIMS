@@ -21,6 +21,7 @@ namespace BookingApp.WPF.ViewModel
 
         private RenovationService _renovationService;
         public RelayCommand RenovateClickCommand { get; set; }
+        public RelayCommand CancelRenovationCommand { get; set; }
         public Renovation SelectedRenovation { get; set; }
         private Accommodation SelectedAccommodation { get; set; }
         public NavigationService NavService { get; set; }
@@ -30,7 +31,7 @@ namespace BookingApp.WPF.ViewModel
             _renovationService = new RenovationService();
             RenovateClickCommand = new RelayCommand(CancelRenovation_Click);
 
-
+            CancelRenovationCommand = new RelayCommand(CancelRenovation_Click);
             Renovations = new ObservableCollection<Renovation>(_renovationService.GetAllByAccomodationId(SelectedAccommodation.id));
             NavService = navService;
         }
@@ -45,13 +46,17 @@ namespace BookingApp.WPF.ViewModel
         }
         private void CancelRenovation_Click(object obj)
         {
-            Renovation renovation = _renovationService.DeclineRenovations(SelectedRenovation.Id);
-            if(renovation == null)
+            if (obj is Renovation selectedRenovation)
             {
-                MessageBox.Show("It has been less than 5 days since the end date of the renovation.");
-                return;
+                Renovation renovation = _renovationService.DeclineRenovations(selectedRenovation.Id);
+                if (renovation == null)
+                {
+                    MessageBox.Show("It has been less than 5 days since the end date of the renovation.");
+                    return;
+                }
+                RefreshView();
             }
-            RefreshView();
+            
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

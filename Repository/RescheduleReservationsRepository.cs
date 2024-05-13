@@ -8,6 +8,7 @@ using System.Security.RightsManagement;
 using System.Text;
 using System.Threading.Tasks;
 using BookingApp.IRepository;
+using System.IO;
 
 namespace BookingApp.Doamin.Repository
 {
@@ -153,6 +154,15 @@ namespace BookingApp.Doamin.Repository
             return myReservationReschedule;
         }
 
+        public List<RescheduleReservations> GetByAccommodationId(int accommodationId)
+        {
+            _rescheduleReservations = _serializer.FromCSV(filePath);
+            BindOwner();
+            BindAccommodation();
+            BindReservations();
+            BindLocation();
+            return _rescheduleReservations.FindAll(ar => ar.Reservation.accommodation.id == accommodationId);
+        }
 
 
 

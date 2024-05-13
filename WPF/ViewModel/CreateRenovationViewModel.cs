@@ -3,11 +3,14 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using BookingApp.Domain.Model;
 using BookingApp.IRepository;
 using BookingApp.Model;
 using BookingApp.Service;
+using BookingApp.WPF.View;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -16,15 +19,15 @@ namespace BookingApp.WPF.ViewModel
         private DateTime _startDate;
         private DateTime _endDate;
         private int _duration;
+        private string _description;
 
         public ObservableCollection<DateRange> AvailableDateRanges { get; set; }
+        public DateRange SelectedAvailableDateRanges { get; set; }
 
         private readonly RenovationService _renovationService;
         public Accommodation SelectedAccommodation { get; set; }
         private readonly AccommodationReservationService _accommodationReservationService;
 
-        private IAccommodationReservationRepository accommodationReservationRepository;
-        private IGuestRatingRepository guestRatingRepository;
 
         public DateTime StartDate
         {
@@ -64,15 +67,26 @@ namespace BookingApp.WPF.ViewModel
                 }
             }
         }
-
+        public string Description
+        {
+            get { return _description; }
+            set
+            {
+                if (_description != value)
+                {
+                    _description = value;
+                    OnPropertyChanged(nameof(Description));
+                }
+            }
+        }
         public ICommand MakeReservationCommand { get; set; }
         public ICommand SearchCommand { get; set; }
 
         public CreateRenovationViewModel(Accommodation accommodation)
         {
             SelectedAccommodation = accommodation;
-            accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
-            guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            IAccommodationReservationRepository  accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            IGuestRatingRepository guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
 
 
             AvailableDateRanges = new ObservableCollection<DateRange>();
@@ -99,7 +113,32 @@ namespace BookingApp.WPF.ViewModel
 
         private void MakeReservation(object obj)
         {
-            // Implement your logic for making reservation here
+            if (SelectedAvailableDateRanges == null)
+            {
+                MessageBox.Show("Please select a period before making a reservation.");
+                return;
+            }
+
+                DateTime startDate = SelectedAvailableDateRanges.Start;
+                DateTime endDate = SelectedAvailableDateRanges.End;
+
+                Renovation renovation = new Renovation()
+                {
+                    Accommodation = SelectedAccommodation,
+                    Owner = SignInForm.LoggedUser,
+                    StartDate = SelectedAvailableDateRanges.Start,
+                    EndDate = SelectedAvailableDateRanges.End,
+                    Status = Domain.Model.Enums.StatusOfRenovation.SCHEDULED,
+                    Description = Description.ToString()
+                };
+
+                _renovationService.Save(renovation);
+
+                MessageBox.Show("Reservation successfully saved!");
+
+                Search(null);
+            
+            
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

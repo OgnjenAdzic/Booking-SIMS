@@ -46,6 +46,13 @@ namespace BookingApp.Service
             List<AccommodationReservation> ownerReservations = _accommodationReservationRepository.GetAll();
             return ownerReservations;
         }
+        public List<AccommodationReservation> GetAllReservationsByAccommodationId(Accommodation accommodation)
+        {
+            List<AccommodationReservation> ownerReservations = _accommodationReservationRepository.GetByAccommodation(accommodation.id);
+            return ownerReservations;
+        }
+
+
         public List<AccommodationReservation> GetAllReservationsForOwner(int ownerId)
         {
             List<AccommodationReservation> ownerReservations = _accommodationReservationRepository.GetByOwner(ownerId);
@@ -141,9 +148,13 @@ namespace BookingApp.Service
             List<DateRange> dateRanges = new List<DateRange>();
 
             DateTime iter = startDate;
-            while(iter.AddDays(duartionInDays) < endDate)
+            if (iter < DateTime.Now) {
+                iter = DateTime.Now;
+            }
+            while (iter.AddDays(duartionInDays) < endDate)
             {
-                DateTime endDateIter = startDate.AddDays(duartionInDays);
+                
+                DateTime endDateIter = iter.AddDays(duartionInDays);
                 if(!reservations.Any(r => DatesIntertwin(r.checkIn, r.checkOut, iter, endDateIter)))
                 {
                     dateRanges.Add(new DateRange() { Start = iter, End = endDateIter});

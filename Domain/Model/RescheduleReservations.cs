@@ -1,5 +1,4 @@
-﻿
-using BookingApp.Model.Enums;
+﻿using BookingApp.Model.Enums;
 using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;

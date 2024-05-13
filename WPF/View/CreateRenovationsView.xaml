@@ -15,6 +15,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -33,18 +34,24 @@
 
         <!-- Number of Days -->
         <Label Content="Duration:" Grid.Row="3" Grid.Column="0"/>
-        <TextBox Grid.Row="3" Grid.Column="1" Name="NumberOfDaysTextBox" Text="{Binding NumDays}"/>
+        <TextBox Grid.Row="3" Grid.Column="1" Name="NumberOfDaysTextBox" Text="{Binding Duration}"/>
+
+        <!-- Description -->
+        <Label Content="Description:" Grid.Row="4" Grid.Column="0"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Name="DescriptionTextBox" Text="{Binding Description}"/>
+
+
 
         <!-- Search Button -->
-        <Button Content="Search" Command="{Binding SearchCommand}" Grid.Row="4" Grid.Column="0" Width="250"/>
-        <Button Content="Make reservation" Command="{Binding MakeReservationCommand}" Grid.Row="4" Grid.Column="1" />
+        <Button Content="Search" Command="{Binding SearchCommand}" Grid.Row="5" Grid.Column="0" Width="250"/>
+        <Button Content="Make reservation" Command="{Binding MakeReservationCommand}" Grid.Row="5" Grid.Column="1" />
 
         <!-- Available Dates List -->
-        <ListView Name="AvailableDatesListView" ItemsSource="{Binding AvailableDateRanges}" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
+        <ListView Name="AvailableDatesListView" ItemsSource="{Binding AvailableDateRanges}" SelectedItem="{Binding SelectedAvailableDateRanges}" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Start Date" Width="300" DisplayMemberBinding="{Binding StartDate}"/>
-                    <GridViewColumn Header="End Date" Width="300" DisplayMemberBinding="{Binding EndDate}"/>
+                    <GridViewColumn Header="Start Date" Width="200" DisplayMemberBinding="{Binding Start}"/>
+                    <GridViewColumn Header="End Date" Width="200" DisplayMemberBinding="{Binding End}"/>
                 </GridView>
             </ListView.View>
             <!-- Items to be added programmatically -->

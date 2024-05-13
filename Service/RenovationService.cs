@@ -52,5 +52,9 @@ namespace BookingApp.Service
 
             return renovation;
         }
+        public Renovation Save(Renovation renovation) {
+            return _renovationRepository.Save(renovation);
+        
+        }
     }
 }
