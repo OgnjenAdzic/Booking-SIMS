@@ -22,16 +22,18 @@ namespace BookingApp.WPF.ViewModel
         private DateTime _endDate;
         private int _numGuests;
         private int _numDays;
+        private int _userId;
         private Accommodation _selectedAccommodation;
         private ObservableCollection<AvailablePeriodViewModel> _availablePeriods { get; set; }
         private AvailablePeriodViewModel _selectedAvailablePeriod;
 
-        private readonly AccommodationReservationRepository _reservationRepository;
-        private readonly AccommodationReservationService _service;
+        private readonly AccommodationReservationService _accommodationReservationService;
 
         private IAccommodationReservationRepository _accommodationReservationRepository;
         private IGuestRatingRepository _guestRatingRepository;
+        private IUserRepository _userRepository;
 
+        public event EventHandler ReservationClosed;
 
         public DateTime StartDate
         {
@@ -118,16 +120,21 @@ namespace BookingApp.WPF.ViewModel
         public ICommand MakeReservationCommand { get; set; }
         public ICommand SearchCommand { get; set; }
 
-        public ReservationOverviewViewModel(Accommodation selected)
+        public ReservationOverviewViewModel()
         {
-            _reservationRepository = new AccommodationReservationRepository();
+
+        }
+        public ReservationOverviewViewModel(Accommodation selected, int userId)
+        {
             SelectedAccommodation = selected;
+            _userId = userId;
             _availablePeriods = new ObservableCollection<AvailablePeriodViewModel>();
 
             _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
             _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
 
-            _service = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository);
+            _accommodationReservationService = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository, _userRepository);
 
             StartDate = DateTime.Today;
             EndDate = DateTime.Today;
@@ -138,8 +145,8 @@ namespace BookingApp.WPF.ViewModel
 
         private void Search(object obj)
         {
-            List<AccommodationReservation> reservations = _reservationRepository.GetReservationsForAccommodation(SelectedAccommodation.id);
-            List<(DateTime, DateTime)> availablePeriods = _service.GetAvailablePeriods(StartDate, EndDate, NumGuests, NumDays, SelectedAccommodation, reservations);
+            List<AccommodationReservation> reservations = _accommodationReservationService.GetReservationsForAccommodation(SelectedAccommodation.id);
+            List<(DateTime, DateTime)> availablePeriods = _accommodationReservationService.GetAvailablePeriods(StartDate, EndDate, NumGuests, NumDays, SelectedAccommodation, reservations);
 
             if (availablePeriods.Count == 0)
             {
@@ -151,7 +158,7 @@ namespace BookingApp.WPF.ViewModel
                     StartDate = DateTime.Today;
                 }
                 EndDate = EndDate.AddDays(5);
-                availablePeriods = _service.GetAvailablePeriods(StartDate, EndDate, NumGuests, NumDays, SelectedAccommodation, reservations);
+                availablePeriods = _accommodationReservationService.GetAvailablePeriods(StartDate, EndDate, NumGuests, NumDays, SelectedAccommodation, reservations);
 
 
             }
@@ -179,6 +186,7 @@ namespace BookingApp.WPF.ViewModel
 
         private void MakeReservation(object obj)
         {
+            User guest = _accommodationReservationService.GetById(_userId);
 
             if (SelectedAvailablePeriod != null)
             {
@@ -197,7 +205,34 @@ namespace BookingApp.WPF.ViewModel
                     reservationDays = NumDays
                 };
 
-                _reservationRepository.Save(newReservation);
+                if (guest.superGuest)
+                {
+                    ProcessReservationWithDiscount(guest, newReservation);
+                }
+                else
+                {
+                    _accommodationReservationService.Save(newReservation);
+
+                    MessageBox.Show("Reservation successfully saved!");
+
+                    Search(null);
+                }
+
+            }
+            else
+            {
+                MessageBox.Show("Please select a period before making a reservation.");
+            }
+        }
+
+        private void ProcessReservationWithDiscount(User guest, AccommodationReservation newReservation)
+        {
+            if (guest.points >= 1)
+            {
+                guest.points -= 1;
+
+                _accommodationReservationService.Update(guest);
+                _accommodationReservationService.Save(newReservation);
 
                 MessageBox.Show("Reservation successfully saved!");
 
@@ -205,8 +240,14 @@ namespace BookingApp.WPF.ViewModel
             }
             else
             {
-                MessageBox.Show("Please select a period before making a reservation.");
+                MessageBox.Show("You don't have enough bonus points for a discount, But reservation is still successfully saved!");
+                _accommodationReservationService.Save(newReservation);
             }
+        }
+
+        public void OnReservationWindowClosed(object sender, EventArgs e)
+        {
+            ReservationClosed?.Invoke(this, EventArgs.Empty);;
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

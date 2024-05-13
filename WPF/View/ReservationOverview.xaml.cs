@@ -12,10 +12,18 @@ namespace BookingApp.WPF.View
     public partial class ReservationOverview : Window
     {
 
-        public ReservationOverview(Accommodation selectedAccommodation)
+        public ReservationOverview(Accommodation selectedAccommodation, int userId)
         {
             InitializeComponent();
-            this.DataContext = new ReservationOverviewViewModel(selectedAccommodation);
+            this.DataContext = new ReservationOverviewViewModel(selectedAccommodation, userId);
+
+            Closing += ReservationOverview_Closing;
+        }
+        private void ReservationOverview_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            
+            var viewModel = DataContext as ReservationOverviewViewModel;
+            viewModel?.OnReservationWindowClosed(sender, e);
         }
     }
 }

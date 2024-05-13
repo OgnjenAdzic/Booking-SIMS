@@ -18,9 +18,31 @@ namespace BookingApp.WPF.ViewModel
         
         private IAccommodationRepository _accommodationRepository;
         private ILocationRepository _locationRepository;
+        private IAccommodationReservationRepository _accommodationReservationRepository;
+        private IGuestRatingRepository _guestRatingRepository;
+        private IUserRepository _userRepository ;
+
         private ObservableCollection<Accommodation> _accommodations;
         private Accommodation _selectedAccommodation;
-        private AccommodationService _serivce;
+        private AccommodationService _accommodationService;
+        private AccommodationReservationService _accommodationReservationService;
+
+        private string logedIn;
+        private string status;
+        private int points;
+        private int userId;
+        private bool _superGuest;
+
+        private ReservationOverviewViewModel _reservationOverviewViewModel;
+        public bool SuperGuest
+        {
+            get { return _superGuest; }
+            set
+            {
+                _superGuest = value;
+                OnPropertyChanged();
+            }
+        }
 
         public ObservableCollection<Accommodation> Accommodations
         {
@@ -32,6 +54,34 @@ namespace BookingApp.WPF.ViewModel
             }
         }
 
+        public int Points
+        {
+            get { return points; }
+            set
+            {
+                points = value;
+                OnPropertyChanged();
+            }
+        }
+        public string Status
+        {
+            get { return status; }
+            set
+            {
+                status = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public string LogedUser
+        {
+            get { return logedIn; }
+            set
+            {
+                logedIn = value;
+                OnPropertyChanged();
+            }
+        }
         public Accommodation SelectedAccommodation
         {
             get { return _selectedAccommodation; }
@@ -53,20 +103,33 @@ namespace BookingApp.WPF.ViewModel
             }
         }
 
-        public ICommand SearchCommand { get; set; }
         public ICommand MakeReservationCommand { get; set; }
+        public ICommand SearchCommand { get; set; }
         public ICommand LogoutCommand { get; set; }
         public ICommand EvaluateCommand { get; set; }
         public ICommand CancelReservationsCommand { get; set; }
         public ICommand SeeReservationsCommand { get; set; }
         public ICommand RescheduleReservationsCommand { get; set; }
+        public ICommand HomeCommand { get; set; }
+        public ICommand ReviewsCommand { get; set; }
 
         public AccommodationOverviewViewModel()
         {
+
             _accommodationRepository = Injector.CreateInstance<IAccommodationRepository>();
             _locationRepository = Injector.CreateInstance<ILocationRepository>();
-            _serivce = new AccommodationService(_accommodationRepository, _locationRepository);
+            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
+
+            _accommodationService = new AccommodationService(_accommodationRepository, _locationRepository);
+            _accommodationReservationService =
+                new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository, _userRepository);
+
+            GetUserId();
             LoadAccommodations();
+
+            _accommodationReservationService.SuperGuest(userId);
 
             SearchCommand = new RelayCommand(param => Search(SearchText));
             MakeReservationCommand = new RelayCommand(param => MakeReservation());
@@ -75,12 +138,48 @@ namespace BookingApp.WPF.ViewModel
             CancelReservationsCommand = new RelayCommand(param => CancelReservations());
             SeeReservationsCommand = new RelayCommand(param => SeeReservations());
             RescheduleReservationsCommand = new RelayCommand(param => RescheduleReservations());
+            HomeCommand = new RelayCommand(param => Home());
+            ReviewsCommand = new RelayCommand(param => Reviews());
+
+            LoadUser();
+
+            _reservationOverviewViewModel = new ReservationOverviewViewModel();
+            _reservationOverviewViewModel.ReservationClosed += ReservationOverviewViewModel_ReservationClosed;
         }
 
+
+        private void ReservationOverviewViewModel_ReservationClosed(object sender, EventArgs e)
+        {
+            LoadUser();
+        }
         private void LoadAccommodations()
         {
-            Accommodations = new ObservableCollection<Accommodation>(_serivce.GetAll());
+            Accommodations = new ObservableCollection<Accommodation>(_accommodationService.GetAll());
         }
+
+        private void GetUserId()
+        {
+            userId = SignInForm.LoggedUser.Id;
+        }
+
+        private void LoadUser()
+        {
+            LogedUser = SignInForm.LoggedUser.Username;
+            User guest = new User();
+            guest = _accommodationReservationService.GetById(userId);
+            Points = guest.points;
+            SuperGuest = guest.superGuest;
+            if (SuperGuest)
+            {
+                Status = "Super guest";
+            }
+            else
+            {
+                Status = "Guest";
+            }
+           
+        }
+
 
         public void Search(string searchText)
         {
@@ -99,7 +198,7 @@ namespace BookingApp.WPF.ViewModel
                 int minDays = parameters.Length > 4 ? int.TryParse(parameters[4].Trim(), out int minResult) ? minResult : 0 : 0;
 
                 Accommodations = new ObservableCollection<Accommodation>(
-                    _serivce.SearchAccommodation(name, location, type, numGuests, minDays));
+                    _accommodationService.SearchAccommodation(name, location, type, numGuests, minDays));
             }
         }
 
@@ -111,7 +210,7 @@ namespace BookingApp.WPF.ViewModel
             }
             else
             {
-                ReservationOverview reservationOverview = new ReservationOverview(SelectedAccommodation);
+                ReservationOverview reservationOverview = new ReservationOverview(SelectedAccommodation, userId);
                 reservationOverview.Show();
             }
         }
@@ -120,14 +219,22 @@ namespace BookingApp.WPF.ViewModel
         {
             SignInForm signIn = new SignInForm();
             signIn.Show();
-            Application.Current.Windows.OfType<AccommodationOverview>().FirstOrDefault()?.Close();
+            Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
             
+        }
+
+        public void Home()
+        {
+            Window1 w1 = new Window1();
+            w1.Show();
+            Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
         }
 
         public void Evaluate()
         {
             EvaluateOwnerOverview evaluateOwner = new EvaluateOwnerOverview();
             evaluateOwner.Show();
+            Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
         }
 
         public void CancelReservations()
@@ -140,12 +247,20 @@ namespace BookingApp.WPF.ViewModel
         {
             MyReservationsOverview myReservations = new MyReservationsOverview();
             myReservations.Show();
+            Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
         }
 
         public void RescheduleReservations()
         {
             RescheduledOverview rescheduled = new RescheduledOverview();
             rescheduled.Show();
+            Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
+        }
+        private void Reviews()
+        {
+            ReviewsOverview reviewsOverview = new ReviewsOverview();
+            reviewsOverview.Show();
+            Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

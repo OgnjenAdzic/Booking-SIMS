@@ -23,7 +23,7 @@ namespace BookingApp.Doamin.Repository
             _serializer = new Serializer<GuestRating>();
             _guestRating = _serializer.FromCSV(FilePath);
         }
-
+        
         public List<GuestRating> GetAll()
         {
             return _serializer.FromCSV(FilePath);
@@ -31,7 +31,7 @@ namespace BookingApp.Doamin.Repository
         public List<GuestRating> BindReservation()
         {
             IAccommodationReservationRepository accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
-            _guestRating.ForEach(acc => { acc.reservation = accommodationReservationRepository.GetById(acc.reservation.id); });
+            _guestRating.ForEach(guestRating => { guestRating.reservation = accommodationReservationRepository.GetById(guestRating.reservation.id); });
             return _guestRating;
         }
 
@@ -60,12 +60,19 @@ namespace BookingApp.Doamin.Repository
             return _guestRating.FirstOrDefault(g => g.id == id);
         }
 
+
         public GuestRating GetByReservationId(int reservationId)
         {
             _guestRating = _serializer.FromCSV(FilePath);
             return _guestRating.FirstOrDefault(gr => gr.reservation.id == reservationId);
         }
 
+        public List<GuestRating> GetAllById(int guestId)
+        {
+            _guestRating = _serializer.FromCSV(FilePath);
+            BindReservation();
+            return _guestRating.FindAll(g => g.reservation.user.Id == guestId);
 
+        }
     }
 }

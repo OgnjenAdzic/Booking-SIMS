@@ -26,6 +26,7 @@ namespace BookingApp.WPF.ViewModel
 
         private IAccommodationReservationRepository _accommodationReservationRepository;
         private IGuestRatingRepository _guestRatingRepository;
+        private IUserRepository _userRepository;
 
         private AccommodationReservationService _accommodationReservationService;
 
@@ -36,8 +37,9 @@ namespace BookingApp.WPF.ViewModel
         {
             _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
             _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
 
-            _accommodationReservationService = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository);
+            _accommodationReservationService = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository, _userRepository);
 
             int loggedId = SignInForm.LoggedUser.Id;
             AccommodationReservations = new ObservableCollection<AccommodationReservation>(_accommodationReservationService.GetAllReservationsForOwner(loggedId));

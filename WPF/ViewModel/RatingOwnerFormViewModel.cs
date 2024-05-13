@@ -20,13 +20,15 @@ namespace BookingApp.WPF.ViewModel
         private int _cleanliness;
         private int _hospitality;
         private string _comment;
+        private string _recommendationForRenovation;
+        private int _level;
         private ObservableCollection<string> _pictures;
         private AccommodationReservation _selectedReservation;
         private IOwnerAccommodationRatingRepository _ownerRatingRepository;
 
         public RatingOwnerFormViewModel(AccommodationReservation accommodationReservation)
         {
-            _selectedReservation = accommodationReservation;
+            SelectedAccommodationReservation = accommodationReservation;
             _ownerRatingRepository = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
             Numbers = new ObservableCollection<int> { 1, 2, 3, 4, 5 };
             Pictures = new ObservableCollection<string>();
@@ -36,7 +38,21 @@ namespace BookingApp.WPF.ViewModel
             PictureDeleteCommand = new RelayCommand(PictureDelete);
         }
 
+        public AccommodationReservation SelectedAccommodationReservation
+        {
+            get { return _selectedReservation; }
+            set
+            {
+                if (value != _selectedReservation)
+                {
+                    _selectedReservation = value;
+                    OnPropertyChanged(nameof(SelectedAccommodationReservation));
+                }
+            }
+        }
+
         public ObservableCollection<int> Numbers { get; }
+
         public ObservableCollection<string> Pictures
         {
             get => _pictures;
@@ -61,6 +77,18 @@ namespace BookingApp.WPF.ViewModel
             set => SetProperty(ref _comment, value);
         }
 
+        public string RecommendationForRenovation
+        {
+            get => _recommendationForRenovation;
+            set => SetProperty(ref _recommendationForRenovation, value);
+        }
+
+        public int Level
+        {
+            get => _level;
+            set => SetProperty(ref _level, value);
+        }
+
         public ICommand ConfirmCommand { get; }
         public ICommand CancelCommand { get; }
         public ICommand PictureAddCommand { get; }
@@ -74,6 +102,8 @@ namespace BookingApp.WPF.ViewModel
                 cleanliness = _cleanliness,
                 hospitality = _hospitality,
                 comment = _comment,
+                recommendationForRenovation = _recommendationForRenovation,
+                level = _level,
                 pictures = _pictures.ToList(),
                 accommodation = new Accommodation { id = _selectedReservation.accommodation.id },
                 owner = new User { Id = _selectedReservation.accommodation.owner.Id }
@@ -94,8 +124,8 @@ namespace BookingApp.WPF.ViewModel
             {
                 Title = "Select a picture",
                 Filter = "All supported graphics|*.jpg;*.jpeg;*.png|" +
-                         "JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg|" +
-                         "Portable Network Graphic (*.png)|*.png"
+            "JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg|" +
+            "Portable Network Graphic (*.png)|*.png"
             };
             if (openFileDialog.ShowDialog() == true)
             {
@@ -116,13 +146,10 @@ namespace BookingApp.WPF.ViewModel
             return relativePath;
         }
 
-
         private void PictureDelete(object obj)
         {
             if (Pictures.Count > 0)
-            {
                 Pictures.RemoveAt(Pictures.Count - 1);
-            }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

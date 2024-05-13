@@ -45,8 +45,6 @@ namespace BookingApp.Doamin.Repository
             BindLocations();
             BindOwners();
 
-
-
             List<Accommodation> accommodations = _accommodations.OrderBy(acc => !acc.owner.IsSuperUser).ToList();
 
             return accommodations;

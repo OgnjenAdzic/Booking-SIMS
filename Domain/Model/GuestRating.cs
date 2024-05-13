@@ -16,6 +16,7 @@ namespace BookingApp.Model
         public int cleanliness { get; set; }
         public int followingRules { get; set; }
         public string comment { get; set; }
+       
 
         public GuestRating() { 
         

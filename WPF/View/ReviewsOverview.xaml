@@ -1,0 +1,186 @@
+﻿<Window x:Class="BookingApp.WPF.View.ReviewsOverview"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.WPF.View"
+        xmlns:model1="clr-namespace:BookingApp.Model"
+        xmlns:viewModel="clr-namespace:BookingApp.WPF.ViewModel"
+        mc:Ignorable="d"
+        Title="ReviewsOverview" Height="720" Width="1080">
+    <Window.DataContext>
+        <viewModel:ReviewsViewModel/>
+    </Window.DataContext>
+    <Window.Resources>
+        <!-- Stil za Menu -->
+        <Style TargetType="Menu">
+            <Setter Property="Background" Value="LightGray"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+
+        <!-- Stilovi za ostale elemente -->
+        <Style x:Key="LeftStackPanelStyle" TargetType="StackPanel">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+
+        <Style x:Key="RightStackPanelStyle" TargetType="StackPanel">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Width" Value="150"/>
+        </Style>
+
+        <Style TargetType="ListView">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="LeftButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+
+
+    </Window.Resources>
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="50"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="25"/>
+
+        </Grid.RowDefinitions>
+
+        <Menu Grid.ColumnSpan="3" Grid.Row="0">
+            <MenuItem Header="Help"/>
+            <MenuItem Header="Tutorial"/>
+            <MenuItem Header="Shortcut"/>
+            <MenuItem Header="Report"/>
+        </Menu>
+        
+
+        <StackPanel Grid.Row="2" Grid.Column="0"  Style="{StaticResource LeftStackPanelStyle}">
+            <Image Source="/Resources/Images/ProfileImagePlaceholderMale.jpg" Stretch="Uniform" Height="100"/>
+
+            <!-- Prvi redak: LogedUser -->
+            <TextBlock Text="{Binding LogedUser}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+            <!-- Drugi redak: Status -->
+            <TextBlock HorizontalAlignment="Center">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="Status: {0} ">
+                        <Binding Path="Status"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+
+            <!-- Treći redak: Points -->
+            <TextBlock Text="Points:" HorizontalAlignment="Center"/>
+
+            <Button Content="Home page" Command="{Binding HomeCommand}" Style="{StaticResource LeftButtonStyle}"/>
+            <Button Content="My reservations" Command="{Binding SeeReservationsCommand}" Style="{StaticResource LeftButtonStyle}"/>
+            <Button Content="Reviews" Style="{StaticResource LeftButtonStyle}"/>
+            <Button Content="Rate owner"  Command="{Binding EvaluateCommand}" Style="{StaticResource LeftButtonStyle}"/>
+            <Button Content="Anywhere/Anytime" Style="{StaticResource LeftButtonStyle}"/>
+            <Button Content="Forum" Style="{StaticResource LeftButtonStyle}"/>
+            <Button Content="Reservation Changes" Command="{Binding RescheduleReservationsCommand}" Style="{StaticResource LeftButtonStyle}"/>
+
+
+        </StackPanel>
+        <StackPanel Grid.Row="3" Grid.Column="0" Style="{StaticResource LeftStackPanelStyle}">
+            <Button Content="Logout" Command="{Binding LogoutCommand}" Width="120" Margin="0,0,0,0"/>
+        </StackPanel>
+
+
+
+
+        <ListView
+     x:Name="AccommodationsListView"
+     Grid.Column="1"
+     Grid.Row="2"
+     Margin="10,0,10,20"
+     Padding="0"
+     Background="Transparent"
+     BorderThickness="0"
+     ItemsSource="{Binding GuestRatings}"
+     ScrollViewer.VerticalScrollBarVisibility="Visible"
+     SelectionMode="Single">
+            <ListView.ItemTemplate>
+                <DataTemplate DataType="{x:Type model1:GuestRating}">
+                    <Border
+                     BorderBrush="Gray"
+                     BorderThickness="1"
+                     CornerRadius="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <ItemsControl Grid.Column="0"
+                                       ItemsSource="{Binding Path=reservation.accommodation.pictures}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Image Source="{Binding Path=.,TargetNullValue='/Resources/Images/file_piribv.jpeg'}"
+                                            Height="100" Width="100" Stretch="UniformToFill"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel Grid.Column="1" Margin="5">
+                                <TextBlock FontSize="16" FontWeight="Bold" Text="{Binding reservation.accommodation.name}" />
+                                <TextBlock Text="{Binding reservation.accommodation.LocationInfo}" />
+                                <TextBlock Text="{Binding reservation.accommodation.type}"/>
+                                <TextBlock>
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="Cleanliness: {0} Following rules: {1}">
+                                            <Binding Path="cleanliness" />
+                                            <Binding Path="followingRules" />
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Text="{Binding comment}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Background" Value="White" />
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,5,5,5" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+
+        </ListView>
+
+
+
+    </Grid>
+</Window>

@@ -29,6 +29,9 @@ namespace BookingApp.WPF.ViewModel
         private readonly AccommodationReservationService _accommodationReservationService;
 
 
+        private IAccommodationReservationRepository accommodationReservationRepository;
+        private IGuestRatingRepository guestRatingRepository;
+        private IUserRepository _userRepository;
         public DateTime StartDate
         {
             get { return _startDate; }
@@ -85,13 +88,18 @@ namespace BookingApp.WPF.ViewModel
         public CreateRenovationViewModel(Accommodation accommodation)
         {
             SelectedAccommodation = accommodation;
+
             IAccommodationReservationRepository  accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
             IGuestRatingRepository guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+
+            accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
+            guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
+            _userRepository = Injector.CreateInstance<IUserRepository>();
 
 
             AvailableDateRanges = new ObservableCollection<DateRange>();
             _renovationService = new RenovationService();
-            _accommodationReservationService = new AccommodationReservationService(accommodationReservationRepository, guestRatingRepository);
+            _accommodationReservationService = new AccommodationReservationService(accommodationReservationRepository, guestRatingRepository, _userRepository);
             StartDate = DateTime.Today;
             EndDate = DateTime.Today;
 

@@ -12,8 +12,10 @@ namespace BookingApp.Service
     public class GuestRatingService
     {
         private IGuestRatingRepository _guestRatingRepository;
-        public GuestRatingService(IGuestRatingRepository guestRatingRepository) { 
+        private IOwnerAccommodationRatingRepository _ownerAccommodationRatingRepository;
+        public GuestRatingService(IGuestRatingRepository guestRatingRepository, IOwnerAccommodationRatingRepository ownerAccommodationRatingRepository) { 
             _guestRatingRepository = guestRatingRepository;
+            _ownerAccommodationRatingRepository = ownerAccommodationRatingRepository;
         }
 
 
@@ -30,6 +32,23 @@ namespace BookingApp.Service
             }
             guestRating = _guestRatingRepository.Save(guestRating);
             return guestRating;
+        }
+
+        public List<GuestRating> GetGuestRatings(int guestId)
+        {
+            List<GuestRating> guestRatings = _guestRatingRepository.GetAllById(guestId);
+            List<GuestRating> ownerGuestRated = new List<GuestRating>();
+
+            foreach (GuestRating guestRating in guestRatings)
+            {
+                int reservationId = guestRating.reservation.id;
+                if (_ownerAccommodationRatingRepository.GetByReservationId(reservationId) != null)
+                {
+                    ownerGuestRated.Add(guestRating);;
+                }
+            }
+
+            return ownerGuestRated;
         }
     }
 }
