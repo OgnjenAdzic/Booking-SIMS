@@ -23,5 +23,6 @@ namespace BookingApp.IRepository
         List<RescheduleReservations> GetRescheduledAnswers(int guestId);
         List<RescheduleReservations> GetAllReservationsForReschedule(int guestId);
         public List<RescheduleReservations> GetByAccommodationId(int accommodationId);
+        public List<RescheduleReservations> GetMonthByAccommodationId(int id,int year);
     }
 }

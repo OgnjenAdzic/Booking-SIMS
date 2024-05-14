@@ -27,15 +27,10 @@ namespace BookingApp.WPF.ViewModel
         public NavigationService NavService { get; set; }
         public Accommodation SelectedAccommodation { get; set; }
         public RelayCommand Button_Command { get; set; }
-        private ILocationRepository _locationRepository;
-        private IAccommodationRepository _accommodationRepository;
-
 
         public AccommodationInfoViewModel(NavigationService navigation, Accommodation accommodation)
         {
-            _locationRepository = Injector.CreateInstance<ILocationRepository>();
-            _accommodationRepository = Injector.CreateInstance<IAccommodationRepository>();
-            _accommodationService = new AccommodationService(_accommodationRepository, _locationRepository);
+            _accommodationService = new AccommodationService(Injector.CreateInstance<IAccommodationRepository>(), Injector.CreateInstance<ILocationRepository>());
             RenovateClickCommand = new RelayCommand(Renovate_Click);
             SelectedAccommodation = accommodation;
             int loggedId = SignInForm.LoggedUser.Id;

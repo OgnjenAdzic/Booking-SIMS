@@ -86,5 +86,9 @@ namespace BookingApp.Service
             return reservationsForRating;
 
         }
+        public List<OwnerAccommodationRating> GetAccommodationByOwnerId(int ownerId) { 
+        
+            return _ownerAccommodationRatingRepositroy.GetAccommodationByOwnerId(ownerId);
+        }
     }
 }

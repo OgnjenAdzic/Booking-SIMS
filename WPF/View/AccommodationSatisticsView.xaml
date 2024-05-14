@@ -14,7 +14,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <DataGrid Grid.Row="1" ItemsSource="{Binding AccommodationStatistic}" AutoGenerateColumns="False">
+
+        <Button Grid.Row="0" Content="Months" Command="{Binding ViewMonthsCommand}" Width="50" Height="50" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,10,0,10"/>
+
+        <DataGrid Grid.Row="1" Height="150" ItemsSource="{Binding AccommodationStatistics}" SelectedItem="{Binding SelectedStatistic}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" >
             <DataGrid.Columns>
               
                 <!-- Kolona "Year" -->
@@ -30,7 +33,19 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="{Binding BestYear.Year, StringFormat='Bussiest Year was in {0}'}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,10"/>
+            <TextBlock Grid.Row="1" Text="{Binding BestYear.ReservedDaysNum, StringFormat='with {0} days reserved'}" FontSize="14" HorizontalAlignment="Center"/>
+
+        </Grid>
+
+
 
 
     </Grid>

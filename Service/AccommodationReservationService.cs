@@ -215,6 +215,10 @@ namespace BookingApp.Service
         {
            _accommodationReservationRepository.Save(newReservation);
         }
+        public List<AccommodationReservation> GetCanceledByAccommodation(int accId)
+        {
+            return _accommodationReservationRepository.GetCanceledByAccommodation(accId);
+        }
 
         public void Update(User guest)
         {

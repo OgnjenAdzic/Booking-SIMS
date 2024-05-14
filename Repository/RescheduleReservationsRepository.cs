@@ -165,7 +165,14 @@ namespace BookingApp.Doamin.Repository
         }
 
 
-
+        public List<RescheduleReservations> GetMonthByAccommodationId(int id, int year) {
+            _rescheduleReservations = _serializer.FromCSV(filePath);
+            BindOwner();
+            BindAccommodation();
+            BindReservations();
+            BindLocation();
+            return _rescheduleReservations.FindAll(ar => ar.Reservation.accommodation.id == id  && ar.Reservation.checkIn.Year == year);
+        }
 
 
     }

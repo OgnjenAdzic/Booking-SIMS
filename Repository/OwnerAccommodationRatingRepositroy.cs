@@ -112,6 +112,39 @@ namespace BookingApp.Doamin.Repository
 
         }
 
+        public List<OwnerAccommodationRating> GetAllByAccommodationId(int accommodationId)
+        {
+            _ownerRating = _serializer.FromCSV(FilePath);
+            BindAccommodation();
+            BindOwners();
+            BindReservation();
+
+            return _ownerRating.FindAll(g => g.accommodation.id == accommodationId);
+
+        }
         
+
+        public List<OwnerAccommodationRating> GetAlMonthslByAccommodationId(int accommodationId, int year)
+        {
+            _ownerRating = _serializer.FromCSV(FilePath);
+            BindAccommodation();
+            BindOwners();
+            BindReservation();
+
+            return _ownerRating.FindAll(g => g.accommodation.id == accommodationId && g.reservations.checkIn.Year == year);
+
+        }
+        public List<OwnerAccommodationRating> GetAccommodationByOwnerId(int ownerId)
+        {
+            _ownerRating = _serializer.FromCSV(FilePath);
+            BindAccommodation();
+            BindOwners();
+            BindReservation();
+
+            return _ownerRating.FindAll(g => g.accommodation.owner.Id == ownerId);
+
+        }
+
+
     }
 }

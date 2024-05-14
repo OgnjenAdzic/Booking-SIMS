@@ -13,10 +13,6 @@ namespace BookingApp.WPF.ViewModel
 {
     public class OwnerAccommodationRatingOverviewViewModel
     {
-        private IOwnerAccommodationRatingRepository _ownerAccommodationRatingRepositroy;
-        private IAccommodationReservationRepository _accommodationReservationRepository;
-        private IGuestRatingRepository _guestRatingRepository;
-        private IUserRepository _userRepository;
 
         private OwnerAccommodationRatingService _ownerAccommodationRatingService;
 
@@ -24,12 +20,8 @@ namespace BookingApp.WPF.ViewModel
 
         public OwnerAccommodationRatingOverviewViewModel()
         {
-            _ownerAccommodationRatingRepositroy = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
-            _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
-            _userRepository = Injector.CreateInstance<IUserRepository>();
-            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
 
-            _ownerAccommodationRatingService = new OwnerAccommodationRatingService(_ownerAccommodationRatingRepositroy, _accommodationReservationRepository, _guestRatingRepository, _userRepository);
+            _ownerAccommodationRatingService = new OwnerAccommodationRatingService(Injector.CreateInstance<IOwnerAccommodationRatingRepository>(), Injector.CreateInstance<IAccommodationReservationRepository>(), Injector.CreateInstance<IGuestRatingRepository>(), Injector.CreateInstance<IUserRepository>());
 
             int loggedId = SignInForm.LoggedUser.Id;
             OwnerAccommodationRatings = new ObservableCollection<OwnerAccommodationRating>(_ownerAccommodationRatingService.GetAllByOwnerId(loggedId));
