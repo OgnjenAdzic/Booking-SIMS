@@ -68,7 +68,16 @@ namespace BookingApp.Service
         {
             List<AccommodationStatistic> statistics = new List<AccommodationStatistic>();
 
+            AddReservationStatistics(accommodationId, statistics);
+            AddRescheduleStatistics(accommodationId, statistics);
+            AddRecommendationStatistics(accommodationId, statistics);
+            AddCanceledReservationStatistics(accommodationId, statistics);
 
+            return statistics;
+        }
+
+        private void AddReservationStatistics(int accommodationId, List<AccommodationStatistic> statistics)
+        {
             List<AccommodationReservation> reservations = _accommodationReservationRepository.GetByAccommodation(accommodationId);
             foreach (var reservation in reservations)
             {
@@ -82,9 +91,11 @@ namespace BookingApp.Service
                 {
                     stat.NumberOfReservations += 1;
                 }
-
-
             }
+        }
+
+        private void AddRescheduleStatistics(int accommodationId, List<AccommodationStatistic> statistics)
+        {
             List<RescheduleReservations> reschedules = _rescheduleReservationsRepository.GetByAccommodationId(accommodationId);
             foreach (var reschedule in reschedules)
             {
@@ -99,6 +110,10 @@ namespace BookingApp.Service
                     stat.NumberOfRescheduledReservations += 1;
                 }
             }
+        }
+
+        private void AddRecommendationStatistics(int accommodationId, List<AccommodationStatistic> statistics)
+        {
             List<OwnerAccommodationRating> ratings = _ownerAccommodationRatingRepository.GetAllByAccommodationId(accommodationId);
             foreach (var rating in ratings)
             {
@@ -113,8 +128,10 @@ namespace BookingApp.Service
                     stat.NumberOfRecomendationsOfRenovations += 1;
                 }
             }
+        }
 
-
+        private void AddCanceledReservationStatistics(int accommodationId, List<AccommodationStatistic> statistics)
+        {
             List<AccommodationReservation> canceledReservations = _accommodationReservationRepository.GetCanceledByAccommodation(accommodationId);
             foreach (var canceledReservation in canceledReservations)
             {
@@ -129,59 +146,77 @@ namespace BookingApp.Service
                     stat.NumberOfCanceledReservations += 1;
                 }
             }
+        }
+
+
+        public List<AccommodationMonthStatistics> GetMonthStatisticsByAccommodation(int accommodationId, int year)
+        {
+            List<AccommodationMonthStatistics> statistics = InitializeMonthStatistics();
+
+            AddReservationMonthStatistics(accommodationId, year, statistics);
+            AddRescheduleMonthStatistics(accommodationId, year, statistics);
+            AddRecommendationMonthStatistics(accommodationId, year, statistics);
+            AddCanceledReservationMonthStatistics(accommodationId, year, statistics);
 
             return statistics;
         }
 
-        public List<AccommodationMonthStatistics> GetMonthStatisticsByAccommodation(int accommodationId, int year)
+        private List<AccommodationMonthStatistics> InitializeMonthStatistics()
         {
             List<AccommodationMonthStatistics> statistics = new List<AccommodationMonthStatistics>();
-            //..izmeniti kada bude enum
             for (int i = 1; i <= 12; i++)
             {
                 AccommodationMonthStatistics accommodationStatistic = new AccommodationMonthStatistics(i);
                 statistics.Add(accommodationStatistic);
             }
+            return statistics;
+        }
 
-
+        private void AddReservationMonthStatistics(int accommodationId, int year, List<AccommodationMonthStatistics> statistics)
+        {
             List<AccommodationReservation> reservations = _accommodationReservationRepository.GetByAccommodationAndYear(accommodationId, year);
             foreach (var reservation in reservations)
             {
-                AccommodationMonthStatistics stat = statistics.FirstOrDefault(s => s.Month == reservation.checkIn.Month);
-                stat.NumberOfReservations += 1;
-
-
-
+                AccommodationMonthStatistics stat = GetMonthStatistic(statistics, reservation.checkIn.Month);
+                stat.NumberOfReservations++;
             }
-            List<RescheduleReservations> reschedules = _rescheduleReservationsRepository.GetMonthByAccommodationId(accommodationId,year);
+        }
+
+        private void AddRescheduleMonthStatistics(int accommodationId, int year, List<AccommodationMonthStatistics> statistics)
+        {
+            List<RescheduleReservations> reschedules = _rescheduleReservationsRepository.GetMonthByAccommodationId(accommodationId, year);
             foreach (var reschedule in reschedules)
             {
-                AccommodationMonthStatistics stat = statistics.FirstOrDefault(s => s.Month == reschedule.Reservation.checkIn.Month);
-
-
-                stat.NumberOfRescheduledReservations += 1;
-
+                AccommodationMonthStatistics stat = GetMonthStatistic(statistics, reschedule.Reservation.checkIn.Month);
+                stat.NumberOfRescheduledReservations++;
             }
-            List<OwnerAccommodationRating> ratings = _ownerAccommodationRatingRepository.GetAlMonthslByAccommodationId(accommodationId,year);
+        }
+
+        private void AddRecommendationMonthStatistics(int accommodationId, int year, List<AccommodationMonthStatistics> statistics)
+        {
+            List<OwnerAccommodationRating> ratings = _ownerAccommodationRatingRepository.GetAlMonthslByAccommodationId(accommodationId, year);
             foreach (var rating in ratings)
             {
-                AccommodationMonthStatistics stat = statistics.FirstOrDefault(s => s.Month == rating.reservations.checkIn.Month);
-
-                stat.NumberOfRecomendationsOfRenovations += 1;
-
+                AccommodationMonthStatistics stat = GetMonthStatistic(statistics, rating.reservations.checkIn.Month);
+                stat.NumberOfRecomendationsOfRenovations++;
             }
+        }
 
-
+        private void AddCanceledReservationMonthStatistics(int accommodationId, int year, List<AccommodationMonthStatistics> statistics)
+        {
             List<AccommodationReservation> canceledReservations = _accommodationReservationRepository.GetCanceledByAccommodationMonths(accommodationId, year);
             foreach (var canceledReservation in canceledReservations)
             {
-                AccommodationMonthStatistics stat = statistics.FirstOrDefault(s => s.Month == canceledReservation.checkIn.Month);
-
-                stat.NumberOfCanceledReservations += 1;
-
+                AccommodationMonthStatistics stat = GetMonthStatistic(statistics, canceledReservation.checkIn.Month);
+                stat.NumberOfCanceledReservations++;
             }
-            return statistics;
         }
+
+        private AccommodationMonthStatistics GetMonthStatistic(List<AccommodationMonthStatistics> statistics, int month)
+        {
+            return statistics.FirstOrDefault(s => s.Month == month);
+        }
+
 
         public AccommodationBussynessStatistic GetBestYear(int accommodationId)
         {
