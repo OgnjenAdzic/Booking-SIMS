@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" modified="2024-05-14T19:19:07.417Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36" etag="3jIw8l4lDhD5DJwyfkbR" version="24.4.0" type="device">
+<mxfile host="app.diagrams.net" modified="2024-05-22T12:39:47.518Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36" etag="8WtofapIb9erb8kvQzGH" version="24.3.0" type="device">
   <diagram name="Page-1" id="QzLH0GUxfEQ47ax5_IDf">
-    <mxGraphModel dx="1877" dy="1733" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2261" dy="1949" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -64,7 +64,7 @@
         <mxCell id="du-EfZOU_L6B-cj89Lhg-189" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="du-EfZOU_L6B-cj89Lhg-61" vertex="1">
           <mxGeometry y="234" width="350" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="du-EfZOU_L6B-cj89Lhg-191" value="&lt;div&gt;+UpdateGuestSuperStatus(List&amp;lt;AccommodationReservation&amp;gt; lastYearReservations, User guest):&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp;void&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="du-EfZOU_L6B-cj89Lhg-61" vertex="1">
+        <mxCell id="du-EfZOU_L6B-cj89Lhg-191" value="&lt;div&gt;+UpdateGuestSuperStatus(List&amp;lt;AccommodationReservation&amp;gt; lastYearReservations): void&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="du-EfZOU_L6B-cj89Lhg-61" vertex="1">
           <mxGeometry y="242" width="350" height="58" as="geometry" />
         </mxCell>
         <mxCell id="du-EfZOU_L6B-cj89Lhg-76" value="UserType&lt;div&gt;&amp;lt;&amp;lt;enum&amp;gt;&amp;gt;&lt;/div&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
@@ -131,7 +131,7 @@
           <mxGeometry y="78" width="140" height="26" as="geometry" />
         </mxCell>
         <mxCell id="du-EfZOU_L6B-cj89Lhg-98" value="AccommodationReservation" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="-540" y="380" width="320" height="270" as="geometry" />
+          <mxGeometry x="-540" y="380" width="320" height="250" as="geometry" />
         </mxCell>
         <mxCell id="du-EfZOU_L6B-cj89Lhg-99" value="+id: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="du-EfZOU_L6B-cj89Lhg-98" vertex="1">
           <mxGeometry y="26" width="320" height="26" as="geometry" />
@@ -148,14 +148,14 @@
         <mxCell id="du-EfZOU_L6B-cj89Lhg-103" value="+reservationDays: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="du-EfZOU_L6B-cj89Lhg-98" vertex="1">
           <mxGeometry y="130" width="320" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="o038qSvtUMORT8kJB_bp-1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="du-EfZOU_L6B-cj89Lhg-98">
+        <mxCell id="o038qSvtUMORT8kJB_bp-1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="du-EfZOU_L6B-cj89Lhg-98" vertex="1">
           <mxGeometry y="156" width="320" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="o038qSvtUMORT8kJB_bp-2" value="+IsAvailable(Accommodation selectedAccommodation, AccommodationReservation reservations, DateTime start, DateTime end): bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="du-EfZOU_L6B-cj89Lhg-98">
-          <mxGeometry y="164" width="320" height="66" as="geometry" />
+        <mxCell id="o038qSvtUMORT8kJB_bp-2" value="+IsAvailable(Accommodation selectedAccommodation,&amp;nbsp; DateTime start, DateTime end): bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="du-EfZOU_L6B-cj89Lhg-98" vertex="1">
+          <mxGeometry y="164" width="320" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="o038qSvtUMORT8kJB_bp-3" value="+IsCancelationAllowed(AccommodationReservation reservation): bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="du-EfZOU_L6B-cj89Lhg-98">
-          <mxGeometry y="230" width="320" height="40" as="geometry" />
+        <mxCell id="o038qSvtUMORT8kJB_bp-3" value="+IsCancelationAllowed(): bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="du-EfZOU_L6B-cj89Lhg-98" vertex="1">
+          <mxGeometry y="210" width="320" height="40" as="geometry" />
         </mxCell>
         <mxCell id="du-EfZOU_L6B-cj89Lhg-105" value="1" style="endArrow=diamondThin;html=1;endSize=12;startArrow=classic;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endFill=1;" parent="1" target="du-EfZOU_L6B-cj89Lhg-95" edge="1">
           <mxGeometry x="-1" y="3" relative="1" as="geometry">
@@ -298,7 +298,7 @@
         <mxCell id="du-EfZOU_L6B-cj89Lhg-188" value="1,1&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;align=center;fontStyle=1;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" parent="1" vertex="1">
           <mxGeometry x="-507" y="722" width="87" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="o038qSvtUMORT8kJB_bp-7" value="1,1" style="text;align=center;fontStyle=1;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="1">
+        <mxCell id="o038qSvtUMORT8kJB_bp-7" value="1,1" style="text;align=center;fontStyle=1;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" parent="1" vertex="1">
           <mxGeometry x="-620" y="430" width="80" height="26" as="geometry" />
         </mxCell>
       </root>
