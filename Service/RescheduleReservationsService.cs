@@ -86,6 +86,11 @@ namespace BookingApp.Service
             List<RescheduleReservations> rescheduleReservations = _rescheduleReservationsRepository.GetByAccommodationId(id);
             return rescheduleReservations;
         }
+        public List<RescheduleReservations> GetMonthByAccommodationId(int id, int year) {
+
+            List<RescheduleReservations> rescheduleReservations = _rescheduleReservationsRepository.GetMonthByAccommodationId(id , year);
+            return rescheduleReservations;
+        }
 
 
     }

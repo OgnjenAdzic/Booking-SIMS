@@ -18,7 +18,11 @@ namespace BookingApp.IRepository
         int NextId();
         OwnerAccommodationRating Create(OwnerAccommodationRating ownerRating);
         OwnerAccommodationRating GetByReservationId(int reservationId);
+        List<OwnerAccommodationRating> GetAllByAccommodationId(int accommodationId);
+        List<OwnerAccommodationRating> GetAlMonthslByAccommodationId(int accommodationId, int year);
         List<OwnerAccommodationRating> GetAllByOwnerId(int ownerId);
-        
+        public List<OwnerAccommodationRating> GetAccommodationByOwnerId(int ownerId);
+
+
     }
 }

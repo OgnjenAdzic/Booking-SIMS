@@ -23,14 +23,10 @@ namespace BookingApp.WPF.ViewModel
 
 
         public Accommodation SelectedAccommodation { get; set; }
-        private ILocationRepository _locationRepository;
-        private IAccommodationRepository _accommodationRepository;
        
         public AllAccommodationViewModel()
         {
-            _locationRepository = Injector.CreateInstance<ILocationRepository>();
-            _accommodationRepository = Injector.CreateInstance<IAccommodationRepository>();
-            _accommodationService = new AccommodationService(_accommodationRepository, _locationRepository);
+            _accommodationService = new AccommodationService(Injector.CreateInstance<IAccommodationRepository>(), Injector.CreateInstance<ILocationRepository>());
             int loggedId = SignInForm.LoggedUser.Id;
             Accommodations = new ObservableCollection<Accommodation>(_accommodationService.GetAllByOwnerId(loggedId));
         }

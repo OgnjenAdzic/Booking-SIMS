@@ -141,7 +141,35 @@ namespace BookingApp.Doamin.Repository
             return _accommodationReservations.FindAll(ar => ar.accommodation.id == accId);
         }
 
+        public List<AccommodationReservation> GetByAccommodationAndYear(int accId, int year)
+        {
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
+            BindUser();
+            BindAccommodation();
+            BindLocation();
+            BindOwner();
+            return _accommodationReservations.FindAll(ar => ar.accommodation.id == accId  && ar.checkIn.Year == year);
+        }
+        public List<AccommodationReservation> GetCanceledByAccommodation(int accId)
+        {
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
+            BindUser();
+            BindAccommodation();
+            BindLocation();
+            BindOwner();
+            return _canceledAccommodationReservations.FindAll(ar => ar.accommodation.id == accId);
+        }
+        
 
+        public List<AccommodationReservation> GetCanceledByAccommodationMonths(int accId, int year)
+        {
+            _accommodationReservations = _serializer.FromCSV(reservationFilePath);
+            BindUser();
+            BindAccommodation();
+            BindLocation();
+            BindOwner();
+            return _canceledAccommodationReservations.FindAll(ar => ar.accommodation.id == accId && ar.checkIn.Year == year);
+        }
         public List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId)
         {
             List<AccommodationReservation> reservations = new List<AccommodationReservation>();

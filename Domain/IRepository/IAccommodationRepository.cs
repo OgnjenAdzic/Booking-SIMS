@@ -20,7 +20,5 @@ namespace BookingApp.IRepository
         void Delete(Accommodation accommodation);
         Accommodation Update(Accommodation accommodation);
         List<Accommodation> GetAllByOwnerId(int ownerId);
-        
-        
     }
 }

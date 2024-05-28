@@ -1,0 +1,39 @@
+﻿<Page x:Class="BookingApp.WPF.View.AccommodationMonthsStatisticsView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BookingApp.WPF.View"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AccommodationMonthsStatisticsView">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0" Content="Months" Width="50" Height="50" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,10,0,10"/>
+
+        <DataGrid Grid.Row="1" Height="150" ItemsSource="{Binding AccommodationMonthStatistics}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" >
+            <DataGrid.Columns>
+
+                <!-- Kolona "Year" -->
+                <DataGridTextColumn Header="Months" Binding="{Binding Month}"/>
+                <!-- Kolona "Reservations" -->
+                <DataGridTextColumn Header="Reservations" Binding="{Binding NumberOfReservations}"/>
+                <!-- Kolona "Canceled reservations" -->
+                <DataGridTextColumn Header="Canceled reservations" Binding="{Binding NumberOfCanceledReservations}"/>
+                <!-- Kolona "Rescheduled reservations" -->
+                <DataGridTextColumn Header="Rescheduled reservations" Binding="{Binding NumberOfRescheduledReservations}"/>
+                <!-- Kolona "Renovation" -->
+                <DataGridTextColumn Header="Renovation" Binding="{Binding NumberOfRecomendationsOfRenovations}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+
+
+    </Grid>
+</Page>

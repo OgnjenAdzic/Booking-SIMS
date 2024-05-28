@@ -22,8 +22,6 @@ namespace BookingApp.WPF.ViewModel
         private RescheduleReservationsService _rescheduleReservationsService;
         private string _text;
 
-        private IRescheduleReservationsRepository _rescheduleReservationsRepository;
-        private IAccommodationReservationRepository _accommodationReservationRepository;
         public string Text
         {
             get => _text;
@@ -45,10 +43,8 @@ namespace BookingApp.WPF.ViewModel
         {
             _selectedRescheduleReservation = rescheduleReservations;
 
-            _rescheduleReservationsRepository = Injector.CreateInstance<IRescheduleReservationsRepository>();
-            _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
 
-            _rescheduleReservationsService = new RescheduleReservationsService(_rescheduleReservationsRepository, _accommodationReservationRepository);
+            _rescheduleReservationsService = new RescheduleReservationsService(Injector.CreateInstance<IRescheduleReservationsRepository>(), Injector.CreateInstance<IAccommodationReservationRepository>());
             SaveCommand = new RelayCommand(SaveComment, CanSaveComment);
             CancelCommand = new RelayCommand(CancelComment, CanCancelComment);
         }
