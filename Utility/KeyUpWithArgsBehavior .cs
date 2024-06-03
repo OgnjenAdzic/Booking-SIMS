@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interactivity;
 
-namespace BookingApp.WPF.ViewModel
+namespace BookingApp.Utility
 {
     public class KeyUpWithArgsBehavior : Behavior<UIElement>
     {

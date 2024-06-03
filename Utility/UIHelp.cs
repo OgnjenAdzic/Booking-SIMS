@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows;
 
-namespace BookingApp.Domain
+namespace BookingApp.Utility
 {
     public static class UIHelpr
     {

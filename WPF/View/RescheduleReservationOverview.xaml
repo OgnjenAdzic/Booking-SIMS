@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View"
         xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
-        xmlns:viewmodel="clr-namespace:BookingApp.WPF.ViewModel"
+        xmlns:viewmodel="clr-namespace:BookingApp.Utility"
         mc:Ignorable="d"
         Title="RescheduleReservationOverview" Height="450" Width="860"
         WindowStartupLocation="Manual"

@@ -11,6 +11,7 @@ using BookingApp.IRepository;
 using System.Linq;
 using System.Windows.Controls;
 using BookingApp.Domain;
+using BookingApp.Utility;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -109,7 +110,8 @@ namespace BookingApp.WPF.ViewModel
         public ICommand OpenOptionsCommand { get; }
         public ICommand OpenShortcutCommand { get; }
         public ICommand FocusFirstCommand { get; }
-
+        public ICommand AnywhereCommand { get; }
+        public ICommand ForumCommand { get; }
 
         public EvaluateOwnerOverviewViewModel()
         {
@@ -130,6 +132,8 @@ namespace BookingApp.WPF.ViewModel
             OpenOptionsCommand = new RelayCommand(OpenOptions);
             OpenShortcutCommand = new RelayCommand(param => OpenShortcut());
             FocusFirstCommand = new RelayCommand(FocusFirst);
+            AnywhereCommand = new RelayCommand(param => Anywhere());
+            ForumCommand = new RelayCommand(param => OpenForum());
 
             LoadReservations();
             LoadUser();
@@ -188,7 +192,18 @@ namespace BookingApp.WPF.ViewModel
             Application.Current.Windows.OfType<EvaluateOwnerOverview>().FirstOrDefault()?.Close();
 
         }
-
+        private void Anywhere()
+        {
+            AnywhereOverview anywhere = new AnywhereOverview();
+            anywhere.Show();
+            Application.Current.Windows.OfType<EvaluateOwnerOverview>().FirstOrDefault()?.Close();
+        }
+        private void OpenForum()
+        {
+            ForumOverview forumOverview = new ForumOverview();
+            forumOverview.Show();
+            Application.Current.Windows.OfType<EvaluateOwnerOverview>().FirstOrDefault()?.Close();
+        }
         public void Home()
         {
             Window1 w1 = new Window1();

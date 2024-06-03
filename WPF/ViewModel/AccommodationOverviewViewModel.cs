@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Windows.Media;
 using System.Windows.Controls;
 using BookingApp.Domain;
+using BookingApp.Utility;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -127,6 +128,8 @@ namespace BookingApp.WPF.ViewModel
         public ICommand CancelReservationsCommand { get; set; }
         public ICommand SeeReservationsCommand { get; set; }
         public ICommand RescheduleReservationsCommand { get; set; }
+        public ICommand AnywhereCommand { get; }
+        public ICommand ForumCommand { get; }
         public ICommand HomeCommand { get; set; }
         public ICommand ReviewsCommand { get; set; }
         public ICommand FocusAccommodationsCommand { get; }
@@ -166,18 +169,17 @@ namespace BookingApp.WPF.ViewModel
             FocusSearchTextBoxCommand = new RelayCommand(FocusSearchTextBox);
             OpenOptionsCommand = new RelayCommand(OpenOptions);
             OpenShortcutCommand = new RelayCommand(param => OpenShortcut());
+            AnywhereCommand = new RelayCommand(param => Anywhere());
+            ForumCommand = new RelayCommand(param => OpenForum());
 
             LoadUser();
 
-            _reservationOverviewViewModel = new ReservationOverviewViewModel();
-            _reservationOverviewViewModel.ReservationClosed += ReservationOverviewViewModel_ReservationClosed;
+    
         }
 
+        
 
-        private void ReservationOverviewViewModel_ReservationClosed(object sender, EventArgs e)
-        {
-            LoadUser();
-        }
+ 
         private void LoadAccommodations()
         {
             Accommodations = new ObservableCollection<Accommodation>(_accommodationService.GetAll());
@@ -261,7 +263,12 @@ namespace BookingApp.WPF.ViewModel
             w1.Show();
             Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
         }
-
+        private void Anywhere()
+        {
+            AnywhereOverview anywhere = new AnywhereOverview();
+            anywhere.Show();
+            Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
+        }
         public void Evaluate()
         {
             EvaluateOwnerOverview evaluateOwner = new EvaluateOwnerOverview();
@@ -293,6 +300,12 @@ namespace BookingApp.WPF.ViewModel
             ReviewsOverview reviewsOverview = new ReviewsOverview();
             reviewsOverview.Show();
             Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
+        }
+        private void OpenForum()
+        {
+            ForumOverview forumOverview = new ForumOverview();
+            forumOverview.Show();
+            Application.Current.Windows.OfType<EvaluateOwnerOverview>().FirstOrDefault()?.Close();
         }
         private void OpenShortcut()
         {

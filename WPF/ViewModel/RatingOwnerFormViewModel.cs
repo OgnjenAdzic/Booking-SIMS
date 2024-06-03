@@ -12,6 +12,7 @@ using BookingApp.Service;
 using BookingApp.WPF.View;
 using Microsoft.Win32;
 using BookingApp.IRepository;
+using BookingApp.Utility;
 
 namespace BookingApp.WPF.ViewModel
 {

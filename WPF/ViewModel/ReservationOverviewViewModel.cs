@@ -17,6 +17,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Controls.Primitives;
 using BookingApp.Domain;
+using BookingApp.Utility;
 
 namespace BookingApp.WPF.ViewModel
 {

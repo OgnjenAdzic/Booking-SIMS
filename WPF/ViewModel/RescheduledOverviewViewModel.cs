@@ -15,6 +15,7 @@ using System.Windows.Input;
 using System.Windows.Controls;
 using BookingApp.Domain;
 using BookingApp.Service;
+using BookingApp.Utility;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -99,8 +100,9 @@ namespace BookingApp.WPF.ViewModel
         public ICommand OpenOptionsCommand { get; }
         public ICommand OpenShortcutCommand { get; }
         public ICommand GeneratePDFReportCommand { get; }
-        
 
+        public ICommand AnywhereCommand { get; }
+        public ICommand ForumCommand { get; }
         public RescheduledOverviewViewModel()
         {
 
@@ -124,6 +126,8 @@ namespace BookingApp.WPF.ViewModel
             OpenOptionsCommand = new RelayCommand(OpenOptions);
             OpenShortcutCommand = new RelayCommand(param => OpenShortcut());
             GeneratePDFReportCommand = new RelayCommand(param => GenerateReport());
+            AnywhereCommand = new RelayCommand(param => Anywhere());
+            ForumCommand = new RelayCommand(param => OpenForum());
         }
         public RescheduledOverviewViewModel(RescheduleReservations rescheduleReservations) : this()
         {
@@ -159,7 +163,18 @@ namespace BookingApp.WPF.ViewModel
             w1.Show();
             Application.Current.Windows.OfType<RescheduledOverview>().FirstOrDefault()?.Close();
         }
-
+        private void Anywhere()
+        {
+            AnywhereOverview anywhere = new AnywhereOverview();
+            anywhere.Show();
+            Application.Current.Windows.OfType<RescheduledOverview>().FirstOrDefault()?.Close();
+        }
+        private void OpenForum()
+        {
+            ForumOverview forumOverview = new ForumOverview();
+            forumOverview.Show();
+            Application.Current.Windows.OfType<RescheduledOverview>().FirstOrDefault()?.Close();
+        }
         public void Evaluate()
         {
             EvaluateOwnerOverview evaluateOwner = new EvaluateOwnerOverview();

@@ -11,6 +11,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using BookingApp.Utility;
 using System.Windows.Navigation;
 
 namespace BookingApp.WPF.ViewModel

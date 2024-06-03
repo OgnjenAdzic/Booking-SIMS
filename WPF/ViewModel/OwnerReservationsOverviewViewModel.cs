@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BookingApp.IRepository;
+using BookingApp.Utility;
 
 namespace BookingApp.WPF.ViewModel
 {

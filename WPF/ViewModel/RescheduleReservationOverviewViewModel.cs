@@ -15,6 +15,7 @@ using BookingApp.Doamin.Repository;
 using BookingApp.IRepository;
 using BookingApp.WPF.View;
 using BookingApp.Domain;
+using BookingApp.Utility;
 using System.Windows.Controls;
 
 namespace BookingApp.WPF.ViewModel

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
-namespace BookingApp.WPF.ViewModel
+namespace BookingApp.Utility
 {
     public class RelayCommand : ICommand
     {

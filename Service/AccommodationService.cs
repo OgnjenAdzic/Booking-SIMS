@@ -246,5 +246,85 @@ namespace BookingApp.Service
 
             return bestStatistic;
         }
+
+        public List<Accommodation> SearchAvailableAccommodations(int numGuests, DateTime? startDate, DateTime? endDate, int numDays)
+        {
+            List<Accommodation> allAccommodations = GetAll();
+            List<Accommodation> availableAccommodations = new List<Accommodation>();
+
+            foreach (var accommodation in allAccommodations)
+            {
+                if (accommodation.maxGuests < numGuests || accommodation.minReservationDays > numDays)
+                {
+                    continue;
+                }
+                List<AccommodationReservation> reservations = _accommodationReservationRepository.GetByAccommodation(accommodation.id);
+                if (startDate.HasValue && endDate.HasValue)
+                {
+                    DateTime start = startDate.Value;
+                    DateTime end = endDate.Value;
+
+                    List<(DateTime, DateTime)> availablePeriods = GetAvailablePeriods(start, end, numGuests, numDays, accommodation, reservations);
+
+                    if (availablePeriods.Count > 0)
+                    {
+                        availableAccommodations.Add(accommodation);
+                    }
+                }
+                else
+                {
+                    DateTime start = DateTime.Today;
+                    DateTime end = DateTime.Today.AddDays(30);
+
+                    List<(DateTime, DateTime)> availablePeriods = GetAvailablePeriods(start, end, numGuests, numDays, accommodation, reservations);
+
+                    if (availablePeriods.Count > 0)
+                    {
+                        availableAccommodations.Add(accommodation);
+                    }
+
+                }
+                
+            }
+            return availableAccommodations;
+        }
+
+        public List<(DateTime, DateTime)> GetAvailablePeriods(DateTime startDate, DateTime endDate, int numGuests, int numDays, Accommodation selectedAccommodation, List<AccommodationReservation> reservations)
+        {
+            List<(DateTime, DateTime)> availablePeriods = new List<(DateTime, DateTime)>();
+
+            DateTime today = DateTime.Today;
+            if (today.Date > startDate.Date)
+            {
+                startDate = today;
+            }
+
+            FindAvailablePeriods(startDate, endDate, numDays, selectedAccommodation, reservations, availablePeriods);
+
+            return availablePeriods;
+        }
+
+        private static void FindAvailablePeriods(DateTime startDate, DateTime endDate, int numDays,
+            Accommodation selectedAccommodation, List<AccommodationReservation> reservations, List<(DateTime, DateTime)> availablePeriods)
+        {
+            for (DateTime start = startDate; start <= endDate.AddDays(-numDays + 1); start = start.AddDays(1))
+            {
+                DateTime end = start.AddDays(numDays);
+                bool isAvailable = reservations.All(reservation => !IsAvailable(selectedAccommodation, reservation, start, end));
+
+                if (isAvailable)
+                {
+                    availablePeriods.Add((start, end));
+                }
+            }
+        }
+
+        private static bool IsAvailable(Accommodation selectedAccommodation, AccommodationReservation reservation, DateTime start, DateTime end)
+        {
+            return reservation.accommodation.id == selectedAccommodation.id &&
+                   ((start >= reservation.checkIn && start < reservation.checkOut) ||
+                    (end > reservation.checkIn && end <= reservation.checkOut) ||
+                    (start <= reservation.checkIn && end >= reservation.checkOut));
+        }
     }
 }

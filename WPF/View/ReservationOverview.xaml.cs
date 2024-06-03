@@ -19,14 +19,9 @@ namespace BookingApp.WPF.View
             InitializeComponent();
             this.DataContext = new ReservationOverviewViewModel(selectedAccommodation, userId);
 
-            Closing += ReservationOverview_Closing;
-        }
-        private void ReservationOverview_Closing(object sender, System.ComponentModel.CancelEventArgs e)
-        {
             
-            var viewModel = DataContext as ReservationOverviewViewModel;
-            viewModel?.OnReservationWindowClosed(sender, e);
         }
+      
         
     }
 }

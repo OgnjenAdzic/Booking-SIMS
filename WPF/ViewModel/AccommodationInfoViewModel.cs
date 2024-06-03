@@ -13,6 +13,7 @@ using System.Windows.Navigation;
 using System.Windows;
 using System.Reflection.Metadata;
 using BookingApp.IRepository;
+using BookingApp.Utility;
 
 namespace BookingApp.WPF.ViewModel
 {

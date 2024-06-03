@@ -10,6 +10,7 @@ using BookingApp.Domain.Model;
 using BookingApp.IRepository;
 using BookingApp.Model;
 using BookingApp.Service;
+using BookingApp.Utility;
 using BookingApp.WPF.View;
 
 namespace BookingApp.WPF.ViewModel

@@ -2,6 +2,7 @@
 using BookingApp.IRepository;
 using BookingApp.Model;
 using BookingApp.Service;
+using BookingApp.Utility;
 using BookingApp.WPF.DTO;
 using BookingApp.WPF.View;
 using System;

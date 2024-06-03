@@ -12,6 +12,7 @@ using BookingApp.Domain;
 using BookingApp.IRepository;
 using BookingApp.Model;
 using BookingApp.Service;
+using BookingApp.Utility;
 using BookingApp.WPF.View;
 using BookingApp.WPF.ViewModel;
 
@@ -52,6 +53,8 @@ namespace BookingApp.WPF.ViewModel
         public ICommand FocusReservationsCommand { get; }
         public ICommand OpenOptionsCommand { get; }
         public ICommand OpenShortcutCommand { get; }
+        public ICommand AnywhereCommand { get; }
+        public ICommand ForumCommand { get; }
         public MyReservationsOverviewViewModel()
         {
             _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
@@ -77,6 +80,8 @@ namespace BookingApp.WPF.ViewModel
             FocusReservationsCommand = new RelayCommand(FocusReservations);
             OpenOptionsCommand = new RelayCommand(OpenOptions);
             OpenShortcutCommand = new RelayCommand(param => OpenShortcut());
+            AnywhereCommand = new RelayCommand(param => Anywhere());
+            ForumCommand = new RelayCommand(param => OpenForum());
         }
         public MyReservationsOverviewViewModel(AccommodationReservation newReservation) : this()
         {
@@ -175,7 +180,18 @@ namespace BookingApp.WPF.ViewModel
             Application.Current.Windows.OfType<MyReservationsOverview>().FirstOrDefault()?.Close();
         }
 
-        
+        private void Anywhere()
+        {
+            AnywhereOverview anywhere = new AnywhereOverview();
+            anywhere.Show();
+            Application.Current.Windows.OfType<MyReservationsOverview>().FirstOrDefault()?.Close();
+        }
+        private void OpenForum()
+        {
+            ForumOverview forumOverview = new ForumOverview();
+            forumOverview.Show();
+            Application.Current.Windows.OfType<MyReservationsOverview>().FirstOrDefault()?.Close();
+        }
 
         public void SeeReservations()
         {
