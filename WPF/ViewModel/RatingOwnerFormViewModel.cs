@@ -26,17 +26,7 @@ namespace BookingApp.WPF.ViewModel
         private AccommodationReservation _selectedReservation;
         private IOwnerAccommodationRatingRepository _ownerRatingRepository;
 
-        public RatingOwnerFormViewModel(AccommodationReservation accommodationReservation)
-        {
-            SelectedAccommodationReservation = accommodationReservation;
-            _ownerRatingRepository = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
-            Numbers = new ObservableCollection<int> { 1, 2, 3, 4, 5 };
-            Pictures = new ObservableCollection<string>();
-            ConfirmCommand = new RelayCommand(Confirm);
-            CancelCommand = new RelayCommand(Cancel);
-            PictureAddCommand = new RelayCommand(PictureAdd);
-            PictureDeleteCommand = new RelayCommand(PictureDelete);
-        }
+        
 
         public AccommodationReservation SelectedAccommodationReservation
         {
@@ -93,6 +83,51 @@ namespace BookingApp.WPF.ViewModel
         public ICommand CancelCommand { get; }
         public ICommand PictureAddCommand { get; }
         public ICommand PictureDeleteCommand { get; }
+        public ICommand RemovePictureCommand { get; }
+        public ICommand CloseWindowCommand { get; }
+        public ICommand CleanlinessCommand { get;}
+        public ICommand AdditionalCommentCommand { get; }
+        public RatingOwnerFormViewModel(AccommodationReservation accommodationReservation)
+        {
+            SelectedAccommodationReservation = accommodationReservation;
+            _ownerRatingRepository = Injector.CreateInstance<IOwnerAccommodationRatingRepository>();
+            Numbers = new ObservableCollection<int> { 1, 2, 3, 4, 5 };
+            Pictures = new ObservableCollection<string>();
+            ConfirmCommand = new RelayCommand(Confirm);
+            CancelCommand = new RelayCommand(Cancel);
+            PictureAddCommand = new RelayCommand(PictureAdd);
+            PictureDeleteCommand = new RelayCommand(PictureDelete);
+            RemovePictureCommand = new RelayCommand(RemovePicture);
+            CloseWindowCommand = new RelayCommand(CloseWindow);
+            CleanlinessCommand = new RelayCommand(CleanlinessFocuss);
+            AdditionalCommentCommand = new RelayCommand(AdditionalCommentFocus);
+        }
+
+        private void CleanlinessFocuss(object obj)
+        {
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.DataContext == this);
+                if (window != null)
+                {
+                    var cleanlinessComboBox = window.FindName("CleanlinessComboBox") as UIElement;
+                    cleanlinessComboBox?.Focus();
+                }
+            });
+        }
+
+        private void AdditionalCommentFocus(object obj)
+        {
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.DataContext == this);
+                if (window != null)
+                {
+                    var additionalCommentTextBox = window.FindName("AdditionalCommentTextBox") as UIElement;
+                    additionalCommentTextBox?.Focus();
+                }
+            });
+        }
 
         private void Confirm(object obj)
         {
@@ -150,6 +185,17 @@ namespace BookingApp.WPF.ViewModel
         {
             if (Pictures.Count > 0)
                 Pictures.RemoveAt(Pictures.Count - 1);
+        }
+        private void RemovePicture(object picture)
+        {
+            if (picture != null && Pictures.Contains(picture))
+            {
+                Pictures.Remove(picture as string);
+            }
+        }
+        private void CloseWindow(object obj)
+        {
+            Application.Current.Windows.OfType<RatingOwnerForm>().FirstOrDefault()?.Close();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

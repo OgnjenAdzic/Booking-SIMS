@@ -4,13 +4,40 @@
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
             xmlns:local="clr-namespace:BookingApp.WPF.View"
-            
+            xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
             xmlns:viewModel="clr-namespace:BookingApp.WPF.ViewModel"
             xmlns:model1="clr-namespace:BookingApp.Model"
             mc:Ignorable="d"
-            Title="Window1" Height="720" Width="1080">
-    
+            Title="Home page" Height="720" Width="1080"
+            WindowStartupLocation="Manual"
+            Left="100" Top="100">
+
+    <Window.DataContext>
+        <viewModel:AccommodationOverviewViewModel />
+    </Window.DataContext>
+
+    <Window.InputBindings>
+        <KeyBinding Key="M" Modifiers="Control" Command="{Binding SeeReservationsCommand}"/>
+        <KeyBinding Key="H" Modifiers="Control" Command="{Binding HomeCommand}"/>
+        <KeyBinding Key="R" Modifiers="Control" Command="{Binding ReviewsCommand}"/>
+        <KeyBinding Key="E" Modifiers="Control" Command="{Binding EvaluateCommand}"/>
+        <KeyBinding Key="C" Modifiers="Control" Command="{Binding RescheduleReservationsCommand}"/>
+        <KeyBinding Key="F" Modifiers="Control" Command="{Binding FocusAccommodationsCommand}"/>
+        <KeyBinding Key="L" Modifiers="Control" Command="{Binding LogoutCommand}"/>
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding FocusSearchTextBoxCommand}"/>
+        <KeyBinding Key="M" Modifiers="Alt" Command="{Binding MakeReservationCommand}"/>
+        <KeyBinding Key="F" Modifiers="Alt" Command="{Binding SearchCommand}"/>
+        <KeyBinding Key="O" Modifiers="Alt" Command="{Binding OpenOptionsCommand}"/>
+        <KeyBinding Key="S" Modifiers="Alt" Command="{Binding OpenShortcutCommand}"/>
+        <KeyBinding Key="C" Modifiers="Alt" Command="{Binding CleareCommand}"/>
+        <!-- Dodajte ostale prečice ovde -->
+    </Window.InputBindings>
+
+
+
+
     <Window.Resources>
+        <SolidColorBrush x:Key="BackgroundColor" Color="#6d8573"/>
         <!-- Stil za Menu -->
         <Style TargetType="Menu">
             <Setter Property="Background" Value="LightGray"/>
@@ -55,12 +82,91 @@
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Padding" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Gray"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Gray"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="Gray"/>
+                    <Setter Property="Foreground" Value="DarkGray"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PressedButton" TargetType="Button">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Gray"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="CadetBlue"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 
 
     </Window.Resources>
 
-    <Grid>
+
+    <Grid Background="{StaticResource BackgroundColor}" FocusManager.FocusedElement="{Binding ElementName=AccommodationsListView}" >
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"/>
@@ -78,20 +184,24 @@
         </Grid.RowDefinitions>
 
         <Menu Grid.ColumnSpan="3" Grid.Row="0">
-            <MenuItem Header="Help"/>
-            <MenuItem Header="Tutorial"/>
-            <MenuItem Header="Shortcut"/>
-            <MenuItem Header="Report"/>
+            <MenuItem Header="Options | Alt + O" Name="OptionsMenu">
+                <MenuItem Header="Help | Alt + H"/>
+                <MenuItem Header="Tutorial | Alt + T"/>
+                <MenuItem Header="Shortcut | Alt + S"/>
+            </MenuItem>
         </Menu>
+        
         <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,10,0">
             <TextBlock Text="Recommendations:" VerticalAlignment="Center" FontSize="18" FontWeight="Bold" Margin="0,30,0,0" />
             <Grid HorizontalAlignment="Right" Margin="0,0,10,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <TextBox Grid.Column="0" Margin="0,-25,5,0"  VerticalAlignment="Top" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                <Button Grid.Column="1" Content="Search" Command="{Binding SearchCommand}" Margin="0,-30,5,0" VerticalAlignment="Center" />
+                <TextBox Grid.Column="0" Margin="0,-25,5,0" Name="SearchTextBox"  VerticalAlignment="Top" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Search" Command="{Binding SearchCommand}" Style="{StaticResource ButtonStyle}" Margin="0,-30,5,0" VerticalAlignment="Center" />
+                <Button Grid.Column="2" Content="Cleare" Command="{Binding CleareCommand}" Style="{StaticResource ButtonStyle}" Margin="0,-30,5,0" VerticalAlignment="Center" />
             </Grid>
         </StackPanel>
 
@@ -120,18 +230,47 @@
 
             </TextBlock>
 
-            <Button Content="Home page" Command="{Binding HomeCommand}" Style="{StaticResource LeftButtonStyle}"/>
-            <Button Content="My reservations" Command="{Binding SeeReservationsCommand}" Style="{StaticResource LeftButtonStyle}"/>
-            <Button Content="Reviews" Command="{Binding ReviewsCommand}"  Style="{StaticResource LeftButtonStyle}"/>
-            <Button Content="Rate owner"  Command="{Binding EvaluateCommand}" Style="{StaticResource LeftButtonStyle}"/>
-            <Button Content="Anywhere/Anytime" Style="{StaticResource LeftButtonStyle}"/>
-            <Button Content="Forum" Style="{StaticResource LeftButtonStyle}"/>
-            <Button Content="Reservation Changes" Command="{Binding RescheduleReservationsCommand}" Style="{StaticResource LeftButtonStyle}"/>
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Resources/Images/home.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                <Button Content="Home page" Command="{Binding HomeCommand}" Style="{StaticResource PressedButton}" x:Name="Home"/>
+                
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Resources/Images/hotel (1).png" Width="20" Height="20" Margin="0,0,5,0"/>
+                <Button Content="My reservations" Command="{Binding SeeReservationsCommand}" Style="{StaticResource LeftButtonStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Resources/Images/star.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                <Button Content="Reviews" Command="{Binding ReviewsCommand}"  Style="{StaticResource LeftButtonStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Resources/Images/list.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                <Button Content="Evaluate owner"  Command="{Binding EvaluateCommand}" Style="{StaticResource LeftButtonStyle}"/>
 
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Resources/Images/earth.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                <Button Content="Anywhere/Anytime" Style="{StaticResource LeftButtonStyle}"/>
+
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Resources/Images/chat.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                <Button Content="Forum" Style="{StaticResource LeftButtonStyle}"/>
+
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Resources/Images/changing-room.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                <Button Content="Change reservation" Command="{Binding RescheduleReservationsCommand}" Style="{StaticResource LeftButtonStyle}"/>
+
+            </StackPanel>
 
         </StackPanel>
         <StackPanel Grid.Row="3" Grid.Column="0" Style="{StaticResource LeftStackPanelStyle}">
-            <Button Content="Logout" Command="{Binding LogoutCommand}" Width="120" Margin="0,0,0,0"/>
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Resources/Images/logout.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                <Button Content="Logout" Command="{Binding LogoutCommand}" Style="{StaticResource LeftButtonStyle}" Width="120" Margin="0,0,0,0"/>
+            </StackPanel>
+           
         </StackPanel>
 
 
@@ -164,11 +303,12 @@
                                           ItemsSource="{Binding Path=pictures}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Image Source="{Binding Path=.,TargetNullValue='/Resources/Images/file_piribv.jpeg'}"
-                                               Height="100" Width="100" Stretch="UniformToFill"/>
+                                        <Image Height="100" Width="100" Stretch="UniformToFill"
+                                            Source="{Binding Path=., TargetNullValue='/Resources/Images/file_piribv.jpg', FallbackValue='/Resources/Images/file_piribv.jpg'}"/>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+                           
                             <StackPanel Grid.Column="1" Margin="5">
                                 <TextBlock FontSize="16" FontWeight="Bold" Text="{Binding name}" />
                                 <TextBlock Text="{Binding LocationInfo}" />
@@ -199,7 +339,7 @@
 
 
         <StackPanel Grid.Row="3" Grid.Column="1" >
-            <Button Content="Make reservation" Command="{Binding MakeReservationCommand}" Width="120" Margin="0,20,0,0"/>
+            <Button Content="Make reservation" Command="{Binding MakeReservationCommand}" IsEnabled="{Binding IsAccommodationSelected}" Style="{StaticResource ButtonStyle}" Width="120" Margin="0,20,0,0"/>
         </StackPanel>
 
     </Grid>

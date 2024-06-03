@@ -4,48 +4,58 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View"
+        xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:viewmodel="clr-namespace:BookingApp.WPF.ViewModel"
         mc:Ignorable="d"
-        Title="RescheduleReservationOverview" Height="450" Width="860">
-    <!--<Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
+        Title="RescheduleReservationOverview" Height="450" Width="860"
+        WindowStartupLocation="Manual"
+        Left="300" Top="100">
+    
 
+    <Window.InputBindings>
+        <KeyBinding Key="F" Modifiers="Control" Command="{Binding FocusReservationsCommand}"/>
+        <KeyBinding Key="M" Modifiers="Alt" Command="{Binding RescheduleReservationCommand}"/>
+        <KeyBinding Key="Esc" Command="{Binding CloseWindowCommand}"/>
 
-        <Label Content="Start:" Grid.Row="0" Grid.Column="0" />
-        <DatePicker Name="dpStartDate" Grid.Row="0" Grid.Column="1" SelectedDate="{Binding StartDate}"/>
+        <!-- Dodajte ostale prečice ovde -->
+    </Window.InputBindings>
+    <Window.Resources>
+        <SolidColorBrush x:Key="BackgroundColor" Color="#6d8573"/>
 
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+    BorderBrush="{TemplateBinding BorderBrush}"
+    BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                  VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Gray"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="Gray"/>
+                    <Setter Property="Foreground" Value="DarkGray"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
 
-        <Label Content="End:" Grid.Row="1" Grid.Column="0"/>
-        <DatePicker Name="dpEndDate" Grid.Row="1" Grid.Column="1" SelectedDate="{Binding EndDate}"/>
-
-
-
-
-        <Button Content="Search"  Command="{Binding SearchCommand}" Grid.Row="4" Grid.Column="0" Width="250"/>
-        <Button Content="Reschedule" Command="{Binding RescheduleReservationCommand}" Grid.Row="4" Grid.Column="1" />
-
-
-        <ListView Name="AvailableDatesListView"   SelectedItem="{Binding SelectedAvailablePeriod}" ItemsSource="{Binding AvailablePeriods}" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Check-In" Width="300" DisplayMemberBinding="{Binding CheckIn}"/>
-                    <GridViewColumn Header="Check-Out" Width="300" DisplayMemberBinding="{Binding CheckOut}"/>
-                </GridView>
-            </ListView.View>
-
-        </ListView>
-    </Grid>-->
-    <Grid>
+    <Grid Background="{StaticResource BackgroundColor}">
         <Grid.RowDefinitions>
             <RowDefinition Height="25" />
             <RowDefinition Height="*"/>
@@ -60,11 +70,12 @@
             <ColumnDefinition Width="15"/>
         </Grid.ColumnDefinitions>
 
-        <Menu Grid.ColumnSpan="4" Grid.Row="0">
-            <MenuItem Header="Help"/>
-            <MenuItem Header="Tutorial"/>
-            <MenuItem Header="Shortcut"/>
-            <MenuItem Header="Report"/>
+        <Menu Grid.ColumnSpan="3" Grid.Row="0">
+            <MenuItem Header="Options | Alt + O" Name="OptionsMenu">
+                <MenuItem Header="Help | Alt + H"/>
+                <MenuItem Header="Tutorial | Alt + T"/>
+                <MenuItem Header="Shortcut | Alt + S"/>
+            </MenuItem>
         </Menu>
 
         <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal">
@@ -77,20 +88,28 @@
         <StackPanel Grid.Column="2" Grid.Row="1" Margin="0,20,0,0" >
             <StackPanel Orientation="Horizontal">
                 <Label Content="Current check in:" />
-                <TextBox  Name="NumberOfGuestsTextBox" Width="80" Text="{Binding SelectedReservation.checkIn}"/>
+                <TextBox  Name="NumberOfGuestsTextBox" Margin="19,5,0,0" Width="55" Text="{Binding SelectedReservation.checkIn}" IsReadOnly="True" BorderThickness="0" Background="Transparent"/>
 
                 <Label Content="Range from:" Width="100" />
-                <DatePicker Name="dpStartDate"  SelectedDate="{Binding StartDate}" />
+                <DatePicker Name="dpStartDate"  SelectedDate="{Binding StartDate}" >
+                    <i:Interaction.Behaviors>
+                        <viewmodel:KeyUpWithArgsBehavior KeyUpCommand="{Binding OpenDatePickerOnLCommand}" />
+                    </i:Interaction.Behaviors>
+                </DatePicker>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal">
                 <Label Content="Current check out:"/>
-                <TextBox Name="NumberOfDaysTextBox" Width="80" Margin="10,0,0,0" Text="{Binding SelectedReservation.checkOut}"/>
+                <TextBox Name="NumberOfDaysTextBox" Width="55" Margin="10,5,0,0" Text="{Binding SelectedReservation.checkOut}" IsReadOnly="True" BorderThickness="0" Background="Transparent"/>
 
                 <Label Content="Range to:" Width="100" />
-                <DatePicker Name="dpEndDate"  SelectedDate="{Binding EndDate}"/>
+                <DatePicker Name="dpEndDate"  SelectedDate="{Binding EndDate}">
+                    <i:Interaction.Behaviors>
+                        <viewmodel:KeyUpWithArgsBehavior KeyUpCommand="{Binding OpenDatePickerOnLCommand}" />
+                    </i:Interaction.Behaviors>
+                </DatePicker>
             </StackPanel>
-            <Button Content="See available" Command="{Binding SearchCommand}" Margin="300,20,0,0"  Width="80"  />
+            <Button Content="See available" Command="{Binding SearchCommand}" Style="{StaticResource ButtonStyle}" Margin="300,20,0,0"  Width="80"  />
         </StackPanel>
 
         <ListView Name="AvailableDatesListView" SelectedItem="{Binding SelectedAvailablePeriod}" ItemsSource="{Binding AvailablePeriods}" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="5" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.HorizontalScrollBarVisibility="Hidden" >
@@ -102,6 +121,6 @@
             </ListView.View>
         </ListView>
 
-        <Button Content="Make reservation" Command="{Binding MakeReservationCommand}" Grid.Row="3" Grid.ColumnSpan="3" Width="100" Height="30" />
+        <Button Content="Make reservation" Command="{Binding MakeReservationCommand}" IsEnabled="{Binding IsSelected}" Style="{StaticResource ButtonStyle}" Grid.Row="3" Grid.ColumnSpan="3" Width="100" Height="30" />
     </Grid>
 </Window>

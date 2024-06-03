@@ -174,6 +174,6 @@ namespace BookingApp.Doamin.Repository
             return _rescheduleReservations.FindAll(ar => ar.Reservation.accommodation.id == id  && ar.Reservation.checkIn.Year == year);
         }
 
-
+        
     }
 }

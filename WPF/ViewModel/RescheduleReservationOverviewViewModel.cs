@@ -13,6 +13,9 @@ using System.Windows.Input;
 using BookingApp.Service;
 using BookingApp.Doamin.Repository;
 using BookingApp.IRepository;
+using BookingApp.WPF.View;
+using BookingApp.Domain;
+using System.Windows.Controls;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -21,6 +24,7 @@ namespace BookingApp.WPF.ViewModel
         public AccommodationReservation selectedReservation;
         private DateTime _startDate;
         private DateTime _endDate;
+        private bool _isSelected;
         private ObservableCollection<AvailablePeriodViewModel> _availablePeriods { get; set; }  
         private AvailablePeriodViewModel _selectedAvailablePeriod;
 
@@ -31,6 +35,15 @@ namespace BookingApp.WPF.ViewModel
 
         private readonly AccommodationReservationService _service;
 
+        public bool IsSelected
+        {
+            get { return _isSelected; }
+            set
+            {
+                _isSelected = value;
+                OnPropertyChanged();
+            }
+        }
         public AvailablePeriodViewModel SelectedAvailablePeriod
         {
             get { return _selectedAvailablePeriod; }
@@ -38,6 +51,7 @@ namespace BookingApp.WPF.ViewModel
             {
                 _selectedAvailablePeriod = value;
                 OnPropertyChanged();
+                IsSelected = _selectedAvailablePeriod != null;
             }
         }
 
@@ -88,6 +102,10 @@ namespace BookingApp.WPF.ViewModel
 
         public ICommand RescheduleReservationCommand { get; set; }
         public ICommand SearchCommand { get; set; }
+        public ICommand CloseWindowCommand { get; private set; }
+        public ICommand FocusReservationsCommand { get; }
+        public ICommand OpenDatePickerOnLCommand { get; }
+        
 
         public RescheduleReservationOverviewViewModel(AccommodationReservation selected)
         {
@@ -106,6 +124,10 @@ namespace BookingApp.WPF.ViewModel
 
             SearchCommand = new RelayCommand(ShowAvailable);
             RescheduleReservationCommand = new RelayCommand(RescheduleReservation);
+            CloseWindowCommand = new RelayCommand(CloseWindow);
+            FocusReservationsCommand = new RelayCommand(FocusReservations);
+            OpenDatePickerOnLCommand = new RelayCommand(OpenDatePickerOnL);
+            
         }
 
         private void RescheduleReservation(object obj)
@@ -128,6 +150,8 @@ namespace BookingApp.WPF.ViewModel
                 _rescheduleReservationsRepository.Save(rescheduleReservations);
 
                 MessageBox.Show("Reschedule successfully sent!");
+
+                OpenRescheduledReservationWindow(rescheduleReservations);
 
             }
             else
@@ -167,6 +191,49 @@ namespace BookingApp.WPF.ViewModel
             {
                 DateTime endDateOfPeriod = period.Item1.AddDays(numDays);
                 AvailablePeriods.Add(new AvailablePeriodViewModel { CheckIn = period.Item1.ToShortDateString(), CheckOut = period.Item2.ToShortDateString() });
+            }
+        }
+        private void OpenRescheduledReservationWindow(RescheduleReservations newReservation)
+        {
+            RescheduledOverview rescheduledOverview = new RescheduledOverview(newReservation);
+            rescheduledOverview.Show();
+            Application.Current.Windows.OfType<MyReservationsOverview>().FirstOrDefault()?.Close();
+            Application.Current.Windows.OfType<RescheduleReservationOverview>().FirstOrDefault()?.Close();
+        }
+        private void CloseWindow(object e)
+        {
+            Application.Current.Windows.OfType<RescheduleReservationOverview>().FirstOrDefault()?.Close();
+        }
+        private void FocusReservations(object parameter)
+        {
+            if (AvailablePeriods != null && AvailablePeriods.Any())
+            {
+                SelectedAvailablePeriod = AvailablePeriods.First();
+                var mainWindow = Application.Current.MainWindow;
+                if (mainWindow != null)
+                {
+                    var periodsListView = mainWindow.FindName("AvailableDatesListView") as IInputElement;
+                    if (periodsListView != null)
+                    {
+                        Keyboard.Focus(periodsListView);
+                    }
+                }
+            }
+        }
+        private void OpenDatePickerOnL(object e)
+        {
+            var focusedElement = Keyboard.FocusedElement;
+            if (focusedElement is System.Windows.Controls.Primitives.DatePickerTextBox)
+            {
+                var datePickerTextBox = focusedElement as System.Windows.Controls.Primitives.DatePickerTextBox;
+                var parentDatePicker = UIHelpr.FindParent<DatePicker>(datePickerTextBox);
+
+
+                if (parentDatePicker != null)
+                {
+                    parentDatePicker.IsDropDownOpen = true;
+                    parentDatePicker.AllowDrop = true;
+                }
             }
         }
 

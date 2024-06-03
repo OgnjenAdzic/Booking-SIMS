@@ -6,6 +6,8 @@ using BookingApp.Model;
 using BookingApp.Doamin.Repository;
 using BookingApp.WPF.View;
 using BookingApp.WPF.ViewModel;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace BookingApp.WPF.View
 {
@@ -25,5 +27,6 @@ namespace BookingApp.WPF.View
             var viewModel = DataContext as ReservationOverviewViewModel;
             viewModel?.OnReservationWindowClosed(sender, e);
         }
+        
     }
 }

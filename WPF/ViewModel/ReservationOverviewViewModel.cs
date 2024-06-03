@@ -13,6 +13,10 @@ using System.Windows.Input;
 using BookingApp.Service;
 using BookingApp.Doamin.Repository;
 using BookingApp.IRepository;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Controls.Primitives;
+using BookingApp.Domain;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -20,9 +24,10 @@ namespace BookingApp.WPF.ViewModel
     {
         private DateTime _startDate;
         private DateTime _endDate;
-        private int _numGuests;
-        private int _numDays;
+        private int _numGuests = 1;
+        private int _numDays = 1;
         private int _userId;
+        private bool _isSelected;
         private Accommodation _selectedAccommodation;
         private ObservableCollection<AvailablePeriodViewModel> _availablePeriods { get; set; }
         private AvailablePeriodViewModel _selectedAvailablePeriod;
@@ -95,7 +100,17 @@ namespace BookingApp.WPF.ViewModel
                 {
                     _selectedAccommodation = value;
                     OnPropertyChanged(nameof(SelectedAccommodation));
+                   
                 }
+            }
+        }
+        public bool IsSelected
+        {
+            get { return _isSelected; }
+            set
+            {
+                _isSelected = value;
+                OnPropertyChanged();
             }
         }
         public AvailablePeriodViewModel SelectedAvailablePeriod
@@ -105,6 +120,7 @@ namespace BookingApp.WPF.ViewModel
             {
                 _selectedAvailablePeriod = value;
                 OnPropertyChanged();
+                IsSelected = _selectedAvailablePeriod != null;
             }
         }
 
@@ -119,6 +135,16 @@ namespace BookingApp.WPF.ViewModel
         }
         public ICommand MakeReservationCommand { get; set; }
         public ICommand SearchCommand { get; set; }
+        public ICommand FocusAccommodationsCommand { get; }
+        public ICommand FocusFocusNumberOfGuestsTextBoxCommand { get; }
+        public ICommand FocusNumberOfDaysTextBoxCommand { get; }
+        public ICommand FocusStartDateCommand { get; }
+        public ICommand FocusEndDateCommand { get; }
+        public ICommand OpenDatePickerOnEnterCommand { get; }
+        public ICommand CloseWindowCommand { get; private set; }
+        public ICommand OpenOptionsCommand { get; }
+        public ICommand OpenShortcutCommand { get; }
+
 
         public ReservationOverviewViewModel()
         {
@@ -141,7 +167,18 @@ namespace BookingApp.WPF.ViewModel
 
             MakeReservationCommand = new RelayCommand(MakeReservation);
             SearchCommand = new RelayCommand(Search);
+            FocusAccommodationsCommand = new RelayCommand(FocusAccommodations);
+            FocusFocusNumberOfGuestsTextBoxCommand = new RelayCommand(FocusNumberOfGuestsTextBox);
+            FocusNumberOfDaysTextBoxCommand = new RelayCommand(FocusNumberOfDaysTextBox);
+            FocusStartDateCommand = new RelayCommand(FocusStartDate);
+            FocusEndDateCommand = new RelayCommand(FocusEndDate);
+            OpenDatePickerOnEnterCommand = new RelayCommand(OpenDatePickerOnEnter);
+            CloseWindowCommand = new RelayCommand(CloseWindow);
+            OpenOptionsCommand = new RelayCommand(OpenOptions);
+            OpenShortcutCommand = new RelayCommand(param => OpenShortcut());
         }
+
+        
 
         private void Search(object obj)
         {
@@ -217,7 +254,7 @@ namespace BookingApp.WPF.ViewModel
 
                     Search(null);
                 }
-
+                OpenMyReservationWindow(newReservation);
             }
             else
             {
@@ -242,8 +279,124 @@ namespace BookingApp.WPF.ViewModel
             {
                 MessageBox.Show("You don't have enough bonus points for a discount, But reservation is still successfully saved!");
                 _accommodationReservationService.Save(newReservation);
+
+                Search(null);
             }
         }
+        private void OpenMyReservationWindow(AccommodationReservation newReservation)
+        {
+            MyReservationsOverview myReservationsOverview = new MyReservationsOverview(newReservation);
+            myReservationsOverview.Show();
+            Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
+            Application.Current.Windows.OfType<ReservationOverview>().FirstOrDefault()?.Close();  
+        }
+
+        private void FocusAccommodations(object parameter)
+        {
+            if (AvailablePeriods != null && AvailablePeriods.Any())
+            {
+                SelectedAvailablePeriod = AvailablePeriods.First();
+                var mainWindow = Application.Current.MainWindow;
+                if (mainWindow != null)
+                {
+                    var periodsListView = mainWindow.FindName("AvailableDatesListView") as IInputElement;
+                    if (periodsListView != null)
+                    {
+                        Keyboard.Focus(periodsListView);
+                    }
+                }
+            }
+        }
+        private void FocusNumberOfGuestsTextBox(object parameter)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var searchTextBox = UIHelpr.FindChild<TextBox>(mainWindow, "NumberOfGuestsTextBox");
+                if (searchTextBox != null)
+                {
+                    Keyboard.Focus(searchTextBox);
+                }
+            }
+        }
+        private void FocusNumberOfDaysTextBox(object obj)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var searchTextBox = UIHelpr.FindChild<TextBox>(mainWindow, "NumberOfDaysTextBox");
+                if (searchTextBox != null)
+                {
+                    Keyboard.Focus(searchTextBox);
+                }
+            }
+        }
+        private void FocusStartDate(object parameter)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var startDatePicker = UIHelpr.FindChild<DatePicker>(mainWindow, "dpStartDate");
+                if (startDatePicker != null)
+                {
+                    startDatePicker.Focus();
+                    startDatePicker.IsDropDownOpen = true;
+                }
+            }
+        }
+
+        private void FocusEndDate(object parameter)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var endDatePicker = UIHelpr.FindChild<DatePicker>(mainWindow, "dpEndDate");
+                if (endDatePicker != null)
+                {
+                    endDatePicker.Focus();
+                    endDatePicker.IsDropDownOpen = true;
+                }
+            }
+        }
+        private void OpenDatePickerOnEnter(object e)
+        {
+            var focusedElement = Keyboard.FocusedElement;
+            if (focusedElement is System.Windows.Controls.Primitives.DatePickerTextBox)
+            {
+                var datePickerTextBox = focusedElement as System.Windows.Controls.Primitives.DatePickerTextBox;
+                var parentDatePicker = UIHelpr.FindParent<DatePicker>(datePickerTextBox);
+                
+                
+                if (parentDatePicker != null)
+                {
+                    parentDatePicker.IsDropDownOpen = true;
+                    parentDatePicker.AllowDrop = true;
+                }
+            }
+        }
+        private void CloseWindow(object e)
+        {
+            Application.Current.Windows.OfType<ReservationOverview>().FirstOrDefault()?.Close();
+        }
+        private void OpenShortcut()
+        {
+            ShortcutOverview shortcutOverview = new ShortcutOverview();
+            shortcutOverview.ShowDialog();
+        }
+        private void OpenOptions(object parameter)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var optionsMenu = UIHelpr.FindChild<MenuItem>(mainWindow, "OptionsMenu");
+                if (optionsMenu != null)
+                {
+                    optionsMenu.IsSubmenuOpen = true;
+                    optionsMenu.Focus();
+                }
+            }
+        }
+
 
         public void OnReservationWindowClosed(object sender, EventArgs e)
         {

@@ -9,6 +9,8 @@ using BookingApp.Service;
 using BookingApp.Doamin.Repository;
 using BookingApp.IRepository;
 using System.Linq;
+using System.Windows.Controls;
+using BookingApp.Domain;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -25,6 +27,28 @@ namespace BookingApp.WPF.ViewModel
 
         private string logedIn;
         private string status;
+        private int points;
+        private bool _superGuest;
+        private bool _isSelected;
+
+        public bool SuperGuest
+        {
+            get { return _superGuest; }
+            set
+            {
+                _superGuest = value;
+                OnPropertyChanged();
+            }
+        }
+        public int Points
+        {
+            get { return points; }
+            set
+            {
+                points = value;
+                OnPropertyChanged();
+            }
+        }
 
         public string Status
         {
@@ -62,6 +86,16 @@ namespace BookingApp.WPF.ViewModel
             {
                 _selectedReservation = value;
                 OnPropertyChanged();
+                IsSelected = _selectedReservation != null;
+            }
+        }
+        public bool IsSelected
+        {
+            get { return _isSelected; }
+            set
+            {
+                _isSelected = value;
+                OnPropertyChanged();
             }
         }
 
@@ -72,7 +106,9 @@ namespace BookingApp.WPF.ViewModel
         public ICommand RescheduleReservationsCommand { get; set; }
         public ICommand HomeCommand { get; set; }
         public ICommand ReviewsCommand { get; set; }
-
+        public ICommand OpenOptionsCommand { get; }
+        public ICommand OpenShortcutCommand { get; }
+        public ICommand FocusFirstCommand { get; }
 
 
         public EvaluateOwnerOverviewViewModel()
@@ -91,6 +127,9 @@ namespace BookingApp.WPF.ViewModel
             RescheduleReservationsCommand = new RelayCommand(param => RescheduleReservations());
             HomeCommand = new RelayCommand(param => Home());
             ReviewsCommand = new RelayCommand(param => Reviews());
+            OpenOptionsCommand = new RelayCommand(OpenOptions);
+            OpenShortcutCommand = new RelayCommand(param => OpenShortcut());
+            FocusFirstCommand = new RelayCommand(FocusFirst);
 
             LoadReservations();
             LoadUser();
@@ -104,17 +143,18 @@ namespace BookingApp.WPF.ViewModel
         private void LoadUser()
         {
             LogedUser = SignInForm.LoggedUser.Username;
-            if (SignInForm.LoggedUser.Type == UserType.OWNER)
+            int loginId = SignInForm.LoggedUser.Id;
+            User guest = new User();
+            guest = _service.GetById(loginId);
+            Points = guest.points;
+            SuperGuest = guest.superGuest;
+            if (SuperGuest)
             {
-                Status = "Owner";
-            }
-            else if (SignInForm.LoggedUser.Type == UserType.GUEST)
-            {
-                Status = "Guest";
+                Status = "Super guest";
             }
             else
             {
-                Status = "Tourist";
+                Status = "Guest";
             }
         }
 
@@ -183,6 +223,44 @@ namespace BookingApp.WPF.ViewModel
             ReviewsOverview reviewsOverview = new ReviewsOverview();
             reviewsOverview.Show();
             Application.Current.Windows.OfType<EvaluateOwnerOverview>().FirstOrDefault()?.Close();
+        }
+        private void OpenShortcut()
+        {
+            ShortcutOverview shortcutOverview = new ShortcutOverview();
+            shortcutOverview.ShowDialog();
+        }
+        private void OpenOptions(object parameter)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var optionsMenu = UIHelpr.FindChild<MenuItem>(mainWindow, "OptionsMenu");
+                if (optionsMenu != null)
+                {
+                    optionsMenu.IsSubmenuOpen = true;
+                    optionsMenu.Focus();
+                }
+            }
+        }
+        private void FocusFirst(object parameter)
+        {
+            if (Reservations != null && Reservations.Any())
+            {
+                SelectedReservation = Reservations.First();
+                var mainWindow = Application.Current.MainWindow;
+                if (mainWindow != null)
+                {
+                    var accommodationsListView = mainWindow.FindName("AccommodationsListView") as ListView;
+                    if (accommodationsListView != null && accommodationsListView.Items.Count > 0)
+                    {
+                        var firstItemContainer = accommodationsListView.ItemContainerGenerator.ContainerFromItem(accommodationsListView.Items[0]) as ListViewItem;
+                        if (firstItemContainer != null)
+                        {
+                            firstItemContainer.Focus();
+                        }
+                    }
+                }
+            }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

@@ -1,6 +1,7 @@
 ﻿using BookingApp.Doamin.Repository;
 using BookingApp.IRepository;
 using BookingApp.Model;
+using BookingApp.Utility;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ namespace BookingApp.Service
     {
         private IRescheduleReservationsRepository _rescheduleReservationsRepository;
         private IAccommodationReservationRepository _accommodationReservationRepository;
-
+        private readonly PDFReportGenerator _pdfReportGenerator = new PDFReportGenerator();
         public RescheduleReservationsService(IRescheduleReservationsRepository rescheduleReservationsRepository, IAccommodationReservationRepository accommodationReservationRepository)
         {
             _rescheduleReservationsRepository = rescheduleReservationsRepository;
@@ -91,7 +92,11 @@ namespace BookingApp.Service
             List<RescheduleReservations> rescheduleReservations = _rescheduleReservationsRepository.GetMonthByAccommodationId(id , year);
             return rescheduleReservations;
         }
-
+        public void GeneratePendingReservationsReport(int userId, string filePath)
+        {
+            var reservations = _rescheduleReservationsRepository.GetAllReservationsForReschedule(userId);
+            _pdfReportGenerator.GeneratePDF(reservations, filePath);
+        }
 
     }
 }

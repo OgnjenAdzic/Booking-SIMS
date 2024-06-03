@@ -26,12 +26,16 @@ namespace BookingApp.WPF.View
     public partial class MyReservationsOverview : Window
     {
 
-       
+
         public MyReservationsOverview()
         {
             InitializeComponent();
-            this.DataContext = new MyReservationsOverviewViewModel();
+        }
 
+        public MyReservationsOverview(AccommodationReservation selectedReservation)
+        {
+            InitializeComponent();
+            this.DataContext = new MyReservationsOverviewViewModel(selectedReservation);
         }
 
     }

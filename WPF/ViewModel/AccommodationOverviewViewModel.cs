@@ -10,12 +10,17 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
 using BookingApp.IRepository;
+using System.Collections.Generic;
+using System.Windows.Media;
+using System.Windows.Controls;
+using BookingApp.Domain;
 
 namespace BookingApp.WPF.ViewModel
 {
     public class AccommodationOverviewViewModel : INotifyPropertyChanged
     {
-        
+        private const string PlaceholderImagePath = "/Resources/Images/file_piribv.jpg";
+
         private IAccommodationRepository _accommodationRepository;
         private ILocationRepository _locationRepository;
         private IAccommodationReservationRepository _accommodationReservationRepository;
@@ -32,6 +37,7 @@ namespace BookingApp.WPF.ViewModel
         private int points;
         private int userId;
         private bool _superGuest;
+        private bool _isAccommodationSelected;
 
         private ReservationOverviewViewModel _reservationOverviewViewModel;
         public bool SuperGuest
@@ -89,6 +95,16 @@ namespace BookingApp.WPF.ViewModel
             {
                 _selectedAccommodation = value;
                 OnPropertyChanged();
+                IsAccommodationSelected = _selectedAccommodation != null;
+            }
+        }
+        public bool IsAccommodationSelected
+        {
+            get { return _isAccommodationSelected; }
+            set
+            {
+                _isAccommodationSelected = value;
+                OnPropertyChanged();
             }
         }
 
@@ -105,6 +121,7 @@ namespace BookingApp.WPF.ViewModel
 
         public ICommand MakeReservationCommand { get; set; }
         public ICommand SearchCommand { get; set; }
+        public ICommand CleareCommand { get; }
         public ICommand LogoutCommand { get; set; }
         public ICommand EvaluateCommand { get; set; }
         public ICommand CancelReservationsCommand { get; set; }
@@ -112,6 +129,10 @@ namespace BookingApp.WPF.ViewModel
         public ICommand RescheduleReservationsCommand { get; set; }
         public ICommand HomeCommand { get; set; }
         public ICommand ReviewsCommand { get; set; }
+        public ICommand FocusAccommodationsCommand { get; }
+        public ICommand FocusSearchTextBoxCommand { get; }
+        public ICommand OpenOptionsCommand { get; }
+        public ICommand OpenShortcutCommand { get; }
 
         public AccommodationOverviewViewModel()
         {
@@ -132,6 +153,7 @@ namespace BookingApp.WPF.ViewModel
             _accommodationReservationService.SuperGuest(userId);
 
             SearchCommand = new RelayCommand(param => Search(SearchText));
+            CleareCommand = new RelayCommand(param => Cleare());
             MakeReservationCommand = new RelayCommand(param => MakeReservation());
             LogoutCommand = new RelayCommand(param => Logout());
             EvaluateCommand = new RelayCommand(param => Evaluate());
@@ -140,6 +162,10 @@ namespace BookingApp.WPF.ViewModel
             RescheduleReservationsCommand = new RelayCommand(param => RescheduleReservations());
             HomeCommand = new RelayCommand(param => Home());
             ReviewsCommand = new RelayCommand(param => Reviews());
+            FocusAccommodationsCommand = new RelayCommand(FocusAccommodations);
+            FocusSearchTextBoxCommand = new RelayCommand(FocusSearchTextBox);
+            OpenOptionsCommand = new RelayCommand(OpenOptions);
+            OpenShortcutCommand = new RelayCommand(param => OpenShortcut());
 
             LoadUser();
 
@@ -155,6 +181,7 @@ namespace BookingApp.WPF.ViewModel
         private void LoadAccommodations()
         {
             Accommodations = new ObservableCollection<Accommodation>(_accommodationService.GetAll());
+            
         }
 
         private void GetUserId()
@@ -201,6 +228,11 @@ namespace BookingApp.WPF.ViewModel
                     _accommodationService.SearchAccommodation(name, location, type, numGuests, minDays));
             }
         }
+        public void Cleare()
+        {
+            LoadAccommodations();
+            SearchText = "";
+        }
 
         public void MakeReservation()
         {
@@ -211,7 +243,7 @@ namespace BookingApp.WPF.ViewModel
             else
             {
                 ReservationOverview reservationOverview = new ReservationOverview(SelectedAccommodation, userId);
-                reservationOverview.Show();
+                reservationOverview.ShowDialog();
             }
         }
 
@@ -262,6 +294,54 @@ namespace BookingApp.WPF.ViewModel
             reviewsOverview.Show();
             Application.Current.Windows.OfType<Window1>().FirstOrDefault()?.Close();
         }
+        private void OpenShortcut()
+        {
+            ShortcutOverview shortcutOverview = new ShortcutOverview();
+            shortcutOverview.ShowDialog();
+        }
+        private void FocusAccommodations(object parameter)
+        {
+            if (Accommodations != null && Accommodations.Any())
+            {
+                SelectedAccommodation = Accommodations.First();
+                var mainWindow = Application.Current.MainWindow;
+                if (mainWindow != null)
+                {
+                    var accommodationsListView = mainWindow.FindName("AccommodationsListView") as IInputElement;
+                    if (accommodationsListView != null)
+                    {
+                        Keyboard.Focus(accommodationsListView);
+                    }
+                }
+            }
+        }
+
+        private void FocusSearchTextBox(object parameter)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var searchTextBox = UIHelpr.FindChild<TextBox>(mainWindow, "SearchTextBox");
+                if (searchTextBox != null)
+                {
+                    Keyboard.Focus(searchTextBox);
+                }
+            }
+        }
+        private void OpenOptions(object parameter)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var optionsMenu = UIHelpr.FindChild<MenuItem>(mainWindow, "OptionsMenu");
+                if (optionsMenu != null)
+                {
+                    optionsMenu.IsSubmenuOpen = true;
+                    optionsMenu.Focus();
+                }
+            }
+        }
+        
 
         public event PropertyChangedEventHandler PropertyChanged;
 

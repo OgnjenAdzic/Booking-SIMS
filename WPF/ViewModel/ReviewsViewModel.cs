@@ -12,6 +12,8 @@ using BookingApp.Model;
 using BookingApp.WPF.View;
 using System.Windows.Input;
 using System.Collections.ObjectModel;
+using System.Windows.Controls;
+using BookingApp.Domain;
 
 namespace BookingApp.WPF.ViewModel
 {
@@ -26,7 +28,27 @@ namespace BookingApp.WPF.ViewModel
 
         private string logedIn;
         private string status;
+        private int points;
+        private bool _superGuest;
 
+        public bool SuperGuest
+        {
+            get { return _superGuest; }
+            set
+            {
+                _superGuest = value;
+                OnPropertyChanged();
+            }
+        }
+        public int Points
+        {
+            get { return points; }
+            set
+            {
+                points = value;
+                OnPropertyChanged();
+            }
+        }
         public string LogedUser
         {
             get { return logedIn; }
@@ -53,7 +75,8 @@ namespace BookingApp.WPF.ViewModel
         public ICommand RescheduleReservationsCommand { get; set; }
         public ICommand HomeCommand { get; set; }
         public ICommand ReviewsCommand { get; set; }
-
+        public ICommand OpenOptionsCommand { get; }
+        public ICommand OpenShortcutCommand { get; }
         public ReviewsViewModel()
         {
             _guestRatingRepository = Injector.CreateInstance<IGuestRatingRepository>();
@@ -73,23 +96,24 @@ namespace BookingApp.WPF.ViewModel
             RescheduleReservationsCommand = new RelayCommand(param => RescheduleReservations());
             HomeCommand = new RelayCommand(param => Home());
             ReviewsCommand = new RelayCommand(param => Reviews());
+            OpenOptionsCommand = new RelayCommand(OpenOptions);
+            OpenShortcutCommand = new RelayCommand(param => OpenShortcut());
 
         }
 
         private void LoadUser()
         {
             LogedUser = SignInForm.LoggedUser.Username;
-            if (SignInForm.LoggedUser.Type == UserType.OWNER)
+            User guest = SignInForm.LoggedUser; 
+            Points = guest.points;
+            SuperGuest = guest.superGuest;
+            if (SuperGuest)
             {
-                Status = "Owner";
-            }
-            else if (SignInForm.LoggedUser.Type == UserType.GUEST)
-            {
-                Status = "Guest";
+                Status = "Super guest";
             }
             else
             {
-                Status = "Tourist";
+                Status = "Guest";
             }
         }
         public void Logout()
@@ -138,6 +162,24 @@ namespace BookingApp.WPF.ViewModel
             ReviewsOverview reviewsOverview = new ReviewsOverview();
             reviewsOverview.Show();
             Application.Current.Windows.OfType<ReviewsOverview>().FirstOrDefault()?.Close();
+        }
+        private void OpenShortcut()
+        {
+            ShortcutOverview shortcutOverview = new ShortcutOverview();
+            shortcutOverview.ShowDialog();
+        }
+        private void OpenOptions(object parameter)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var optionsMenu = UIHelpr.FindChild<MenuItem>(mainWindow, "OptionsMenu");
+                if (optionsMenu != null)
+                {
+                    optionsMenu.IsSubmenuOpen = true;
+                    optionsMenu.Focus();
+                }
+            }
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

@@ -30,8 +30,17 @@ namespace BookingApp.WPF.View
         {
             InitializeComponent();
             this.DataContext = new RescheduledOverviewViewModel();
-            
+
+
+
         }
+        public RescheduledOverview(RescheduleReservations rescheduleReservations)
+        {
+            InitializeComponent();
+            this.DataContext = new RescheduledOverviewViewModel(rescheduleReservations);
+        }
+
+        
 
     }
 }

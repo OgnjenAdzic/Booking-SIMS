@@ -26,6 +26,7 @@ namespace BookingApp.WPF.View
     /// </summary>
     public partial class AccommodationForm : Window, INotifyPropertyChanged
     {
+        private const string PlaceholderImagePath = "/Resources/Images/file_piribv.jpg";
 
         private string _name;
         private string _city;
@@ -53,6 +54,25 @@ namespace BookingApp.WPF.View
             _accommodationService = new AccommodationService(_accommodationRepository, _locationRepository);
 
             AccommodationTypes = new ObservableCollection<AccommodationType>((AccommodationType[])Enum.GetValues(typeof(AccommodationType)));
+            
+        }
+
+        private void SetPlaceholder()
+        {
+            if (Pictures == null || Pictures.Count == 0)
+            {
+                Pictures = new List<string> { PlaceholderImagePath };
+            }
+            else
+            {
+                for (int i = 0; i < Pictures.Count; i++)
+                {
+                    if (string.IsNullOrEmpty(Pictures[i]))
+                    {
+                        Pictures[i] = PlaceholderImagePath;
+                    }
+                }
+            }
         }
 
         public string ApartmentName
@@ -137,6 +157,8 @@ namespace BookingApp.WPF.View
 
         private void Potvrdi(object sender, RoutedEventArgs e)
         {
+            SetPlaceholder();
+
             Accommodation accommodation = new Accommodation();
             accommodation.name = ApartmentName;
 

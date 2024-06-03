@@ -1,11 +1,14 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using BookingApp.Doamin.Repository;
+using BookingApp.Domain;
 using BookingApp.IRepository;
 using BookingApp.Model;
 using BookingApp.Service;
@@ -29,6 +32,14 @@ namespace BookingApp.WPF.ViewModel
 
         private string logedIn;
         private string status;
+        private int points;
+        private bool _superGuest;
+        private bool _isSelected;
+        private int loginId;
+
+
+
+
 
         public ICommand CancelReservationCommand { get; }
         public ICommand LogoutCommand { get; set; }
@@ -38,6 +49,9 @@ namespace BookingApp.WPF.ViewModel
         public ICommand HomeCommand { get; set; }
         public ICommand RescheduleReservationCommand { get; }
         public ICommand ReviewsCommand { get; set; }
+        public ICommand FocusReservationsCommand { get; }
+        public ICommand OpenOptionsCommand { get; }
+        public ICommand OpenShortcutCommand { get; }
         public MyReservationsOverviewViewModel()
         {
             _accommodationReservationRepository = Injector.CreateInstance<IAccommodationReservationRepository>();
@@ -46,10 +60,11 @@ namespace BookingApp.WPF.ViewModel
 
             _service = new AccommodationReservationService(_accommodationReservationRepository, _guestRatingRepository, _userRepository);
 
-            int loginId = SignInForm.LoggedUser.Id;
+            loginId = SignInForm.LoggedUser.Id;
             LoadUser();
 
             Reservations = new ObservableCollection<AccommodationReservation>(_service.GetReservations(loginId));
+            
 
             RescheduleReservationCommand = new RelayCommand(RescheduleReservation);
             CancelReservationCommand = new RelayCommand(CancelReservation);
@@ -59,9 +74,33 @@ namespace BookingApp.WPF.ViewModel
             RescheduleReservationsCommand = new RelayCommand(param => RescheduleReservations());
             HomeCommand = new RelayCommand(param => Home());
             ReviewsCommand = new RelayCommand(param => Reviews());
+            FocusReservationsCommand = new RelayCommand(FocusReservations);
+            OpenOptionsCommand = new RelayCommand(OpenOptions);
+            OpenShortcutCommand = new RelayCommand(param => OpenShortcut());
+        }
+        public MyReservationsOverviewViewModel(AccommodationReservation newReservation) : this()
+        {
+            SelectedReservation = Reservations.FirstOrDefault(r => r.id == newReservation.id);
         }
 
-        
+        public bool SuperGuest
+        {
+            get { return _superGuest; }
+            set
+            {
+                _superGuest = value;
+                OnPropertyChanged();
+            }
+        }
+        public int Points
+        {
+            get { return points; }
+            set
+            {
+                points = value;
+                OnPropertyChanged();
+            }
+        }
         public string Status
         {
             get { return status; }
@@ -81,6 +120,16 @@ namespace BookingApp.WPF.ViewModel
                 OnPropertyChanged();
             }
         }
+
+        public bool IsSelected
+        {
+            get { return _isSelected; }
+            set
+            {
+                _isSelected = value;
+                OnPropertyChanged();
+            }
+        }
         public AccommodationReservation SelectedReservation
         {
             get { return _selectedReservation; }
@@ -88,6 +137,7 @@ namespace BookingApp.WPF.ViewModel
             {
                 _selectedReservation = value;
                 OnPropertyChanged();
+                IsSelected = _selectedReservation != null;
             }
         }
 
@@ -163,9 +213,25 @@ namespace BookingApp.WPF.ViewModel
         {
             if (SelectedReservation != null)
             {
-                _accommodationReservationRepository.RemoveReservation(SelectedReservation.id);
-                MessageBox.Show("Reservation successfully cancelled.");
-                RefreshReservations();
+                List<AccommodationReservation> avalibleForCancelation = _service.GetCancellationReservations(loginId);
+                bool canBeCancelled = false;
+                foreach (AccommodationReservation reservation in avalibleForCancelation)
+                {
+                    if (SelectedReservation.id == reservation.id)
+                    {
+                        canBeCancelled = true;
+                        _accommodationReservationRepository.RemoveReservation(SelectedReservation.id);
+                        MessageBox.Show("Reservation successfully cancelled.");
+                        RefreshReservations();
+                        break;
+                    }
+                    
+                }
+                if (!canBeCancelled)
+                {
+                    MessageBox.Show("It is not possible to cancel the selected reservation, u can cancel " + SelectedReservation.accommodation.cancelationDays + " days before reservation starts");
+                }
+
             }
             else
             {
@@ -186,17 +252,53 @@ namespace BookingApp.WPF.ViewModel
         private void LoadUser()
         {
             LogedUser = SignInForm.LoggedUser.Username;
-            if (SignInForm.LoggedUser.Type == UserType.OWNER)
+            int loginId = SignInForm.LoggedUser.Id;
+            User guest = new User();
+            guest = _service.GetById(loginId);
+            Points = guest.points;
+            SuperGuest = guest.superGuest;
+            if (SuperGuest)
             {
-                Status = "Owner";
-            }
-            else if (SignInForm.LoggedUser.Type == UserType.GUEST)
-            {
-                Status = "Guest";
+                Status = "Super guest";
             }
             else
             {
-                Status = "Tourist";
+                Status = "Guest";
+            }
+        }
+
+        private void FocusReservations(object parameter)
+        {
+            if (Reservations != null && Reservations.Any())
+            {
+                SelectedReservation = Reservations.First();
+                var mainWindow = Application.Current.MainWindow;
+                if (mainWindow != null)
+                {
+                    var accommodationsListView = mainWindow.FindName("AccommodationsListView") as IInputElement;
+                    if (accommodationsListView != null)
+                    {
+                        Keyboard.Focus(accommodationsListView);
+                    }
+                }
+            }
+        }
+        private void OpenShortcut()
+        {
+            ShortcutOverview shortcutOverview = new ShortcutOverview();
+            shortcutOverview.ShowDialog();
+        }
+        private void OpenOptions(object parameter)
+        {
+            var mainWindow = Application.Current.MainWindow;
+            if (mainWindow != null)
+            {
+                var optionsMenu = UIHelpr.FindChild<MenuItem>(mainWindow, "OptionsMenu");
+                if (optionsMenu != null)
+                {
+                    optionsMenu.IsSubmenuOpen = true;
+                    optionsMenu.Focus();
+                }
             }
         }
 
